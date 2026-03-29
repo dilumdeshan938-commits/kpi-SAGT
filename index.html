@@ -11,6 +11,13 @@
 <style>
 
 /* ════════════════════════════════════════════════════════════
+   --vh FIX: sets real viewport height on mobile browsers
+   where the address bar clips 100vh.
+   Applied via JS: document.documentElement.style.setProperty('--vh', …)
+   Usage: height: calc(var(--vh, 1vh) * 100)
+════════════════════════════════════════════════════════════ */
+
+/* ════════════════════════════════════════════════════════════
    :root — LIGHT MODE TOKENS  (default, loads immediately)
    body.dark-mode — DARK MODE OVERRIDES (applied by JS only)
    All components use CSS variables — auto-render in both modes
@@ -58,7 +65,13 @@
   --font-ui:   'Space Grotesk', -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
   --r:8px; --rl:18px; --r-card:20px;
-  --sbw:230px; --sbc:54px;
+
+  /* Sidebar widths — desktop */
+  --sbw:230px;
+  --sbc:54px;
+
+  /* Mobile sidebar drawer width */
+  --sb-drawer:280px;
 }
 
 /* ════ DARK MODE OVERRIDES ════ */
@@ -96,9 +109,12 @@ body.dark-mode {
   --sh: 0 8px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
 }
 
+/* ════ REQUIREMENT 1: HIDE SAVE ALL BUTTON ════ */
+#save-all-btn { display: none !important; }
+
 /* ════ RESET ════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden}
+html{height:100%;height:calc(var(--vh,1vh)*100)}
 body{
   font-family:var(--font-ui);
   background:var(--bg-void);
@@ -107,6 +123,10 @@ body{
   line-height:1.55;
   background-attachment:fixed;
   transition:background-color .25s,color .25s;
+  /* Use --vh for reliable full-height on mobile */
+  min-height:100vh;
+  min-height:calc(var(--vh,1vh)*100);
+  overflow:hidden;
 }
 body:not(.dark-mode){
   background-image:
@@ -133,7 +153,13 @@ body.dark-mode{
      • #analytics-hub → display:flex, full width, full height
      • #ana-topbar   → display:flex  (analytics-only header)
 ════════════════════════════════════════════════════════════ */
-#app{display:flex;height:100vh;overflow:hidden}
+#app{
+  display:flex;
+  /* Use --vh so mobile browser chrome doesn't clip content */
+  height:100vh;
+  height:calc(var(--vh,1vh)*100);
+  overflow:hidden;
+}
 
 /* Hide main chrome in analytics mode */
 body.analytics-mode #sidebar { display:none !important; }
@@ -149,22 +175,88 @@ body.analytics-mode #analytics-hub {
   margin-left:0 !important;
   width:100% !important;
   height:100vh;
+  height:calc(var(--vh,1vh)*100);
 }
 
-/* ════ SIDEBAR ════ */
+/* ════════════════════════════════════════════════════════════
+   SIDEBAR — DESKTOP
+   Collapses to icon-only rail (--sbc) when .col is applied.
+   On mobile (≤640px) it becomes a full-height drawer that
+   slides in from the left over the content.
+════════════════════════════════════════════════════════════ */
 #sidebar{
-  width:var(--sbw);min-width:var(--sbw);
+  width:var(--sbw);
+  min-width:var(--sbw);
   background:var(--glass);
   backdrop-filter:blur(40px) saturate(180%);
   -webkit-backdrop-filter:blur(40px) saturate(180%);
   border-right:1px solid var(--glass-edge2);
-  display:flex;flex-direction:column;
-  transition:width .22s cubic-bezier(.4,0,.2,1);
-  overflow:hidden;position:relative;
+  display:flex;
+  flex-direction:column;
+  transition:width .22s cubic-bezier(.4,0,.2,1), transform .28s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+  position:relative;
   z-index:50;
+  flex-shrink:0;
 }
 body.dark-mode #sidebar{background:rgba(0,0,0,0.70);}
+
+/* Collapsed (icon-rail) state on desktop */
 #sidebar.col{width:var(--sbc);min-width:var(--sbc)}
+
+/* ════ MOBILE SIDEBAR DRAWER (≤640px) ════
+   The sidebar is removed from flow (position:fixed) and
+   slides in as a 280px drawer from the left edge.
+   #sb-overlay appears behind it to catch dismiss taps.
+════ */
+@media(max-width:640px){
+  #sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:var(--sb-drawer) !important;
+    min-width:var(--sb-drawer) !important;
+    /* Start off-screen to the left */
+    transform:translateX(calc(-1 * var(--sb-drawer)));
+    z-index:200;
+    border-right:1px solid var(--glass-edge);
+    box-shadow:4px 0 32px rgba(0,0,0,0.18);
+    /* Full viewport height using --vh */
+    height:100vh;
+    height:calc(var(--vh,1vh)*100);
+  }
+  /* When open on mobile, slide into view */
+  #sidebar.mob-open{
+    transform:translateX(0);
+  }
+  /* On mobile the .col class has no effect — always full width when open */
+  #sidebar.col{
+    width:var(--sb-drawer) !important;
+    min-width:var(--sb-drawer) !important;
+  }
+  /* Restore all text labels that .col normally hides */
+  #sidebar.col .sb-sub,
+  #sidebar.col .rtst span:last-child,
+  #sidebar.col .ngl,
+  #sidebar.col .ni span:last-child,
+  #sidebar.col .sb-ver{ display:unset !important; }
+  #sidebar.col .ni{ justify-content:flex-start !important; padding:10px 14px !important; }
+  /* Overlay behind open drawer */
+  #sb-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    z-index:199;
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+  }
+  #sidebar.mob-open ~ #sb-overlay,
+  body.sb-open #sb-overlay{ display:block; }
+}
+
+/* Desktop collapse toggle button */
 #sb-tog{
   position:absolute;top:15px;right:-14px;width:28px;height:28px;border-radius:50%;
   background:var(--blue);color:#fff;border:2px solid var(--bg-void);
@@ -172,7 +264,38 @@ body.dark-mode #sidebar{background:rgba(0,0,0,0.70);}
   cursor:pointer;font-size:11px;font-weight:900;box-shadow:0 0 12px rgba(10,132,255,0.5);
   z-index:60;transition:transform .22s;user-select:none;
 }
+/* On mobile, replace the collapse toggle with a hamburger-close button
+   that dismisses the drawer instead */
+@media(max-width:640px){
+  #sb-tog{
+    right:10px;
+    top:14px;
+    position:absolute;
+    font-size:14px;
+  }
+}
 #sidebar.col #sb-tog{transform:scaleX(-1)}
+
+/* ════ MOBILE TOPBAR HAMBURGER BUTTON ════ */
+#mob-menu-btn{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:36px;height:36px;
+  border-radius:10px;
+  border:1.5px solid var(--glass-edge);
+  background:var(--glass2);
+  cursor:pointer;
+  font-size:18px;
+  color:var(--t2);
+  transition:all .15s;
+  flex-shrink:0;
+}
+#mob-menu-btn:hover{border-color:var(--blue);color:var(--blue);}
+@media(max-width:640px){
+  #mob-menu-btn{display:flex;}
+}
+
 .sb-brand{padding:18px 14px 13px;border-bottom:1px solid var(--glass-edge2);white-space:nowrap;overflow:hidden}
 .sb-logo{font-family:var(--font-ui);font-size:21px;font-weight:800;color:var(--t1);line-height:1;letter-spacing:-0.5px}
 .sb-logo span{color:var(--blue)}
@@ -227,7 +350,7 @@ body.analytics-mode #topbar{display:none !important;}
 .pg-s{font-size:12px;color:var(--t3);margin-top:1px;font-weight:500;font-family:var(--font-mono)}
 .topbar-r{display:flex;gap:8px;align-items:center}
 
-/* ════ ANALYTICS TOPBAR — dedicated header, analytics mode only ════ */
+/* ════ ANALYTICS TOPBAR ════ */
 #ana-topbar{
   display:none;
   background:var(--glass);
@@ -312,39 +435,22 @@ label{display:block;font-size:11px;font-weight:600;color:var(--t3);text-transfor
 .fgr{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 select option{background:var(--bg-surface);color:var(--t1)}
 
-/* ════ DARK MODE — INPUTS INSIDE ANALYTICS HUB ════
-   Prevents white-on-white invisible text in dark mode.
-════ */
+/* ════ DARK MODE — INPUTS INSIDE ANALYTICS HUB ════ */
 body.dark-mode #analytics-hub input,
 body.dark-mode #analytics-hub select{
-  background:#1c1c2e;
-  color:#ffffff;
-  border-color:rgba(255,255,255,0.18);
+  background:#1c1c2e;color:#ffffff;border-color:rgba(255,255,255,0.18);
 }
-body.dark-mode #analytics-hub input::placeholder{
-  color:rgba(255,255,255,0.35);
-}
+body.dark-mode #analytics-hub input::placeholder{color:rgba(255,255,255,0.35);}
 body.dark-mode #analytics-hub input:focus,
 body.dark-mode #analytics-hub select:focus{
-  background:#252540;
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(10,132,255,0.22);
-  color:#ffffff;
+  background:#252540;border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(10,132,255,0.22);color:#ffffff;
 }
 body.dark-mode #analytics-hub input:disabled,
-body.dark-mode #analytics-hub select:disabled{
-  background:#111122;
-  color:rgba(255,255,255,0.30);
-}
-body.dark-mode #analytics-hub select option{
-  background:#1c1c2e;
-  color:#ffffff;
-}
-/* Fix vehicle search in daily entry dark mode */
+body.dark-mode #analytics-hub select:disabled{background:#111122;color:rgba(255,255,255,0.30);}
+body.dark-mode #analytics-hub select option{background:#1c1c2e;color:#ffffff;}
 body.dark-mode #veh-search{
-  background:rgba(255,255,255,0.08);
-  color:#ffffff;
-  border-color:rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.08);color:#ffffff;border-color:rgba(255,255,255,0.18);
 }
 
 /* ════ BADGES & CHIPS ════ */
@@ -377,8 +483,7 @@ body.dark-mode #veh-search{
 .kpi{
   background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
   border:1px solid var(--glass-edge);border-radius:20px;
-  padding:18px 16px 16px;
-  border-top-width:3px;
+  padding:18px 16px 16px;border-top-width:3px;
   box-shadow:var(--sh);position:relative;overflow:visible;
   opacity:0;transform:translateY(24px);
   animation:kpiIn .55s cubic-bezier(0.34,1.45,0.64,1) forwards;
@@ -728,8 +833,6 @@ body.dark-mode .akc-crit .ana-kpi-val{color:#FF453A;}
 .ana-kpi-sub{font-size:11px;color:var(--t4);font-family:var(--font-mono);margin-top:2px;}
 .add-breakdown-row{margin-top:12px;padding-top:10px;border-top:1px solid var(--glass-edge);}
 .add-breakdown-lbl{font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:var(--t3);font-weight:600;text-transform:uppercase;margin-bottom:6px;}
-
-/* Pie chart card */
 .pie-card{background:var(--glass);border:1px solid var(--glass-edge);border-radius:var(--r-card);padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;}
 .pie-card-hdr{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;}
 .pie-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:200px;gap:24px;}
@@ -756,7 +859,7 @@ body.dark-mode .cmp-input-panel{background:var(--glass2);border-color:var(--glas
 .cmp-input-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:flex-end;}
 @media(max-width:700px){.cmp-input-row{grid-template-columns:1fr 1fr;}}
 .cmp-hint-box{padding:10px 14px;background:var(--blue-lt);border:1px solid var(--blue-bd);border-radius:10px;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--blue);line-height:1.6;}
-.date-pill{display:inline-flex;align-items:center;background:rgba(0,122,255,0.08);border:1px solid rgba(0,122,255,0.15);border-radius:6px;padding:2px 8px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:var(--font-mono);font-size:11px;color:#005ecb;margin-right:4px;margin-bottom:3px;transition:all .12s;}
+.date-pill{display:inline-flex;align-items:center;background:rgba(0,122,255,0.08);border:1px solid rgba(0,122,255,0.15);border-radius:6px;padding:2px 8px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:var(--font-mono);font-size:11px;color:#005ecb;margin-right:4px;margin-bottom:3px;transition:all .12px;}
 .date-pill:hover{background:rgba(0,122,255,0.15);border-color:rgba(0,122,255,0.30);}
 .cmp-summary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
 @media(max-width:900px){.cmp-summary-row{grid-template-columns:repeat(2,1fr);}}
@@ -870,19 +973,48 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
 .app-icon-wrap:hover{transform:scale(1.06);box-shadow:0 4px 18px rgba(0,122,255,0.28),0 0 0 1px rgba(0,0,0,0.3);}
 .app-icon-wrap:active{transform:scale(0.97);}
 
-/* ════ RESPONSIVE ════ */
-@media(max-width:1280px){.kpig{grid-template-columns:repeat(3,1fr)}.dsg{grid-template-columns:1fr 1fr}.ykr{grid-template-columns:repeat(3,1fr)}}
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+════════════════════════════════════════════════════════════ */
+@media(max-width:1280px){
+  .kpig{grid-template-columns:repeat(3,1fr)}
+  .dsg{grid-template-columns:1fr 1fr}
+  .ykr{grid-template-columns:repeat(3,1fr)}
+}
 @media(max-width:1024px){
+  /* On tablets, collapse sidebar to icon rail */
   #sidebar{width:var(--sbc);min-width:var(--sbc)}
-  #sidebar .sb-sub,#sidebar .rtst span:last-child,#sidebar .ngl,#sidebar .ni span:last-child,#sidebar .sb-ver{display:none}
+  #sidebar .sb-sub,
+  #sidebar .rtst span:last-child,
+  #sidebar .ngl,
+  #sidebar .ni span:last-child,
+  #sidebar .sb-ver{display:none}
   #sidebar .ni{justify-content:center;padding:11px 0}
-  .kpig{grid-template-columns:repeat(2,1fr)}.mgrid{grid-template-columns:repeat(3,1fr)}
+  .kpig{grid-template-columns:repeat(2,1fr)}
+  .mgrid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:700px){
   .kpig{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:12px;flex-wrap:nowrap;padding-bottom:6px}
   .kpig::-webkit-scrollbar{display:none}
   .kpi{min-width:160px;flex-shrink:0}
-  .dsg{grid-template-columns:1fr}.d2c{grid-template-columns:1fr}.ykr{grid-template-columns:repeat(2,1fr)}.mgrid{grid-template-columns:1fr 1fr}
+  .dsg{grid-template-columns:1fr}
+  .d2c{grid-template-columns:1fr}
+  .ykr{grid-template-columns:repeat(2,1fr)}
+  .mgrid{grid-template-columns:1fr 1fr}
+  /* Page padding tighter on phone */
+  .page{padding:12px 14px}
+  .ana-page{padding:12px 14px 80px}
+  #topbar{padding:10px 14px}
+  #ana-topbar{padding:10px 14px}
+  /* Topbar title smaller */
+  .pg-h{font-size:17px}
+  .pg-s{font-size:10px}
+}
+/* On mobile, #mw takes full width since sidebar is fixed overlay */
+@media(max-width:640px){
+  #mw{width:100%}
+  /* Move toast above the bottom to avoid bottom-nav overlap */
+  #tc{bottom:12px;right:12px}
 }
 
 </style>
@@ -891,9 +1023,15 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
 <div id="app">
 
 <!-- ══════════════════════════════════════════════════════════
+     SIDEBAR OVERLAY (mobile — dismisses the drawer on tap)
+══════════════════════════════════════════════════════════ -->
+<div id="sb-overlay" onclick="closeMobSB()"></div>
+
+<!-- ══════════════════════════════════════════════════════════
      SIDEBAR
 ══════════════════════════════════════════════════════════ -->
 <aside id="sidebar">
+  <!-- Desktop: collapse/expand toggle. Mobile: close drawer -->
   <div id="sb-tog" onclick="toggleSB()">❯</div>
   <div class="sb-brand">
     <div class="sb-logo">Fleet<span>Tyre</span></div>
@@ -906,16 +1044,16 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
   </div>
   <nav class="sb-nav">
     <div class="ngl">OPERATIONS</div>
-    <a class="ni on" data-pg="dash"  onclick="pg('dash')" ><span class="nico">◈</span><span>Dashboard</span></a>
-    <a class="ni"    data-pg="hist"  onclick="pg('hist')" ><span class="nico">📦</span><span>KPI History</span></a>
-    <a class="ni"    data-pg="yest"  onclick="pg('yest')" ><span class="nico">📋</span><span>Yesterday</span></a>
-    <a class="ni"    data-pg="sched" onclick="pg('sched')"><span class="nico">◫</span><span>Pre-Schedule</span></a>
-    <a class="ni"    data-pg="entry" onclick="pg('entry')"><span class="nico">✎</span><span>Daily Entry</span></a>
+    <a class="ni on" data-pg="dash"  onclick="pg('dash');closeMobSB()" ><span class="nico">◈</span><span>Dashboard</span></a>
+    <a class="ni"    data-pg="hist"  onclick="pg('hist');closeMobSB()" ><span class="nico">📦</span><span>KPI History</span></a>
+    <a class="ni"    data-pg="yest"  onclick="pg('yest');closeMobSB()" ><span class="nico">📋</span><span>Yesterday</span></a>
+    <a class="ni"    data-pg="sched" onclick="pg('sched');closeMobSB()"><span class="nico">◫</span><span>Pre-Schedule</span></a>
+    <a class="ni"    data-pg="entry" onclick="pg('entry');closeMobSB()"><span class="nico">✎</span><span>Daily Entry</span></a>
     <div class="ngl">REPORTS</div>
-    <a class="ni"    data-pg="grid"  onclick="pg('grid')" ><span class="nico">▦</span><span>Grid Report</span></a>
-    <a class="ni"    data-pg="log"   onclick="pg('log')"  ><span class="nico">▤</span><span>History Log</span></a>
+    <a class="ni"    data-pg="grid"  onclick="pg('grid');closeMobSB()" ><span class="nico">▦</span><span>Grid Report</span></a>
+    <a class="ni"    data-pg="log"   onclick="pg('log');closeMobSB()"  ><span class="nico">▤</span><span>History Log</span></a>
     <div class="ngl" style="color:var(--teal)">ANALYTICS</div>
-    <a class="ni"    data-pg="ana"   onclick="openAnalytics()" id="ni-ana">
+    <a class="ni"    data-pg="ana"   onclick="openAnalytics();closeMobSB()" id="ni-ana">
       <span class="nico" style="color:var(--teal)">📊</span><span>Analytics Hub</span>
     </a>
   </nav>
@@ -929,6 +1067,8 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
 
   <header id="topbar">
     <div style="display:flex;align-items:center;gap:12px;">
+      <!-- Mobile hamburger — only visible on ≤640px -->
+      <button id="mob-menu-btn" onclick="openMobSB()" aria-label="Open menu">☰</button>
       <div class="app-icon-wrap" title="FleetTyre Pro">
         <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
           <defs>
@@ -1093,7 +1233,16 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
       <div class="fw" style="width:165px;"><label>Inspection Date</label><input type="date" id="end"/></div>
       <button class="btn bs"  onclick="loadEntry()">↻ Load Schedule</button>
       <button class="btn bs"  onclick="openAddMod()">＋ Add Vehicle</button>
-      <button class="btn bp"  onclick="saveAll()">💾 Save All</button>
+      <!--
+        ══════════════════════════════════════════
+        REQUIREMENT 1 — SAVE ALL BUTTON IS HIDDEN
+        The button is kept in the DOM (so saveAll()
+        remains callable) but is permanently hidden
+        by  #save-all-btn { display:none !important }
+        declared at the top of the <style> block.
+        ══════════════════════════════════════════
+      -->
+      <button id="save-all-btn" class="btn bp" onclick="saveAll()">💾 Save All</button>
       <button class="btn bpu btn-sm" id="edit-btn" onclick="toggleEditMode()">🔓 Unlock Edit</button>
     </div></div>
     <div id="as-bar">
@@ -1452,6 +1601,73 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
 <!-- Toast container -->
 <div id="tc"></div>
 
+<!--
+  ════════════════════════════════════════════════════════════
+  MOBILE SIDEBAR JS — inline, tiny, runs immediately.
+  Sets --vh on load and resize (Requirement 2).
+  Provides openMobSB() / closeMobSB() for the drawer.
+  ════════════════════════════════════════════════════════════
+-->
+<script>
+/* ── --vh fix: real viewport height excluding browser chrome ── */
+(function setVH(){
+  function upd(){ document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px'); }
+  upd();
+  window.addEventListener('resize', upd);
+  window.addEventListener('orientationchange', function(){ setTimeout(upd, 150); });
+})();
+
+/* ── Mobile sidebar drawer helpers ── */
+function openMobSB(){
+  var sb = document.getElementById('sidebar');
+  var ov = document.getElementById('sb-overlay');
+  if(sb) sb.classList.add('mob-open');
+  if(ov) ov.style.display = 'block';
+  document.body.classList.add('sb-open');
+}
+function closeMobSB(){
+  var sb = document.getElementById('sidebar');
+  var ov = document.getElementById('sb-overlay');
+  if(sb) sb.classList.remove('mob-open');
+  if(ov) ov.style.display = 'none';
+  document.body.classList.remove('sb-open');
+}
+/* On desktop, the toggle button collapses — on mobile, it closes the drawer */
+/* The main toggleSB() in Part 02 handles the desktop case; we override the
+   sb-tog click on mobile to close the drawer instead. */
+document.addEventListener('DOMContentLoaded', function(){
+  var tog = document.getElementById('sb-tog');
+  if(!tog) return;
+  tog.addEventListener('click', function(e){
+    if(window.innerWidth <= 640){
+      e.stopPropagation();
+      closeMobSB();
+    }
+    /* Desktop: toggleSB() already bound via onclick in the HTML — no action needed here */
+  }, true /* capture so it fires before the onclick="" toggleSB() */);
+});
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     ▲▲▲  END OF PART 01  ▲▲▲
+     Connection point: paste Part 02 immediately below this line.
+     Part 02 starts with the Firebase SDK <script> tags.
+════════════════════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════════════════════════════
+     FleetTyre Pro v14.0 — PART 02 (JavaScript)
+     Paste immediately after Part 01's closing inline </script> tag.
+     Starts with Firebase SDK tags · Ends with </body></html>
+     ────────────────────────────────────────────────────────────
+     CHANGES v14.0:
+     [1] PSI_TARGETS: PM/TT/IT = 145 psi · PI = 135 psi
+     [2] RTG: PSI comparison fully disabled in Grid + Compare
+     [3] RTG GS sync: read-modify-write merge (no data loss)
+     [4] Fullscreen API: all vendor prefixes (webkit/moz/ms)
+     [5] Mobile --vh + hamburger complement Part 01 inline JS
+     [6] Save All: stub only — button hidden via CSS in Part 01
+     [7] Firebase config: UNCHANGED from v13.1
+════════════════════════════════════════════════════════════ -->
+
 <!-- Firebase SDK (primary CDN with jsdelivr fallback) -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js" onerror="window._fbAppFailed=true"></script>
 <script>if(window._fbAppFailed){document.write('<script src="https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-app.min.js"><\/script>');}</script>
@@ -1460,40 +1676,30 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
-   FleetTyre Pro v13.1 — PART 2 (JavaScript)
-   Complete file — paste immediately after Firebase SDK lines in Part 01
-   ───────────────────────────────────────────────────────────────────────
-   FIXES IN THIS VERSION:
-   [1] openAnalytics()  — adds body.analytics-mode; CSS hides sidebar+topbar
-   [2] closeAnalytics() — removes body.analytics-mode; restores main view
-   [3] pg(id)           — strips analytics-mode before navigating main pages
-   [4] apTh()           — syncs BOTH #th-tog AND #ana-th-tog theme buttons
-   [5] nowUpdate()      — sequential async chain, no race condition
-   [6] All 4 pillars    — .catch() blocks prevent freeze on Firebase errors
-   [7] wCls()           — hoisted as named function inside compare renderer
+   FleetTyre Pro v14.0 — PART 02  (Full JavaScript)
 ═══════════════════════════════════════════════════════════════════════ */
 
 /* ════════════════════════════════════════════════════════════
    GLOBAL STATE
 ════════════════════════════════════════════════════════════ */
 var S = {
-  rows:     [],       /* Daily Entry vehicle rows                */
-  activeRi: null,     /* Index of the form currently open        */
-  dashOff:  null,     /* Detach fn for live dashboard listener   */
-  editMode: false,    /* Unlock-edit toggle state                */
-  asTimers: {}        /* Auto-save debounce timer handles        */
+  rows:     [],      /* Daily Entry vehicle rows                */
+  activeRi: null,    /* Index of the form currently open        */
+  dashOff:  null,    /* Detach fn for live dashboard listener   */
+  editMode: false,   /* Unlock-edit toggle state                */
+  asTimers: {}       /* Auto-save debounce timer handles        */
 };
 
-var DB  = null;       /* Firebase Database reference             */
+var DB  = null;      /* Firebase Database reference             */
 
 var ANA = {
-  chart:        null, /* Chart.js doughnut instance              */
-  addLogsCache: [],   /* Cache used for CSV export               */
+  chart:        null,
+  addLogsCache: [],
   currentTab:   'dash'
 };
 
 /* ════════════════════════════════════════════════════════════
-   FIREBASE CONFIG
+   FIREBASE CONFIG — UNCHANGED from v13.1
 ════════════════════════════════════════════════════════════ */
 var FIREBASE_CONFIG = {
   apiKey:            "AIzaSyDQGtgT_YqJ9uJzCH60j0nzjOKm3K9sOHg",
@@ -1523,7 +1729,8 @@ function initFirebase() {
     var dot = document.getElementById('rdot'), lbl = document.getElementById('rlbl');
     if (dot) dot.className = 'rdot off';
     if (lbl) lbl.textContent = 'DB Offline';
-    showFBError('SDK Not Loaded', 'firebase is undefined — blocked CDN or file:// protocol', 'Serve via: python -m http.server 8080  OR  deploy to Netlify');
+    showFBError('SDK Not Loaded', 'firebase is undefined — blocked CDN or file:// protocol',
+      'Serve via: python -m http.server 8080  OR  deploy to Netlify');
     return;
   }
   try {
@@ -1545,7 +1752,8 @@ function initFirebase() {
     });
   } catch (e) { console.warn('[FB] conn listener:', e.message); }
   DB.ref('_ping').set({ ts: new Date().toISOString() }).catch(function (e) {
-    showFBError('Permission Denied', e.message, 'Firebase Console → Rules → ".read":true, ".write":true → Publish');
+    showFBError('Permission Denied', e.message,
+      'Firebase Console → Rules → ".read":true, ".write":true → Publish');
   });
 }
 
@@ -1553,16 +1761,39 @@ function initFirebase() {
    CONSTANTS
 ════════════════════════════════════════════════════════════ */
 var FLEET = {
-  PM:  { tyres: 6, label: 'Prime Mover'         },
-  TT:  { tyres: 8, label: 'Terminal Trailer'     },
-  PI:  { tyres: 6, label: 'Type of PM'           },
-  IT:  { tyres: 8, label: 'Type of Trailer'      },
-  RTG: { tyres: 8, label: 'Rubber Tyred Gantry'  }
+  PM:  { tyres: 6, label: 'Prime Mover'        },
+  TT:  { tyres: 8, label: 'Terminal Trailer'    },
+  PI:  { tyres: 6, label: 'Type of PM'          },
+  IT:  { tyres: 8, label: 'Type of Trailer'     },
+  RTG: { tyres: 8, label: 'Rubber Tyred Gantry' }
 };
 var DAILY = { PM: 10, TT: 10, PI: 4, IT: 4, RTG: 4 };
 var CRIT  = 4;
 var WARN  = 6;
 var GS_URL = 'https://script.google.com/macros/s/AKfycbzB1rqyrxK7V4Bwd_fD0cIoMFBCGmnfyw464X_l9tGmf-fl3F7BMQs8Gsz2JzI6v2276A/exec';
+
+/* ════════════════════════════════════════════════════════════
+   [NEW v14] PSI TARGETS
+   PM / TT / IT = 145 psi
+   PI            = 135 psi
+   RTG           = null  → NO PSI comparison applied
+════════════════════════════════════════════════════════════ */
+var PSI_TARGETS = { PM: 145, TT: 145, IT: 145, PI: 135, RTG: null };
+
+/**
+ * Returns the PSI target for a given vehicle type string,
+ * or null if no target applies (RTG / unknown).
+ */
+function getPsiTarget(vtype) {
+  var vt = (vtype || '').toUpperCase().trim();
+  if (PSI_TARGETS.hasOwnProperty(vt)) return PSI_TARGETS[vt];
+  /* Fallback: detect from prefix of a full Vehicle ID string */
+  var order = ['RTG', 'PM', 'TT', 'PI', 'IT'];
+  for (var i = 0; i < order.length; i++) {
+    if (vt.indexOf(order[i]) === 0) return PSI_TARGETS[order[i]];
+  }
+  return null;
+}
 
 /* ════════════════════════════════════════════════════════════
    UTILITY HELPERS
@@ -1578,10 +1809,10 @@ function tyOf(v) {
   for (var i = 0; i < a.length; i++) if (u.indexOf(a[i]) === 0) return a[i];
   return null;
 }
-function tc(t)          { return (FLEET[t] && FLEET[t].tyres) || 6; }
-function bvid(type, num){ var s = String(num || '').trim().toUpperCase(); return s ? (type + '-' + s.replace(new RegExp('^' + type + '-?'), '')) : ''; }
-function dCls(d)        { if (d === null || isNaN(d)) return ''; return d <= CRIT ? 'a-cr' : d <= WARN ? 'a-wn' : 'a-ok'; }
-function pad2(n)        { return String(n).padStart(2, '0'); }
+function tc(t)           { return (FLEET[t] && FLEET[t].tyres) || 6; }
+function bvid(type, num) { var s = String(num || '').trim().toUpperCase(); return s ? (type + '-' + s.replace(new RegExp('^' + type + '-?'), '')) : ''; }
+function dCls(d)         { if (d === null || isNaN(d)) return ''; return d <= CRIT ? 'a-cr' : d <= WARN ? 'a-wn' : 'a-ok'; }
+function pad2(n)         { return String(n).padStart(2, '0'); }
 
 function fmtDate(raw) {
   if (!raw) return '';
@@ -1595,7 +1826,7 @@ function readNum(id) {
   var n = parseFloat(v); return isNaN(n) ? null : n;
 }
 function safeNum(v) { var n = parseFloat(v); return (!isNaN(n) && n !== 0) ? n : null; }
-function _avg(arr)  { return arr.length ? arr.reduce(function(s,v){ return s+v; },0) / arr.length : null; }
+function _avg(arr)  { return arr.length ? arr.reduce(function(s,v){ return s+v; }, 0) / arr.length : null; }
 
 function normalizeTyres(raw) {
   if (!raw) return [];
@@ -1618,26 +1849,101 @@ function normalizeTyres(raw) {
 
 function toast(msg, tp, ms) {
   tp = tp||'info'; ms = ms||3200;
-  var c = document.getElementById('tc'); if(!c) return;
+  var c = document.getElementById('tc'); if (!c) return;
   var t = document.createElement('div');
   t.className = 'toast t' + (tp==='gs'?'gs':tp);
   t.innerHTML = (tp==='ok'?'<span>✓</span>':tp==='err'?'<span>✕</span>':tp==='gs'?'<span>⬆</span>':'<span>ℹ</span>') + ' ' + esc(msg);
   c.appendChild(t);
-  setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, ms);
+  setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, ms);
+}
+
+/* ════════════════════════════════════════════════════════════
+   FULLSCREEN API  [NEW v14]
+   Supports: standard · webkit · moz · ms vendor prefixes.
+   Button is injected into both topbars by _injectFSButton().
+════════════════════════════════════════════════════════════ */
+function _isFullscreen() {
+  return !!(document.fullscreenElement    ||
+            document.webkitFullscreenElement ||
+            document.mozFullScreenElement    ||
+            document.msFullscreenElement);
+}
+
+function toggleFullscreen() {
+  var el = document.documentElement;
+  if (!_isFullscreen()) {
+    if      (el.requestFullscreen)       el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    else if (el.mozRequestFullScreen)    el.mozRequestFullScreen();
+    else if (el.msRequestFullscreen)     el.msRequestFullscreen();
+  } else {
+    if      (document.exitFullscreen)       document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    else if (document.mozCancelFullScreen)  document.mozCancelFullScreen();
+    else if (document.msExitFullscreen)     document.msExitFullscreen();
+  }
+}
+
+function _updateFSBtns() {
+  var label = _isFullscreen() ? '⛶ Exit' : '⛶ Full';
+  document.querySelectorAll('.fs-toggle-btn').forEach(function(b){ b.textContent = label; });
+}
+
+function _injectFSButton() {
+  /* Inject into main topbar */
+  var tr = document.querySelector('.topbar-r');
+  if (tr && !document.getElementById('fs-btn-main')) {
+    var b = document.createElement('button');
+    b.id = 'fs-btn-main';
+    b.className = 'btn bs btn-sm fs-toggle-btn';
+    b.textContent = '⛶ Full';
+    b.onclick = toggleFullscreen;
+    b.style.minHeight = '36px';
+    tr.insertBefore(b, tr.firstChild);
+  }
+  /* Inject into analytics topbar */
+  var ar = document.querySelector('.ana-topbar-r');
+  if (ar && !document.getElementById('fs-btn-ana')) {
+    var ba = document.createElement('button');
+    ba.id = 'fs-btn-ana';
+    ba.className = 'btn bs btn-sm fs-toggle-btn';
+    ba.textContent = '⛶ Full';
+    ba.onclick = toggleFullscreen;
+    ba.style.minHeight = '36px';
+    ar.insertBefore(ba, ar.firstChild);
+  }
+  /* Listen for all vendor fullscreen-change events */
+  ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(function(ev){
+    document.addEventListener(ev, _updateFSBtns);
+  });
 }
 
 /* ════════════════════════════════════════════════════════════
    SIDEBAR / THEME / CLOCK
 ════════════════════════════════════════════════════════════ */
 var _sbCol = window.innerWidth <= 1024;
-function apSB() { document.getElementById('sidebar').classList.toggle('col', _sbCol); }
-function toggleSB() { _sbCol = !_sbCol; apSB(); }
+function apSB() {
+  var sb = document.getElementById('sidebar');
+  if (!sb) return;
+  /* On mobile the drawer state is managed by Part 01 inline JS;
+     on desktop we toggle the icon-rail (.col) class. */
+  if (window.innerWidth > 640) {
+    sb.classList.toggle('col', _sbCol);
+  }
+}
+function toggleSB() {
+  /* Desktop: toggle icon-rail collapse */
+  if (window.innerWidth > 640) {
+    _sbCol = !_sbCol;
+    apSB();
+  }
+  /* Mobile: handled by openMobSB / closeMobSB in Part 01 inline JS */
+}
 apSB();
 
 var _dark = false;
 try { if (window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches) _dark = true; } catch(e){}
 
-/* [FIX #4] — syncs both theme buttons every time */
 function apTh() {
   if (_dark) {
     document.body.classList.add('dark-mode');
@@ -1647,10 +1953,7 @@ function apTh() {
     document.documentElement.style.colorScheme = 'light';
   }
   var label = _dark ? '☀️ Light' : '🌙 Dark';
-  var b1 = document.getElementById('th-tog');
-  var b2 = document.getElementById('ana-th-tog');
-  if (b1) b1.innerHTML = label;
-  if (b2) b2.innerHTML = label;
+  ['th-tog','ana-th-tog'].forEach(function(id){ var b = document.getElementById(id); if(b) b.innerHTML = label; });
 }
 function toggleTh() { _dark = !_dark; apTh(); }
 
@@ -1675,13 +1978,56 @@ _tick();
 ════════════════════════════════════════════════════════════ */
 function _dbCheck() { if (!DB) { console.warn('[DB] offline'); return false; } return true; }
 
-function fbSave(date, vid, data) {
+/* Standard save for PM / TT / PI / IT */
+function _fbSetRecord(date, vid, data) {
   data.savedAt = new Date().toISOString();
-  if (!_dbCheck()) { console.warn('[fbSave] offline'); return Promise.resolve({offline:true}); }
+  if (!_dbCheck()) return Promise.resolve({ offline: true });
   return DB.ref('inspections/' + fk(date) + '/' + fk(vid)).set(data)
     .then(function(){ console.log('[fbSave] ✓', vid, date); })
     .catch(function(err){ console.error('[fbSave] ✗', err.code, err.message); throw err; });
 }
+
+/* ────────────────────────────────────────────────────────────
+   [NEW v14] RTG MERGE SAVE
+   For RTG vehicles we READ the existing Firebase record first,
+   then MERGE the new tyre readings on top so previously-saved
+   positions are never silently wiped.
+──────────────────────────────────────────────────────────── */
+function _fbSaveRTG(date, vid, data) {
+  data.savedAt = new Date().toISOString();
+  if (!_dbCheck()) return Promise.resolve({ offline: true });
+  var ref = DB.ref('inspections/' + fk(date) + '/' + fk(vid));
+  return ref.once('value').then(function(snap) {
+    var existing = snap.exists() ? snap.val() : {};
+    /* Merge tyre positions: keep existing values unless the
+       incoming record explicitly provides a non-null reading. */
+    var existingTyres = existing.tyres || {};
+    var newTyres      = data.tyres || {};
+    var mergedTyres   = {};
+    /* Copy all existing positions first */
+    Object.keys(existingTyres).forEach(function(pos) { mergedTyres[pos] = existingTyres[pos]; });
+    /* Overlay with new readings only where depth or pressure is provided */
+    Object.keys(newTyres).forEach(function(pos) {
+      var nt = newTyres[pos];
+      if ((nt.depth !== null && nt.depth !== undefined) ||
+          (nt.pressure !== null && nt.pressure !== undefined)) {
+        mergedTyres[pos] = nt;
+      } else if (!mergedTyres[pos]) {
+        mergedTyres[pos] = nt; /* keep skeleton for position reference */
+      }
+    });
+    var merged = Object.assign({}, existing, data, { tyres: mergedTyres, savedAt: data.savedAt });
+    return ref.set(merged).then(function(){ console.log('[fbSave RTG merge] ✓', vid, date); });
+  }).catch(function(err){ console.error('[fbSave RTG merge] ✗', err.code, err.message); throw err; });
+}
+
+/** Public save entry point — routes RTG through merge path */
+function fbSave(date, vid, data) {
+  var vtype = (data.vehicleType || tyOf(vid) || '').toUpperCase();
+  if (vtype === 'RTG') return _fbSaveRTG(date, vid, data);
+  return _fbSetRecord(date, vid, data);
+}
+
 function fbDel(date, vid) {
   if (!_dbCheck()) return Promise.reject(new Error('DB not ready'));
   return DB.ref('inspections/' + fk(date) + '/' + fk(vid)).remove();
@@ -1730,6 +2076,9 @@ function fbRange(from, to) {
 
 /* ════════════════════════════════════════════════════════════
    GOOGLE SHEETS SYNC
+   [NEW v14] RTG vehicles send mergeMode:'append' so the
+   Apps Script can upsert (update-or-insert) rather than
+   blindly appending a new row each time.
 ════════════════════════════════════════════════════════════ */
 function syncToGS(data) {
   if (!GS_URL || !data) return;
@@ -1751,24 +2100,34 @@ function syncToGS(data) {
     tyresList.sort(function(a,b){ return a.position-b.position; });
   }
   if (!tyresList.length) { toast('GS sync skipped — 0 tyres for '+data.vehicleId,'err',5000); return; }
+
+  var vtype = (data.vehicleType || tyOf(data.vehicleId) || '').toUpperCase();
+  var isRTG = vtype === 'RTG';
+
   var payload = {
-    vehicleId:   String(data.vehicleId   ||''),
-    vehicleType: String(data.vehicleType ||''),
-    date:        fmtDate(data.date       ||''),
-    km:          (data.km&&data.km!==0&&!isNaN(Number(data.km)))?Number(data.km):null,
-    inTime:      String(data.inTime      ||''),
-    outTime:     String(data.outTime     ||''),
-    inspector:   String(data.inspector   ||''),
-    remarks:     String(data.remarks     ||''),
-    skipReason:  String(data.skipReason  ||''),
-    hasAlerts:   !!data.hasAlerts,
-    isAdditional:!!data.isAdditional,
-    savedAt:     String(data.savedAt     ||new Date().toISOString()),
-    tyres:       tyresList
+    vehicleId:    String(data.vehicleId   ||''),
+    vehicleType:  String(data.vehicleType ||''),
+    date:         fmtDate(data.date       ||''),
+    km:           (data.km&&data.km!==0&&!isNaN(Number(data.km)))?Number(data.km):null,
+    inTime:       String(data.inTime      ||''),
+    outTime:      String(data.outTime     ||''),
+    inspector:    String(data.inspector   ||''),
+    remarks:      String(data.remarks     ||''),
+    skipReason:   String(data.skipReason  ||''),
+    hasAlerts:    !!data.hasAlerts,
+    isAdditional: !!data.isAdditional,
+    savedAt:      String(data.savedAt     ||new Date().toISOString()),
+    tyres:        tyresList,
+    /* [NEW v14] RTG merge key — Apps Script uses this to update
+       an existing row rather than appending a duplicate.        */
+    mergeMode:    isRTG ? 'upsert' : 'append',
+    vehicleKey:   fmtDate(data.date||'') + '|' + (data.vehicleId||'')
   };
+
   var dot = document.getElementById('gsdot'), lbl = document.getElementById('gslbl');
   if (dot) dot.className = 'gsdot';
   if (lbl) lbl.textContent = 'GSheets: ↑ Syncing…';
+
   fetch(GS_URL, { method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(payload) })
     .then(function(resp){
       if (dot) dot.className = 'gsdot gsok';
@@ -1871,7 +2230,7 @@ function init() {
   if (window.location.protocol === 'file:') {
     var bar = document.getElementById('as-bar');
     if (bar) {
-      bar.style.background='rgba(255,159,10,0.1)'; bar.style.borderColor='rgba(255,159,10,0.3)'; bar.style.color='#FF9F0A';
+      bar.style.background='rgba(255,159,10,0.1)';bar.style.borderColor='rgba(255,159,10,0.3)';bar.style.color='#FF9F0A';
       bar.innerHTML='⚠ <strong>Offline mode</strong> — Firebase disabled on file:// · GS sync still active · <a href="https://app.netlify.com/drop" target="_blank" style="color:#FF9F0A;">Deploy to Netlify</a>';
     }
   }
@@ -1882,17 +2241,13 @@ function init() {
   var mn = document.getElementById('mnum'); if (mn) mn.addEventListener('input',  updPrev);
   var mt = document.getElementById('mtype'); if (mt) mt.addEventListener('change', updPrev);
   buildSchedBlocks();
+  _injectFSButton();   /* [NEW v14] Fullscreen button in both topbars */
   loadDash();
 }
 document.addEventListener('DOMContentLoaded', init);
 
 /* ════════════════════════════════════════════════════════════
-   NAVIGATION  [FIX #3]
-   pg(id) handles MAIN pages only.
-   If analytics-mode is currently active, strip it first so the
-   sidebar and main wrapper are restored before switching pages.
-   openAnalytics() / closeAnalytics() are the sole entry points
-   for the analytics hub — CSS does all show/hide via the class.
+   NAVIGATION
 ════════════════════════════════════════════════════════════ */
 var _PMETA = {
   dash:  ['Dashboard',           'Real-time fleet overview · S.A.G.T'],
@@ -1905,15 +2260,12 @@ var _PMETA = {
 };
 
 function pg(id) {
-  /* [FIX #1+#3] If analytics mode is on, turn it off first */
   if (document.body.classList.contains('analytics-mode')) {
     document.body.classList.remove('analytics-mode');
     var niAna = document.getElementById('ni-ana');
     if (niAna) niAna.classList.remove('on');
   }
-  /* Stop live dashboard listener when leaving dashboard */
   if (id !== 'dash' && S.dashOff) { S.dashOff(); S.dashOff = null; }
-  /* Activate the requested page */
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
   document.querySelectorAll('.ni').forEach(function(n){ n.classList.remove('on'); });
   var pel = document.getElementById('page-'+id); if (pel) pel.classList.add('on');
@@ -1924,41 +2276,26 @@ function pg(id) {
 }
 
 /* ════════════════════════════════════════════════════════════
-   ANALYTICS HUB — open / close / tab switch  [FIX #1 + #2]
-   The CSS in Part 01 handles ALL show/hide via body.analytics-mode:
-     body.analytics-mode #sidebar     { display:none !important }
-     body.analytics-mode #mw          { display:none !important }
-     body.analytics-mode #analytics-hub { display:flex !important }
-     body.analytics-mode #ana-topbar  { display:flex }
-   We only need to add / remove the class here.
+   ANALYTICS HUB — open / close / tab switch
 ════════════════════════════════════════════════════════════ */
 function openAnalytics() {
-  /* Mark all main nav items inactive */
   document.querySelectorAll('.ni').forEach(function(n){ n.classList.remove('on'); });
   var niAna = document.getElementById('ni-ana'); if (niAna) niAna.classList.add('on');
-  /* Detach live dashboard listener to save bandwidth */
   if (S.dashOff) { S.dashOff(); S.dashOff = null; }
-  /* Add the class — CSS instantly hides sidebar, #mw, #topbar and shows hub */
   document.body.classList.add('analytics-mode');
-  /* Pre-fill today's date into analytics date pickers if empty */
   var t = td();
   ['ana-date','addlogs-date'].forEach(function(id){
     var e = document.getElementById(id); if (e && !e.value) e.value = t;
   });
-  /* Sync the analytics theme button label */
   var b2 = document.getElementById('ana-th-tog');
   if (b2) b2.innerHTML = _dark ? '☀️ Light' : '🌙 Dark';
-  /* Open the dashboard sub-tab by default */
   anaTab('dash');
-  /* Populate compare vehicle datalist after a short delay */
   setTimeout(cmpFillVidList, 400);
 }
 
 function closeAnalytics() {
-  /* Remove the class — CSS instantly restores sidebar, #mw, #topbar */
   document.body.classList.remove('analytics-mode');
   var niAna = document.getElementById('ni-ana'); if (niAna) niAna.classList.remove('on');
-  /* Navigate back to the main dashboard */
   pg('dash');
 }
 
@@ -2259,15 +2596,6 @@ function saveSched(){
   if(!date){toast('Select a date','err');return;}
   fbSS(date,_getSchedV()).then(function(){toast('Schedule saved ✓','ok');}).catch(function(e){toast('Save error: '+e.message,'err');});
 }
-
-/* ────────────────────────────────────────────────────────────
-   nowUpdate — [FIX #5] Sequential async chain, no race condition
-   1. fbSS saves the schedule to Firebase
-   2. Set the entry date input synchronously
-   3. Navigate to entry page synchronously
-   4. Return loadEntry() — next .then fires only after load completes
-   5. Show success toast
-──────────────────────────────────────────────────────────── */
 function nowUpdate(){
   var date=document.getElementById('scd').value;
   if(!date){toast('Select schedule date','err');return;}
@@ -2280,7 +2608,6 @@ function nowUpdate(){
     .then(function(){ toast('Pushed to Daily Entry for '+date,'ok'); })
     .catch(function(e){ toast('Push failed: '+e.message,'err'); });
 }
-
 function deleteSchedFull(){
   var date=document.getElementById('scd').value;
   if(!date){toast('Select a date','err');return;}
@@ -2390,16 +2717,13 @@ function saveRow(ri){
     syncToGS(data);
   }).catch(function(e){ toast('Save error: '+((e.code?e.code+': ':'')+e.message),'err',6000); syncToGS(data); });
 }
+
+/* [v14] Save All — stub. Button is hidden via CSS in Part 01.
+   Function retained to prevent onclick="" JS errors.           */
 function saveAll(){
-  var ps=S.rows.map(function(row,i){
-    var d=_colRow(i); if(!d||!d.date) return Promise.resolve();
-    return fbSave(d.date,d.vehicleId,d).then(function(){S.rows[i].data=d;syncToGS(d);}).catch(function(e){console.error('[saveAll]',d.vehicleId,e.message);syncToGS(d);});
-  });
-  Promise.all(ps).then(function(){
-    renderPick(); if(S.activeRi!==null) renderForm(S.activeRi);
-    toast((DB?'All saved ✓ FB+GS':'Sent to GS ✓ (offline)'),'ok');
-  });
+  toast('Use the individual 💾 Save button on each vehicle form.','info');
 }
+
 function clrRow(ri){ if(!confirm('Clear all data for this vehicle?')) return; S.rows[ri].data=null; renderPick(); renderForm(ri); }
 function permDelRow(ri){
   var row=S.rows[ri]; if(!row) return;
@@ -2424,6 +2748,10 @@ function confirmAdd(){
 
 /* ════════════════════════════════════════════════════════════
    GRID REPORT
+   [NEW v14] PSI threshold logic:
+     RTG  → no PSI comparison (skip gp-cr highlight)
+     PM / TT / IT → threshold = 145 psi
+     PI           → threshold = 135 psi
 ════════════════════════════════════════════════════════════ */
 function buildGrid(){
   var from=document.getElementById('gf').value,to=document.getElementById('gt').value,ft=document.getElementById('gtype').value;
@@ -2470,8 +2798,23 @@ function buildGrid(){
           var t=tyreMap[p+1]||{};
           var psi=(t.pressure!=null&&t.pressure!==0)?t.pressure:'—';
           var dep=(t.depth!=null&&t.depth!==0)?parseFloat(t.depth):null;
+
+          /* [NEW v14] PSI threshold — RTG excluded, PM/TT/IT=145, PI=135 */
           var psiColor='';
-          if(psi!=='—'){var psiNum=Number(psi),vtype=(type||'').toUpperCase(),vidPfx=(vid||'').toUpperCase().replace(/[\s\-_]/g,''),threshold=0;if(vtype==='PM'||vtype==='TT'||vtype==='IT'||vtype==='RTG'||vidPfx.indexOf('PM')===0||vidPfx.indexOf('TT')===0||vidPfx.indexOf('IT')===0||vidPfx.indexOf('RTG')===0)threshold=140;else if(vtype==='PI'||vidPfx.indexOf('PI')===0)threshold=130;if(threshold>0&&!isNaN(psiNum)&&psiNum<threshold)psiColor=' gp-cr';}
+          if(psi!=='—'){
+            var psiNum    = Number(psi);
+            var vt2       = (type||'').toUpperCase();
+            var vidPfx    = (vid||'').toUpperCase().replace(/[\s\-_]/g,'');
+            var isRTG     = vt2==='RTG' || vidPfx.indexOf('RTG')===0;
+            var threshold = 0;
+            if (!isRTG) {
+              if (vt2==='PI' || vidPfx.indexOf('PI')===0)               threshold=135;
+              else if (vt2==='PM'||vt2==='TT'||vt2==='IT'||
+                       vidPfx.indexOf('PM')===0||vidPfx.indexOf('TT')===0||vidPfx.indexOf('IT')===0) threshold=145;
+            }
+            if(threshold>0&&!isNaN(psiNum)&&psiNum<threshold) psiColor=' gp-cr';
+          }
+
           var depCls='';if(dep!==null){if(dep<=4)depCls=' gd-cr';else if(dep<=6)depCls=' gd-wn';}
           parts.push('<td class="gdc'+psiColor+'" style="border-left:1px solid rgba(10,132,255,0.08);">'+psi+'</td>');
           parts.push('<td class="gdc'+depCls+'">'+(dep!==null?dep.toFixed(2):'—')+'</td>');
@@ -2579,7 +2922,7 @@ function exportLogXL(){
 }
 
 /* ════════════════════════════════════════════════════════════
-   PILLAR 1 — ANALYTICS DASHBOARD  [FIX #6: .catch added]
+   ANALYTICS — DASHBOARD (Pillar 1)
 ════════════════════════════════════════════════════════════ */
 function loadAnalyticsDash(){
   var date=(document.getElementById('ana-date')||{value:''}).value;
@@ -2602,12 +2945,12 @@ function _renderAnalyticsDash(date,sched,insps){
   var schedVids={}; sched.forEach(function(s){schedVids[s.vid]=1;});
   var doneSet={},skipMap={};
   Object.keys(insps).forEach(function(id){if(insps[id].savedAt&&!insps[id].skipReason)doneSet[id]=true;if(insps[id].skipReason)skipMap[id]=insps[id].skipReason;});
-  var schedDone   = sched.filter(function(s){return  doneSet[s.vid];}).length;
-  var schedSkip   = sched.filter(function(s){return  skipMap[s.vid];}).length;
-  var pending     = sched.filter(function(s){return !doneSet[s.vid]&&!skipMap[s.vid];}).length;
-  var addVids     = Object.keys(insps).filter(function(v){return !schedVids[v]&&insps[v].savedAt&&!insps[v].skipReason;});
-  var additional  = addVids.length;
-  var skippedTotal= schedSkip+Object.keys(insps).filter(function(v){return !!insps[v].skipReason;}).length;
+  var schedDone  = sched.filter(function(s){return  doneSet[s.vid];}).length;
+  var schedSkip  = sched.filter(function(s){return  skipMap[s.vid];}).length;
+  var pending    = sched.filter(function(s){return !doneSet[s.vid]&&!skipMap[s.vid];}).length;
+  var addVids    = Object.keys(insps).filter(function(v){return !schedVids[v]&&insps[v].savedAt&&!insps[v].skipReason;});
+  var additional = addVids.length;
+  var skippedTotal=schedSkip+Object.keys(insps).filter(function(v){return !!insps[v].skipReason;}).length;
   var critCount=0;
   Object.keys(insps).forEach(function(vid){var rec=insps[vid];if(rec.skipReason)return;(rec.tyres||[]).forEach(function(t){var dep=parseFloat(t.depth);if(!isNaN(dep)&&dep>0&&dep<=CRIT)critCount++;});});
   stx('ana-k-sched',schedDone);stx('ana-k-add',additional);stx('ana-k-skip',skippedTotal);stx('ana-k-crit',critCount);
@@ -2685,7 +3028,11 @@ function _renderPieChart(scheduled,additional,skipped,pending){
 }
 
 /* ════════════════════════════════════════════════════════════
-   PILLAR 2 — COMPARE TOOL  [FIX #6: .catch, FIX #7: wCls hoisted]
+   ANALYTICS — COMPARE TOOL (Pillar 2)
+   [NEW v14] PSI comparison against targets:
+     PM / TT / IT → target 145 psi
+     PI           → target 135 psi
+     RTG          → raw PSI displayed, NO target comparison
 ════════════════════════════════════════════════════════════ */
 function cmpFillVidList(){
   var date=(document.getElementById('ana-date')||{value:''}).value||td();
@@ -2695,7 +3042,7 @@ function cmpFillVidList(){
     [results[0],results[1]].forEach(function(dayData){Object.keys(dayData).forEach(function(vid){seen[vid]=1;});});
     var dl=document.getElementById('cmp-vid-list'); if(!dl) return;
     dl.innerHTML=Object.keys(seen).sort().map(function(vid){return '<option value="'+esc(vid)+'"></option>';}).join('');
-  }).catch(function(){/* non-critical — datalist is optional */});
+  }).catch(function(){});
 }
 
 function cmpLoadVehicleDates(){
@@ -2760,7 +3107,7 @@ function runSameVehicleCompare(){
 }
 
 function _renderSameVehicleCompare(vid,dateA,recA,dateB,recB){
-  /* [FIX #7] wCls declared as named function at top of scope — fully hoisted */
+
   function wCls(v){ return v===null?'wear-ok':Math.abs(v)>2?'wear-crit':Math.abs(v)>0.8?'wear-warn':'wear-ok'; }
 
   function condStatus(dep){
@@ -2778,11 +3125,16 @@ function _renderSameVehicleCompare(vid,dateA,recA,dateB,recB){
     if(worn<4.0)    return {label:'High wear',          cls:'wear-warn'};
     return                {label:'Critical wear',       cls:'wear-crit'};
   }
-  function psiColor(psi,vtype){
-    if(!psi)return '#8e8e93';
-    var thresh=(vtype==='PI')?130:140;
-    if(psi<thresh-20)return '#d70015';
-    if(psi<thresh)   return '#8a5000';
+
+  /* [NEW v14] PSI colour helper — RTG gets neutral colour, others vs target */
+  function psiColor(psi, vtype) {
+    if (!psi) return '#8e8e93';
+    var vt = (vtype||'').toUpperCase();
+    if (vt === 'RTG') return '#8e8e93'; /* No PSI comparison for RTG */
+    var target = getPsiTarget(vt);
+    if (target === null) return '#8e8e93';
+    if (psi < target - 20) return '#d70015';
+    if (psi < target)      return '#8a5000';
     return '#1a8733';
   }
 
@@ -2797,6 +3149,11 @@ function _renderSameVehicleCompare(vid,dateA,recA,dateB,recB){
   var kmRun=(kmA!==null&&kmB!==null)?(kmB-kmA):null;
   var vtA=recA?recA.vehicleType:(tyOf(vid)||'PM');
   var vtB=recB?recB.vehicleType:(tyOf(vid)||'PM');
+  /* Determine single effective type for PSI target (A takes precedence) */
+  var effectiveType = vtA || vtB || '';
+  var psiTarget = getPsiTarget(effectiveType); /* null for RTG — means no target comparison */
+  var isRTG     = (effectiveType.toUpperCase() === 'RTG');
+
   var perPos=positions.map(function(pos){
     var tA=tmA[pos]||{},tB=tmB[pos]||{};
     var dA=safeNum(tA.depth),dB=safeNum(tB.depth),pA=safeNum(tA.pressure),pB=safeNum(tB.pressure);
@@ -2840,18 +3197,64 @@ function _renderSameVehicleCompare(vid,dateA,recA,dateB,recB){
   var dg=document.getElementById('cmp-detail-grid');
   if(dg){dg.innerHTML=buildCard(dateA,recA,vtA,'v1-head')+buildCard(dateB,recB,vtB,'v2-head');}
 
-  /* PSI bars */
+  /* ── PSI BARS [NEW v14]
+     Non-RTG: show reading vs target (e.g. "142 psi  −3 from target 145")
+     RTG:     show raw reading only, no target reference                  */
   var psiBars=document.getElementById('cmp-psi-bars');
   if(psiBars){
     if(!positions.length){psiBars.innerHTML='<div class="empty">No tyre data found</div>';}
     else{
-      var maxP=0;perPos.forEach(function(p){if(p.pA&&p.pA>maxP)maxP=p.pA;if(p.pB&&p.pB>maxP)maxP=p.pB;});if(!maxP)maxP=200;
+      var maxP=0;
+      perPos.forEach(function(p){if(p.pA&&p.pA>maxP)maxP=p.pA;if(p.pB&&p.pB>maxP)maxP=p.pB;});
+      if(!maxP) maxP=200;
+      /* Include target in scale if applicable */
+      if(psiTarget!==null&&psiTarget>maxP) maxP=psiTarget;
+
       psiBars.innerHTML=perPos.map(function(p){
-        var pct1=p.pA?Math.min(100,p.pA/maxP*100):0,pct2=p.pB?Math.min(100,p.pB/maxP*100):0;
-        var c1=psiColor(p.pA,vtA),c2=psiColor(p.pB,vtB);
-        var diffStr=p.psiDiff!==null?'<span style="font-family:var(--font-mono);font-size:9px;color:'+(p.psiDiff<-10?'#d70015':p.psiDiff<0?'#8a5000':'#1a8733')+';">Δ'+(p.psiDiff>0?'+':'')+p.psiDiff+' psi</span>':'';
-        return '<div class="cmp-bar-row"><div class="cmp-bar-pos">P#'+pad2(p.pos)+'<br>'+diffStr+'</div><div class="cmp-bar-side cmp-bar-v1"><div class="cmp-bar-label"><span class="cmp-bar-name">Date A ('+dateA+')</span><span class="cmp-bar-val" style="color:'+c1+';">'+(p.pA!==null?p.pA+' psi':'—')+'</span></div><div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pct1+'%;background:'+(p.pA!==null&&p.pA<130?'#FF3B30':'#007AFF')+'"></div></div></div><div class="cmp-bar-side cmp-bar-v2"><div class="cmp-bar-label"><span class="cmp-bar-name">Date B ('+dateB+')</span><span class="cmp-bar-val" style="color:'+c2+';">'+(p.pB!==null?p.pB+' psi':'—')+'</span></div><div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pct2+'%;background:'+(p.pB!==null&&p.pB<130?'#FF3B30':'#32ADE6')+'"></div></div></div></div>';
+        var pct1=p.pA?Math.min(100,p.pA/maxP*100):0;
+        var pct2=p.pB?Math.min(100,p.pB/maxP*100):0;
+        var c1=psiColor(p.pA,vtA), c2=psiColor(p.pB,vtB);
+
+        /* Delta from target for each date — omit for RTG */
+        var deltaA = (!isRTG && psiTarget!==null && p.pA!==null) ? (p.pA - psiTarget) : null;
+        var deltaB = (!isRTG && psiTarget!==null && p.pB!==null) ? (p.pB - psiTarget) : null;
+
+        function fmtDelta(delta){
+          if(delta===null) return '';
+          var col=delta<-20?'#d70015':delta<0?'#8a5000':'#1a8733';
+          return '<span style="font-family:var(--font-mono);font-size:9px;color:'+col+';margin-left:4px;">'+(delta>0?'+':'')+delta+' from '+psiTarget+'psi target</span>';
+        }
+
+        /* Between-date PSI change */
+        var diffStr=p.psiDiff!==null?'<span style="font-family:var(--font-mono);font-size:9px;color:'+(p.psiDiff<-10?'#d70015':p.psiDiff<0?'#8a5000':'#1a8733')+';">Δ'+(p.psiDiff>0?'+':'')+p.psiDiff+' psi A→B</span>':'';
+
+        return '<div class="cmp-bar-row">'+
+          '<div class="cmp-bar-pos">P#'+pad2(p.pos)+'<br>'+diffStr+'</div>'+
+          '<div class="cmp-bar-side cmp-bar-v1">'+
+            '<div class="cmp-bar-label">'+
+              '<span class="cmp-bar-name">Date A ('+dateA+')</span>'+
+              '<span class="cmp-bar-val" style="color:'+c1+';">'+(p.pA!==null?p.pA+' psi':'—')+fmtDelta(deltaA)+'</span>'+
+            '</div>'+
+            '<div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pct1+'%;background:'+(p.pA!==null&&psiTarget!==null&&p.pA<psiTarget?'#FF3B30':'#007AFF')+'"></div></div>'+
+          '</div>'+
+          '<div class="cmp-bar-side cmp-bar-v2">'+
+            '<div class="cmp-bar-label">'+
+              '<span class="cmp-bar-name">Date B ('+dateB+')</span>'+
+              '<span class="cmp-bar-val" style="color:'+c2+';">'+(p.pB!==null?p.pB+' psi':'—')+fmtDelta(deltaB)+'</span>'+
+            '</div>'+
+            '<div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pct2+'%;background:'+(p.pB!==null&&psiTarget!==null&&p.pB<psiTarget?'#FF3B30':'#32ADE6')+'"></div></div>'+
+          '</div>'+
+        '</div>';
       }).join('');
+
+      /* Target reference line note — shown for non-RTG only */
+      if(!isRTG&&psiTarget!==null){
+        psiBars.innerHTML+='<div style="margin-top:10px;padding:7px 12px;background:var(--blue-lt);border:1px solid var(--blue-bd);border-radius:8px;font-family:var(--font-mono);font-size:10px;color:var(--blue);font-weight:700;">'+
+          'PSI Target Standard — '+effectiveType+': <strong>'+psiTarget+' psi</strong> &nbsp;|&nbsp; '+
+          'Values below target are shown in '+
+          '<span style="color:#8a5000;">amber</span> (minor) or '+
+          '<span style="color:#d70015;">red</span> (&gt;20 psi below target)</div>';
+      }
     }
   }
 
@@ -2875,11 +3278,19 @@ function _renderSameVehicleCompare(vid,dateA,recA,dateB,recB){
   /* Analysis metrics */
   var ag=document.getElementById('cmp-analysis-grid');
   if(ag){
+    /* PSI loss vs target for analysis grid — non-RTG only */
+    var psiLossA = (!isRTG&&psiTarget!==null&&avgPA!==null)?(avgPA-psiTarget):null;
+    var psiLossB = (!isRTG&&psiTarget!==null&&avgPB!==null)?(avgPB-psiTarget):null;
+    var psiLossStr = (psiLossA!==null&&psiLossB!==null)?
+      'A: '+(psiLossA>0?'+':'')+psiLossA.toFixed(0)+' · B: '+(psiLossB>0?'+':'')+psiLossB.toFixed(0)+' vs '+psiTarget+'psi target' :
+      (isRTG?'Not applicable for RTG':'Enter PSI readings');
+
     ag.innerHTML=
       '<div class="cmp-metric"><div class="cmp-metric-val '+wCls(avgWear)+'">'+(avgWear!==null?(avgWear>0?'+':'')+avgWear.toFixed(2)+' mm':'—')+'</div><div class="cmp-metric-lbl">Avg Wear (A−B)</div><div class="cmp-metric-sub '+ws2.cls+'">'+ws2.label+'</div></div>'+
       '<div class="cmp-metric"><div class="cmp-metric-val" style="color:'+(kmRun!==null&&kmRun<0?'#d70015':kmRun!==null?'#1a8733':'var(--t3)')+';">'+(kmRun!==null?(kmRun>0?'+':'')+kmRun.toLocaleString()+' km':'—')+'</div><div class="cmp-metric-lbl">KM Run (B−A)</div><div class="cmp-metric-sub">Odometer difference</div></div>'+
       '<div class="cmp-metric"><div class="cmp-metric-val '+wCls(wearPer1k)+'">'+(wearPer1k!==null?wearPer1k.toFixed(3)+' mm/1k':'—')+'</div><div class="cmp-metric-lbl">Wear per 1,000 km</div><div class="cmp-metric-sub">'+(wearPer1k===null?'Need KM data':wearPer1k>1.5?'⚠ High — inspect soon':wearPer1k>0.6?'Monitor closely':'Within normal range')+'</div></div>'+
-      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:'+(avgPsiDiff!==null&&avgPsiDiff<-10?'#d70015':avgPsiDiff!==null&&avgPsiDiff<0?'#8a5000':'#1a8733')+';">'+(avgPsiDiff!==null?(avgPsiDiff>0?'+':'')+avgPsiDiff+' psi':'—')+'</div><div class="cmp-metric-lbl">Avg PSI Diff (A−B)</div><div class="cmp-metric-sub">Pressure change between dates</div></div>'+
+      /* [NEW v14] PSI vs target metric */
+      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:'+(isRTG?'#8e8e93':psiLossA!==null&&psiLossA<-10?'#d70015':psiLossA!==null&&psiLossA<0?'#8a5000':'#1a8733')+';">'+(isRTG?'N/A':(psiLossA!==null?(psiLossA>0?'+':'')+psiLossA.toFixed(0)+' psi':'—'))+'</div><div class="cmp-metric-lbl">PSI vs Target (Date A)</div><div class="cmp-metric-sub">'+psiLossStr+'</div></div>'+
       '<div class="cmp-metric"><div class="cmp-metric-val '+wCls(maxWear)+'">'+(maxWear!==null?maxWear.toFixed(2)+' mm':'—')+'</div><div class="cmp-metric-lbl">Max Single-Tyre Wear</div><div class="cmp-metric-sub">Worst position depth gap</div></div>'+
       '<div class="cmp-metric"><div class="cmp-metric-val" style="color:#007AFF;">'+(avgDA!==null?avgDA.toFixed(2)+' mm':'—')+'</div><div class="cmp-metric-lbl">Date A Avg Depth</div><div class="cmp-metric-sub" style="color:'+condA.color+';font-weight:700;">'+condA.label+'</div></div>'+
       '<div class="cmp-metric"><div class="cmp-metric-val" style="color:#32ADE6;">'+(avgDB!==null?avgDB.toFixed(2)+' mm':'—')+'</div><div class="cmp-metric-lbl">Date B Avg Depth</div><div class="cmp-metric-sub" style="color:'+condB.color+';font-weight:700;">'+condB.label+'</div></div>'+
@@ -2889,13 +3300,13 @@ function _renderSameVehicleCompare(vid,dateA,recA,dateB,recB){
 
 function clearCompare(){
   ['cmp-sv-id','cmp-sv-date-a','cmp-sv-date-b'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
-  var hint=document.getElementById('cmp-sv-hint');    if(hint)  hint.style.display='none';
-  var dash=document.getElementById('cmp-dashboard');  if(dash)  dash.style.display='none';
-  var empty=document.getElementById('cmp-empty-state');if(empty)empty.style.display='';
+  var hint=document.getElementById('cmp-sv-hint');     if(hint)  hint.style.display='none';
+  var dash=document.getElementById('cmp-dashboard');   if(dash)  dash.style.display='none';
+  var empty=document.getElementById('cmp-empty-state');if(empty) empty.style.display='';
 }
 
 /* ════════════════════════════════════════════════════════════
-   PILLAR 3 — ADDITIONAL LOGS  [FIX #6: .catch added]
+   ANALYTICS — ADDITIONAL LOGS (Pillar 3)
 ════════════════════════════════════════════════════════════ */
 function loadAddLogs(){
   var date=(document.getElementById('addlogs-date')||{value:''}).value;
@@ -3005,7 +3416,7 @@ function addlogsToggleView(view){
 }
 
 /* ════════════════════════════════════════════════════════════
-   PILLAR 4 — CSV EXPORT  [FIX #6: try/catch added]
+   CSV EXPORT (Pillar 4)
 ════════════════════════════════════════════════════════════ */
 function exportAddLogsCSV(){
   if(!ANA.addLogsCache.length){toast('Load logs first — no data to export','err');return;}
@@ -3039,8 +3450,9 @@ function exportAddLogsCSV(){
 }
 
 /* ════════════════════════════════════════════════════════════
-   FleetTyre Pro v13.1 — Part 2 complete.
+   FleetTyre Pro v14.0 — Part 02 complete.
 ════════════════════════════════════════════════════════════ */
 </script>
 </body>
 </html>
+
