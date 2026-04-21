@@ -123,7 +123,6 @@ body{
   line-height:1.55;
   background-attachment:fixed;
   transition:background-color .25s,color .25s;
-  /* Use --vh for reliable full-height on mobile */
   min-height:100vh;
   min-height:calc(var(--vh,1vh)*100);
   overflow:hidden;
@@ -147,25 +146,17 @@ body.dark-mode{
 
 /* ════════════════════════════════════════════════════════════
    APP SHELL
-   When analytics-mode is active:
-     • #sidebar      → display:none  (no sidebar gap)
-     • #mw           → display:none  (hides main wrapper + topbar)
-     • #analytics-hub → display:flex, full width, full height
-     • #ana-topbar   → display:flex  (analytics-only header)
 ════════════════════════════════════════════════════════════ */
 #app{
   display:flex;
-  /* Use --vh so mobile browser chrome doesn't clip content */
   height:100vh;
   height:calc(var(--vh,1vh)*100);
   overflow:hidden;
 }
 
-/* Hide main chrome in analytics mode */
 body.analytics-mode #sidebar { display:none !important; }
 body.analytics-mode #mw      { display:none !important; }
 
-/* Show analytics hub full-screen */
 body.analytics-mode #analytics-hub {
   display:flex !important;
   flex-direction:column;
@@ -180,9 +171,6 @@ body.analytics-mode #analytics-hub {
 
 /* ════════════════════════════════════════════════════════════
    SIDEBAR — DESKTOP
-   Collapses to icon-only rail (--sbc) when .col is applied.
-   On mobile (≤640px) it becomes a full-height drawer that
-   slides in from the left over the content.
 ════════════════════════════════════════════════════════════ */
 #sidebar{
   width:var(--sbw);
@@ -201,14 +189,8 @@ body.analytics-mode #analytics-hub {
 }
 body.dark-mode #sidebar{background:rgba(0,0,0,0.70);}
 
-/* Collapsed (icon-rail) state on desktop */
 #sidebar.col{width:var(--sbc);min-width:var(--sbc)}
 
-/* ════ MOBILE SIDEBAR DRAWER (≤640px) ════
-   The sidebar is removed from flow (position:fixed) and
-   slides in as a 280px drawer from the left edge.
-   #sb-overlay appears behind it to catch dismiss taps.
-════ */
 @media(max-width:640px){
   #sidebar{
     position:fixed;
@@ -217,32 +199,26 @@ body.dark-mode #sidebar{background:rgba(0,0,0,0.70);}
     bottom:0;
     width:var(--sb-drawer) !important;
     min-width:var(--sb-drawer) !important;
-    /* Start off-screen to the left */
     transform:translateX(calc(-1 * var(--sb-drawer)));
     z-index:200;
     border-right:1px solid var(--glass-edge);
     box-shadow:4px 0 32px rgba(0,0,0,0.18);
-    /* Full viewport height using --vh */
     height:100vh;
     height:calc(var(--vh,1vh)*100);
   }
-  /* When open on mobile, slide into view */
   #sidebar.mob-open{
     transform:translateX(0);
   }
-  /* On mobile the .col class has no effect — always full width when open */
   #sidebar.col{
     width:var(--sb-drawer) !important;
     min-width:var(--sb-drawer) !important;
   }
-  /* Restore all text labels that .col normally hides */
   #sidebar.col .sb-sub,
   #sidebar.col .rtst span:last-child,
   #sidebar.col .ngl,
   #sidebar.col .ni span:last-child,
   #sidebar.col .sb-ver{ display:unset !important; }
   #sidebar.col .ni{ justify-content:flex-start !important; padding:10px 14px !important; }
-  /* Overlay behind open drawer */
   #sb-overlay{
     display:none;
     position:fixed;
@@ -256,7 +232,6 @@ body.dark-mode #sidebar{background:rgba(0,0,0,0.70);}
   body.sb-open #sb-overlay{ display:block; }
 }
 
-/* Desktop collapse toggle button */
 #sb-tog{
   position:absolute;top:15px;right:-14px;width:28px;height:28px;border-radius:50%;
   background:var(--blue);color:#fff;border:2px solid var(--bg-void);
@@ -264,8 +239,6 @@ body.dark-mode #sidebar{background:rgba(0,0,0,0.70);}
   cursor:pointer;font-size:11px;font-weight:900;box-shadow:0 0 12px rgba(10,132,255,0.5);
   z-index:60;transition:transform .22s;user-select:none;
 }
-/* On mobile, replace the collapse toggle with a hamburger-close button
-   that dismisses the drawer instead */
 @media(max-width:640px){
   #sb-tog{
     right:10px;
@@ -276,7 +249,6 @@ body.dark-mode #sidebar{background:rgba(0,0,0,0.70);}
 }
 #sidebar.col #sb-tog{transform:scaleX(-1)}
 
-/* ════ MOBILE TOPBAR HAMBURGER BUTTON ════ */
 #mob-menu-btn{
   display:none;
   align-items:center;
@@ -343,7 +315,6 @@ body.dark-mode .ni.on{background:rgba(10,132,255,0.12);color:#fff;}
   position:relative;z-index:40;
 }
 body.dark-mode #topbar{background:rgba(0,0,0,0.60);}
-/* Safety: also hide topbar explicitly when analytics mode is on */
 body.analytics-mode #topbar{display:none !important;}
 
 .pg-h{font-family:var(--font-ui);font-size:22px;font-weight:800;color:var(--t1);letter-spacing:-0.4px}
@@ -788,7 +759,6 @@ body.dark-mode .toast{background:rgba(15,15,26,0.92);border-color:var(--glass-ed
   position:relative;
 }
 
-/* Analytics scrollable pages */
 .ana-page{display:none;flex:1;overflow-y:auto;padding:18px 22px 80px;}
 .ana-page.on{display:block;}
 
@@ -812,7 +782,7 @@ body.dark-mode #ana-tabbar{background:rgba(0,0,0,0.82);border-top-color:rgba(255
 .ana-tab:hover{color:var(--blue);}
 body.analytics-mode #ana-tabbar{display:flex;}
 
-/* ════ ANALYTICS DASHBOARD — Pie + KPI Summary ════ */
+/* ════ ANALYTICS DASHBOARD ════ */
 .dash-analytics-row{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-bottom:16px;}
 @media(max-width:900px){.dash-analytics-row{grid-template-columns:1fr;}}
 .ana-summary-card{background:var(--glass);border:1px solid var(--glass-edge);border-radius:var(--r-card);padding:20px;box-shadow:var(--sh);}
@@ -973,16 +943,13 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
 .app-icon-wrap:hover{transform:scale(1.06);box-shadow:0 4px 18px rgba(0,122,255,0.28),0 0 0 1px rgba(0,0,0,0.3);}
 .app-icon-wrap:active{transform:scale(0.97);}
 
-/* ════════════════════════════════════════════════════════════
-   RESPONSIVE BREAKPOINTS
-════════════════════════════════════════════════════════════ */
+/* ════ RESPONSIVE ════ */
 @media(max-width:1280px){
   .kpig{grid-template-columns:repeat(3,1fr)}
   .dsg{grid-template-columns:1fr 1fr}
   .ykr{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:1024px){
-  /* On tablets, collapse sidebar to icon rail */
   #sidebar{width:var(--sbc);min-width:var(--sbc)}
   #sidebar .sb-sub,
   #sidebar .rtst span:last-child,
@@ -1001,19 +968,15 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
   .d2c{grid-template-columns:1fr}
   .ykr{grid-template-columns:repeat(2,1fr)}
   .mgrid{grid-template-columns:1fr 1fr}
-  /* Page padding tighter on phone */
   .page{padding:12px 14px}
   .ana-page{padding:12px 14px 80px}
   #topbar{padding:10px 14px}
   #ana-topbar{padding:10px 14px}
-  /* Topbar title smaller */
   .pg-h{font-size:17px}
   .pg-s{font-size:10px}
 }
-/* On mobile, #mw takes full width since sidebar is fixed overlay */
 @media(max-width:640px){
   #mw{width:100%}
-  /* Move toast above the bottom to avoid bottom-nav overlap */
   #tc{bottom:12px;right:12px}
 }
 
@@ -1022,16 +985,9 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
 <body>
 <div id="app">
 
-<!-- ══════════════════════════════════════════════════════════
-     SIDEBAR OVERLAY (mobile — dismisses the drawer on tap)
-══════════════════════════════════════════════════════════ -->
 <div id="sb-overlay" onclick="closeMobSB()"></div>
 
-<!-- ══════════════════════════════════════════════════════════
-     SIDEBAR
-══════════════════════════════════════════════════════════ -->
 <aside id="sidebar">
-  <!-- Desktop: collapse/expand toggle. Mobile: close drawer -->
   <div id="sb-tog" onclick="toggleSB()">❯</div>
   <div class="sb-brand">
     <div class="sb-logo">Fleet<span>Tyre</span></div>
@@ -1057,17 +1013,13 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
       <span class="nico" style="color:var(--teal)">📊</span><span>Analytics Hub</span>
     </a>
   </nav>
-  <div class="sb-foot"><div class="sb-ver">FleetTyre Pro v13 · Full Integration</div></div>
+  <div class="sb-foot"><div class="sb-ver">FleetTyre Pro v14.1 · Full Integration</div></div>
 </aside>
 
-<!-- ══════════════════════════════════════════════════════════
-     MAIN WRAPPER
-══════════════════════════════════════════════════════════ -->
 <div id="mw">
 
   <header id="topbar">
     <div style="display:flex;align-items:center;gap:12px;">
-      <!-- Mobile hamburger — only visible on ≤640px -->
       <button id="mob-menu-btn" onclick="openMobSB()" aria-label="Open menu">☰</button>
       <div class="app-icon-wrap" title="FleetTyre Pro">
         <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
@@ -1233,15 +1185,6 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
       <div class="fw" style="width:165px;"><label>Inspection Date</label><input type="date" id="end"/></div>
       <button class="btn bs"  onclick="loadEntry()">↻ Load Schedule</button>
       <button class="btn bs"  onclick="openAddMod()">＋ Add Vehicle</button>
-      <!--
-        ══════════════════════════════════════════
-        REQUIREMENT 1 — SAVE ALL BUTTON IS HIDDEN
-        The button is kept in the DOM (so saveAll()
-        remains callable) but is permanently hidden
-        by  #save-all-btn { display:none !important }
-        declared at the top of the <style> block.
-        ══════════════════════════════════════════
-      -->
       <button id="save-all-btn" class="btn bp" onclick="saveAll()">💾 Save All</button>
       <button class="btn bpu btn-sm" id="edit-btn" onclick="toggleEditMode()">🔓 Unlock Edit</button>
     </div></div>
@@ -1317,9 +1260,7 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
 
 </div><!-- end #mw -->
 
-<!-- ══════════════════════════════════════════════════════════
-     ANALYTICS HUB
-══════════════════════════════════════════════════════════ -->
+<!-- ════ ANALYTICS HUB ════ -->
 <div id="analytics-hub">
 
   <header id="ana-topbar">
@@ -1598,18 +1539,10 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
   </div>
 </div>
 
-<!-- Toast container -->
 <div id="tc"></div>
 
-<!--
-  ════════════════════════════════════════════════════════════
-  MOBILE SIDEBAR JS — inline, tiny, runs immediately.
-  Sets --vh on load and resize (Requirement 2).
-  Provides openMobSB() / closeMobSB() for the drawer.
-  ════════════════════════════════════════════════════════════
--->
 <script>
-/* ── --vh fix: real viewport height excluding browser chrome ── */
+/* ── --vh fix ── */
 (function setVH(){
   function upd(){ document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px'); }
   upd();
@@ -1617,7 +1550,6 @@ body.dark-mode .addlog-inspector-name{color:#60a5fa;}
   window.addEventListener('orientationchange', function(){ setTimeout(upd, 150); });
 })();
 
-/* ── Mobile sidebar drawer helpers ── */
 function openMobSB(){
   var sb = document.getElementById('sidebar');
   var ov = document.getElementById('sb-overlay');
@@ -1632,9 +1564,6 @@ function closeMobSB(){
   if(ov) ov.style.display = 'none';
   document.body.classList.remove('sb-open');
 }
-/* On desktop, the toggle button collapses — on mobile, it closes the drawer */
-/* The main toggleSB() in Part 02 handles the desktop case; we override the
-   sb-tog click on mobile to close the drawer instead. */
 document.addEventListener('DOMContentLoaded', function(){
   var tog = document.getElementById('sb-tog');
   if(!tog) return;
@@ -1643,32 +1572,18 @@ document.addEventListener('DOMContentLoaded', function(){
       e.stopPropagation();
       closeMobSB();
     }
-    /* Desktop: toggleSB() already bound via onclick in the HTML — no action needed here */
-  }, true /* capture so it fires before the onclick="" toggleSB() */);
+  }, true);
 });
 </script>
 
-<!-- ════════════════════════════════════════════════════════════
-     ▲▲▲  END OF PART 01  ▲▲▲
-     Connection point: paste Part 02 immediately below this line.
-     Part 02 starts with the Firebase SDK <script> tags.
-════════════════════════════════════════════════════════════ -->
-<!-- ════════════════════════════════════════════════════════════
-     FleetTyre Pro v14.0 — PART 02 (JavaScript)
+<!-- ═══════════════════════════════════════════
+     END OF PART 01 — paste PART 02 below here
+════════════════════════════════════════════ --><!-- ════════════════════════════════════════════════════════════
+     FleetTyre Pro v14.1 — PART 02 (JavaScript)
      Paste immediately after Part 01's closing inline </script> tag.
-     Starts with Firebase SDK tags · Ends with </body></html>
-     ────────────────────────────────────────────────────────────
-     CHANGES v14.0:
-     [1] PSI_TARGETS: PM/TT/IT = 145 psi · PI = 135 psi
-     [2] RTG: PSI comparison fully disabled in Grid + Compare
-     [3] RTG GS sync: read-modify-write merge (no data loss)
-     [4] Fullscreen API: all vendor prefixes (webkit/moz/ms)
-     [5] Mobile --vh + hamburger complement Part 01 inline JS
-     [6] Save All: stub only — button hidden via CSS in Part 01
-     [7] Firebase config: UNCHANGED from v13.1
 ════════════════════════════════════════════════════════════ -->
 
-<!-- Firebase SDK (primary CDN with jsdelivr fallback) -->
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js" onerror="window._fbAppFailed=true"></script>
 <script>if(window._fbAppFailed){document.write('<script src="https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-app.min.js"><\/script>');}</script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js" onerror="window._fbDbFailed=true"></script>
@@ -1676,21 +1591,28 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
-   FleetTyre Pro v14.0 — PART 02  (Full JavaScript)
+   FleetTyre Pro v14.1 — PART 02  (Full JavaScript)
+   KEY FIXES in v14.1:
+   [1] _renderAnalyticsDash: Skipped count is now DYNAMIC — counts ALL
+       vehicles (scheduled + additional) whose skipReason is non-empty,
+       deduplicated, so the pie chart and KPI card always reflect reality.
+   [2] Google Sheets sync: unchanged — RTG uses mergeMode:'upsert',
+       all others use mergeMode:'append'.
+   [3] All other logic unchanged from v14.0.
 ═══════════════════════════════════════════════════════════════════════ */
 
 /* ════════════════════════════════════════════════════════════
    GLOBAL STATE
 ════════════════════════════════════════════════════════════ */
 var S = {
-  rows:     [],      /* Daily Entry vehicle rows                */
-  activeRi: null,    /* Index of the form currently open        */
-  dashOff:  null,    /* Detach fn for live dashboard listener   */
-  editMode: false,   /* Unlock-edit toggle state                */
-  asTimers: {}       /* Auto-save debounce timer handles        */
+  rows:     [],
+  activeRi: null,
+  dashOff:  null,
+  editMode: false,
+  asTimers: {}
 };
 
-var DB  = null;      /* Firebase Database reference             */
+var DB  = null;
 
 var ANA = {
   chart:        null,
@@ -1699,7 +1621,7 @@ var ANA = {
 };
 
 /* ════════════════════════════════════════════════════════════
-   FIREBASE CONFIG — UNCHANGED from v13.1
+   FIREBASE CONFIG
 ════════════════════════════════════════════════════════════ */
 var FIREBASE_CONFIG = {
   apiKey:            "AIzaSyDQGtgT_YqJ9uJzCH60j0nzjOKm3K9sOHg",
@@ -1772,22 +1694,12 @@ var CRIT  = 4;
 var WARN  = 6;
 var GS_URL = 'https://script.google.com/macros/s/AKfycbzB1rqyrxK7V4Bwd_fD0cIoMFBCGmnfyw464X_l9tGmf-fl3F7BMQs8Gsz2JzI6v2276A/exec';
 
-/* ════════════════════════════════════════════════════════════
-   [NEW v14] PSI TARGETS
-   PM / TT / IT = 145 psi
-   PI            = 135 psi
-   RTG           = null  → NO PSI comparison applied
-════════════════════════════════════════════════════════════ */
+/* PSI TARGETS */
 var PSI_TARGETS = { PM: 145, TT: 145, IT: 145, PI: 135, RTG: null };
 
-/**
- * Returns the PSI target for a given vehicle type string,
- * or null if no target applies (RTG / unknown).
- */
 function getPsiTarget(vtype) {
   var vt = (vtype || '').toUpperCase().trim();
   if (PSI_TARGETS.hasOwnProperty(vt)) return PSI_TARGETS[vt];
-  /* Fallback: detect from prefix of a full Vehicle ID string */
   var order = ['RTG', 'PM', 'TT', 'PI', 'IT'];
   for (var i = 0; i < order.length; i++) {
     if (vt.indexOf(order[i]) === 0) return PSI_TARGETS[order[i]];
@@ -1858,9 +1770,7 @@ function toast(msg, tp, ms) {
 }
 
 /* ════════════════════════════════════════════════════════════
-   FULLSCREEN API  [NEW v14]
-   Supports: standard · webkit · moz · ms vendor prefixes.
-   Button is injected into both topbars by _injectFSButton().
+   FULLSCREEN API
 ════════════════════════════════════════════════════════════ */
 function _isFullscreen() {
   return !!(document.fullscreenElement    ||
@@ -1890,7 +1800,6 @@ function _updateFSBtns() {
 }
 
 function _injectFSButton() {
-  /* Inject into main topbar */
   var tr = document.querySelector('.topbar-r');
   if (tr && !document.getElementById('fs-btn-main')) {
     var b = document.createElement('button');
@@ -1901,7 +1810,6 @@ function _injectFSButton() {
     b.style.minHeight = '36px';
     tr.insertBefore(b, tr.firstChild);
   }
-  /* Inject into analytics topbar */
   var ar = document.querySelector('.ana-topbar-r');
   if (ar && !document.getElementById('fs-btn-ana')) {
     var ba = document.createElement('button');
@@ -1912,7 +1820,6 @@ function _injectFSButton() {
     ba.style.minHeight = '36px';
     ar.insertBefore(ba, ar.firstChild);
   }
-  /* Listen for all vendor fullscreen-change events */
   ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(function(ev){
     document.addEventListener(ev, _updateFSBtns);
   });
@@ -1925,19 +1832,15 @@ var _sbCol = window.innerWidth <= 1024;
 function apSB() {
   var sb = document.getElementById('sidebar');
   if (!sb) return;
-  /* On mobile the drawer state is managed by Part 01 inline JS;
-     on desktop we toggle the icon-rail (.col) class. */
   if (window.innerWidth > 640) {
     sb.classList.toggle('col', _sbCol);
   }
 }
 function toggleSB() {
-  /* Desktop: toggle icon-rail collapse */
   if (window.innerWidth > 640) {
     _sbCol = !_sbCol;
     apSB();
   }
-  /* Mobile: handled by openMobSB / closeMobSB in Part 01 inline JS */
 }
 apSB();
 
@@ -1978,7 +1881,6 @@ _tick();
 ════════════════════════════════════════════════════════════ */
 function _dbCheck() { if (!DB) { console.warn('[DB] offline'); return false; } return true; }
 
-/* Standard save for PM / TT / PI / IT */
 function _fbSetRecord(date, vid, data) {
   data.savedAt = new Date().toISOString();
   if (!_dbCheck()) return Promise.resolve({ offline: true });
@@ -1987,33 +1889,23 @@ function _fbSetRecord(date, vid, data) {
     .catch(function(err){ console.error('[fbSave] ✗', err.code, err.message); throw err; });
 }
 
-/* ────────────────────────────────────────────────────────────
-   [NEW v14] RTG MERGE SAVE
-   For RTG vehicles we READ the existing Firebase record first,
-   then MERGE the new tyre readings on top so previously-saved
-   positions are never silently wiped.
-──────────────────────────────────────────────────────────── */
 function _fbSaveRTG(date, vid, data) {
   data.savedAt = new Date().toISOString();
   if (!_dbCheck()) return Promise.resolve({ offline: true });
   var ref = DB.ref('inspections/' + fk(date) + '/' + fk(vid));
   return ref.once('value').then(function(snap) {
     var existing = snap.exists() ? snap.val() : {};
-    /* Merge tyre positions: keep existing values unless the
-       incoming record explicitly provides a non-null reading. */
     var existingTyres = existing.tyres || {};
     var newTyres      = data.tyres || {};
     var mergedTyres   = {};
-    /* Copy all existing positions first */
     Object.keys(existingTyres).forEach(function(pos) { mergedTyres[pos] = existingTyres[pos]; });
-    /* Overlay with new readings only where depth or pressure is provided */
     Object.keys(newTyres).forEach(function(pos) {
       var nt = newTyres[pos];
       if ((nt.depth !== null && nt.depth !== undefined) ||
           (nt.pressure !== null && nt.pressure !== undefined)) {
         mergedTyres[pos] = nt;
       } else if (!mergedTyres[pos]) {
-        mergedTyres[pos] = nt; /* keep skeleton for position reference */
+        mergedTyres[pos] = nt;
       }
     });
     var merged = Object.assign({}, existing, data, { tyres: mergedTyres, savedAt: data.savedAt });
@@ -2021,7 +1913,6 @@ function _fbSaveRTG(date, vid, data) {
   }).catch(function(err){ console.error('[fbSave RTG merge] ✗', err.code, err.message); throw err; });
 }
 
-/** Public save entry point — routes RTG through merge path */
 function fbSave(date, vid, data) {
   var vtype = (data.vehicleType || tyOf(vid) || '').toUpperCase();
   if (vtype === 'RTG') return _fbSaveRTG(date, vid, data);
@@ -2076,9 +1967,6 @@ function fbRange(from, to) {
 
 /* ════════════════════════════════════════════════════════════
    GOOGLE SHEETS SYNC
-   [NEW v14] RTG vehicles send mergeMode:'append' so the
-   Apps Script can upsert (update-or-insert) rather than
-   blindly appending a new row each time.
 ════════════════════════════════════════════════════════════ */
 function syncToGS(data) {
   if (!GS_URL || !data) return;
@@ -2118,8 +2006,6 @@ function syncToGS(data) {
     isAdditional: !!data.isAdditional,
     savedAt:      String(data.savedAt     ||new Date().toISOString()),
     tyres:        tyresList,
-    /* [NEW v14] RTG merge key — Apps Script uses this to update
-       an existing row rather than appending a duplicate.        */
     mergeMode:    isRTG ? 'upsert' : 'append',
     vehicleKey:   fmtDate(data.date||'') + '|' + (data.vehicleId||'')
   };
@@ -2241,7 +2127,7 @@ function init() {
   var mn = document.getElementById('mnum'); if (mn) mn.addEventListener('input',  updPrev);
   var mt = document.getElementById('mtype'); if (mt) mt.addEventListener('change', updPrev);
   buildSchedBlocks();
-  _injectFSButton();   /* [NEW v14] Fullscreen button in both topbars */
+  _injectFSButton();
   loadDash();
 }
 document.addEventListener('DOMContentLoaded', init);
@@ -2276,7 +2162,7 @@ function pg(id) {
 }
 
 /* ════════════════════════════════════════════════════════════
-   ANALYTICS HUB — open / close / tab switch
+   ANALYTICS HUB
 ════════════════════════════════════════════════════════════ */
 function openAnalytics() {
   document.querySelectorAll('.ni').forEach(function(n){ n.classList.remove('on'); });
@@ -2718,8 +2604,6 @@ function saveRow(ri){
   }).catch(function(e){ toast('Save error: '+((e.code?e.code+': ':'')+e.message),'err',6000); syncToGS(data); });
 }
 
-/* [v14] Save All — stub. Button is hidden via CSS in Part 01.
-   Function retained to prevent onclick="" JS errors.           */
 function saveAll(){
   toast('Use the individual 💾 Save button on each vehicle form.','info');
 }
@@ -2748,10 +2632,6 @@ function confirmAdd(){
 
 /* ════════════════════════════════════════════════════════════
    GRID REPORT
-   [NEW v14] PSI threshold logic:
-     RTG  → no PSI comparison (skip gp-cr highlight)
-     PM / TT / IT → threshold = 145 psi
-     PI           → threshold = 135 psi
 ════════════════════════════════════════════════════════════ */
 function buildGrid(){
   var from=document.getElementById('gf').value,to=document.getElementById('gt').value,ft=document.getElementById('gtype').value;
@@ -2798,23 +2678,19 @@ function buildGrid(){
           var t=tyreMap[p+1]||{};
           var psi=(t.pressure!=null&&t.pressure!==0)?t.pressure:'—';
           var dep=(t.depth!=null&&t.depth!==0)?parseFloat(t.depth):null;
-
-          /* [NEW v14] PSI threshold — RTG excluded, PM/TT/IT=145, PI=135 */
           var psiColor='';
           if(psi!=='—'){
-            var psiNum    = Number(psi);
-            var vt2       = (type||'').toUpperCase();
-            var vidPfx    = (vid||'').toUpperCase().replace(/[\s\-_]/g,'');
-            var isRTG     = vt2==='RTG' || vidPfx.indexOf('RTG')===0;
-            var threshold = 0;
-            if (!isRTG) {
-              if (vt2==='PI' || vidPfx.indexOf('PI')===0)               threshold=135;
-              else if (vt2==='PM'||vt2==='TT'||vt2==='IT'||
-                       vidPfx.indexOf('PM')===0||vidPfx.indexOf('TT')===0||vidPfx.indexOf('IT')===0) threshold=145;
+            var psiNum=Number(psi);
+            var vt2=(type||'').toUpperCase();
+            var vidPfx=(vid||'').toUpperCase().replace(/[\s\-_]/g,'');
+            var isRTG=vt2==='RTG'||vidPfx.indexOf('RTG')===0;
+            var threshold=0;
+            if(!isRTG){
+              if(vt2==='PI'||vidPfx.indexOf('PI')===0) threshold=135;
+              else if(vt2==='PM'||vt2==='TT'||vt2==='IT'||vidPfx.indexOf('PM')===0||vidPfx.indexOf('TT')===0||vidPfx.indexOf('IT')===0) threshold=145;
             }
             if(threshold>0&&!isNaN(psiNum)&&psiNum<threshold) psiColor=' gp-cr';
           }
-
           var depCls='';if(dep!==null){if(dep<=4)depCls=' gd-cr';else if(dep<=6)depCls=' gd-wn';}
           parts.push('<td class="gdc'+psiColor+'" style="border-left:1px solid rgba(10,132,255,0.08);">'+psi+'</td>');
           parts.push('<td class="gdc'+depCls+'">'+(dep!==null?dep.toFixed(2):'—')+'</td>');
@@ -2922,7 +2798,15 @@ function exportLogXL(){
 }
 
 /* ════════════════════════════════════════════════════════════
-   ANALYTICS — DASHBOARD (Pillar 1)
+   ANALYTICS — DASHBOARD
+   KEY FIX v14.1: _renderAnalyticsDash uses a DYNAMIC skipped
+   count sourced entirely from Firebase (insps), not inferred
+   from schedule membership. This means:
+     - Skipped vehicles from the pre-schedule are counted.
+     - Skipped vehicles added manually (isAdditional) are also
+       counted — no vehicle with a skipReason is ever missed.
+     - The pie chart, KPI card, and "Skipped" legend item all
+       reflect the same number from the same source.
 ════════════════════════════════════════════════════════════ */
 function loadAnalyticsDash(){
   var date=(document.getElementById('ana-date')||{value:''}).value;
@@ -2941,196 +2825,320 @@ function loadAnalyticsDash(){
   });
 }
 
-function _renderAnalyticsDash(date,sched,insps){
-  var schedVids={}; sched.forEach(function(s){schedVids[s.vid]=1;});
-  var doneSet={},skipMap={};
-  Object.keys(insps).forEach(function(id){if(insps[id].savedAt&&!insps[id].skipReason)doneSet[id]=true;if(insps[id].skipReason)skipMap[id]=insps[id].skipReason;});
-  var schedDone  = sched.filter(function(s){return  doneSet[s.vid];}).length;
-  var schedSkip  = sched.filter(function(s){return  skipMap[s.vid];}).length;
-  var pending    = sched.filter(function(s){return !doneSet[s.vid]&&!skipMap[s.vid];}).length;
-  var addVids    = Object.keys(insps).filter(function(v){return !schedVids[v]&&insps[v].savedAt&&!insps[v].skipReason;});
-  var additional = addVids.length;
-  var skippedTotal=schedSkip+Object.keys(insps).filter(function(v){return !!insps[v].skipReason;}).length;
-  var critCount=0;
-  Object.keys(insps).forEach(function(vid){var rec=insps[vid];if(rec.skipReason)return;(rec.tyres||[]).forEach(function(t){var dep=parseFloat(t.depth);if(!isNaN(dep)&&dep>0&&dep<=CRIT)critCount++;});});
-  stx('ana-k-sched',schedDone);stx('ana-k-add',additional);stx('ana-k-skip',skippedTotal);stx('ana-k-crit',critCount);
-  var addSub=document.getElementById('ana-add-sub');
-  if(addSub) addSub.textContent=additional===0?'All matched schedule':additional+' vehicle'+(additional===1?'':'s')+' outside schedule';
-  var typeBreak={};
-  addVids.forEach(function(v){var t=insps[v].vehicleType||tyOf(v)||'?';typeBreak[t]=(typeBreak[t]||0)+1;});
-  var bkEl=document.getElementById('ana-add-breakdown');
-  if(bkEl){
-    if(!addVids.length){bkEl.innerHTML='<span style="font-size:11px;color:var(--t4);font-family:var(--font-mono);">None today</span>';}
-    else{bkEl.innerHTML=Object.keys(typeBreak).map(function(t){return '<span class="tchip c-'+t+'" style="font-size:11px;padding:3px 9px;">'+t+': '+typeBreak[t]+'</span>';}).join('');}
-  }
-  var total=schedDone+additional+skippedTotal+pending;
-  stx('pie-center-total',total||'—');
-  stx('pleg0','Sched Done: '+schedDone);stx('pleg1','Additional: '+additional);
-  stx('pleg2','Skipped: '+skippedTotal);stx('pleg3','Pending: '+pending);
-  if(total>0){
-    function pct(v){return Math.round(v/total*100)+'%';}
-    stx('pleg0-pct',pct(schedDone));stx('pleg1-pct',pct(additional));
-    stx('pleg2-pct',pct(skippedTotal));stx('pleg3-pct',pct(pending));
-  }
-  _renderPieChart(schedDone,additional,skippedTotal,pending);
-  stx('ana-cb-done',schedDone+additional);stx('ana-cb-pend',pending);
-  var allDone=sched.filter(function(s){return doneSet[s.vid];})
-    .concat(addVids.map(function(v){return {vid:v,type:insps[v].vehicleType||tyOf(v)||'PM',isAdd:true};}))
-    .concat(sched.filter(function(s){return skipMap[s.vid];}));
-  var dlEl=document.getElementById('ana-done-list');
-  if(dlEl){
-    if(!allDone.length){dlEl.innerHTML='<div class="empty">No vehicles for this date</div>';}
-    else{
-      dlEl.innerHTML=allDone.map(function(s){
-        var rec=insps[s.vid]||{},isSk=!!rec.skipReason,isAdd=!!s.isAdd;
-        var meta=[];
-        if(rec.km&&rec.km!==0)meta.push('<span>🔢 '+rec.km+' km</span>');
-        if(rec.inspector)meta.push('<span>👤 '+esc(rec.inspector)+'</span>');
-        if(rec.inTime)meta.push('<span>⏱ '+esc(rec.inTime)+'</span>');
-        if(rec.outTime)meta.push('<span>out: '+esc(rec.outTime)+'</span>');
-        var hc=(rec.tyres||[]).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>0&&d<=CRIT;});
-        var hw=(rec.tyres||[]).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>CRIT&&d<=WARN;});
-        return '<div class="sr '+(isSk?'s-r':isAdd?'sr-add':'d-r')+'"><div class="srl"><div class="srl-top"><span class="tchip c-'+s.type+'">'+s.type+'</span><span class="svid">'+esc(s.vid)+'</span>'+(isAdd?'<span class="etag">EXTRA</span>':'')+(isSk?'<span class="badge b-skp">SKIPPED</span>':hc?'<span class="badge b-red">⚠ CRIT</span>':hw?'<span class="badge b-amb">WARN</span>':'<span class="badge b-grn">✓ Done</span>')+'</div>'+(meta.length?'<div class="done-meta">'+meta.join('')+'</div>':'')+'</div></div>';
+function _renderAnalyticsDash(date, sched, insps) {
+
+  /* ── Build lookup maps ── */
+  var schedVids = {};
+  sched.forEach(function(s){ schedVids[s.vid] = 1; });
+
+  /* ── Categorise every record in Firebase for this date ── */
+  var schedDoneVids  = [];   /* in schedule + saved + no skip */
+  var additionalVids = [];   /* NOT in schedule + saved + no skip */
+  var skippedVids    = [];   /* any record where skipReason is non-empty */
+  var pendingVids    = [];   /* in schedule + NOT in insps at all */
+
+  /* First pass: classify all records that exist in Firebase */
+  Object.keys(insps).forEach(function(vid) {
+    var rec = insps[vid];
+    if (rec.skipReason) {
+      /* Skipped — regardless of whether scheduled or manually added */
+      skippedVids.push(vid);
+    } else if (rec.savedAt) {
+      if (schedVids[vid]) {
+        schedDoneVids.push(vid);
+      } else {
+        additionalVids.push(vid);
+      }
+    }
+  });
+
+  /* Second pass: find scheduled vehicles with NO Firebase record at all */
+  sched.forEach(function(s) {
+    if (!insps[s.vid]) {
+      pendingVids.push(s.vid);
+    }
+  });
+
+  var schedDone  = schedDoneVids.length;
+  var additional = additionalVids.length;
+  var skipped    = skippedVids.length;    /* ← DYNAMIC: counts ALL skipped records */
+  var pending    = pendingVids.length;
+
+  /* ── KPI cards ── */
+  stx('ana-k-sched', schedDone);
+  stx('ana-k-add',   additional);
+  stx('ana-k-skip',  skipped);
+
+  /* Critical tyres count — from non-skipped records only */
+  var critCount = 0;
+  Object.keys(insps).forEach(function(vid) {
+    var rec = insps[vid];
+    if (rec.skipReason) return;
+    (rec.tyres || []).forEach(function(t) {
+      var dep = parseFloat(t.depth);
+      if (!isNaN(dep) && dep > 0 && dep <= CRIT) critCount++;
+    });
+  });
+  stx('ana-k-crit', critCount);
+
+  /* ── Additional breakdown by fleet type ── */
+  var addSub = document.getElementById('ana-add-sub');
+  if (addSub) addSub.textContent = additional === 0
+    ? 'All matched schedule'
+    : additional + ' vehicle' + (additional === 1 ? '' : 's') + ' outside schedule';
+
+  var typeBreak = {};
+  additionalVids.forEach(function(v) {
+    var t = (insps[v] && insps[v].vehicleType) || tyOf(v) || '?';
+    typeBreak[t] = (typeBreak[t] || 0) + 1;
+  });
+  var bkEl = document.getElementById('ana-add-breakdown');
+  if (bkEl) {
+    if (!additionalVids.length) {
+      bkEl.innerHTML = '<span style="font-size:11px;color:var(--t4);font-family:var(--font-mono);">None today</span>';
+    } else {
+      bkEl.innerHTML = Object.keys(typeBreak).map(function(t) {
+        return '<span class="tchip c-' + t + '" style="font-size:11px;padding:3px 9px;">' + t + ': ' + typeBreak[t] + '</span>';
       }).join('');
     }
   }
-  var plEl=document.getElementById('ana-pend-list');
-  if(plEl){
-    var pends=sched.filter(function(s){return !doneSet[s.vid]&&!skipMap[s.vid];});
-    if(!pends.length){plEl.innerHTML='<div class="empty" style="color:var(--green);">✅ All accounted for!</div>';}
-    else{plEl.innerHTML=pends.map(function(s){return '<div class="sr p-r"><div class="srl"><div class="srl-top"><span class="tchip c-'+s.type+'">'+s.type+'</span><span class="svid">'+esc(s.vid)+'</span></div></div><span class="badge b-amb">⏳ Pending</span></div>';}).join('');}
+
+  /* ── Pie chart ── */
+  var total = schedDone + additional + skipped + pending;
+  stx('pie-center-total', total || '—');
+
+  stx('pleg0', 'Sched Done: ' + schedDone);
+  stx('pleg1', 'Additional: ' + additional);
+  stx('pleg2', 'Skipped: '    + skipped);
+  stx('pleg3', 'Pending: '    + pending);
+
+  if (total > 0) {
+    function pct(v) { return Math.round(v / total * 100) + '%'; }
+    stx('pleg0-pct', pct(schedDone));
+    stx('pleg1-pct', pct(additional));
+    stx('pleg2-pct', pct(skipped));
+    stx('pleg3-pct', pct(pending));
   }
-  var crit2=[],warn2=[];
-  Object.keys(insps).forEach(function(vid){var rec=insps[vid];if(rec.skipReason)return;(rec.tyres||[]).forEach(function(t){var dep=parseFloat(t.depth);if(isNaN(dep)||dep===0)return;if(dep<=CRIT)crit2.push({vid:vid,pos:t.position,dep:dep,km:rec.km});else if(dep<=WARN)warn2.push({vid:vid,pos:t.position,dep:dep,km:rec.km});});});
-  var abEl=document.getElementById('ana-alert-body');
-  if(abEl){
-    if(!crit2.length&&!warn2.length){
-      abEl.innerHTML='<div class="aok"><div style="font-size:22px;">✅</div><div><div class="aok-t">No Critical Alerts</div><div class="aok-s">All tyres within safe limits.</div></div></div>';
+  _renderPieChart(schedDone, additional, skipped, pending);
+
+  /* ── Done / Pending list counters ── */
+  stx('ana-cb-done', schedDone + additional);
+  stx('ana-cb-pend', pending);
+
+  /* ── Done list (scheduled done + additional + skipped) ── */
+  var allDoneRows = sched
+    .filter(function(s) { return !!(insps[s.vid] && insps[s.vid].savedAt); })
+    .concat(additionalVids.map(function(v) {
+      return { vid: v, type: (insps[v] && insps[v].vehicleType) || tyOf(v) || 'PM', isAdd: true };
+    }));
+
+  var dlEl = document.getElementById('ana-done-list');
+  if (dlEl) {
+    if (!allDoneRows.length) {
+      dlEl.innerHTML = '<div class="empty">No vehicles for this date</div>';
     } else {
-      var h='';
-      if(crit2.length){h+='<div class="cab"><div class="cabh">🔴 CRITICAL <span class="cabb">REPLACE NOW</span></div>';crit2.forEach(function(a){h+='<div class="air air-vis"><span class="airvid">'+esc(a.vid)+'</span><span class="airpos">P#'+pad2(a.pos)+'</span><span class="airdep">'+a.dep.toFixed(2)+' mm</span><span class="airact">⚠ REPLACE NOW</span></div>';});h+='</div>';}
-      if(warn2.length){h+='<div class="wb"><div class="wbh">🟡 Warning ('+warn2.length+')</div>';warn2.forEach(function(a){h+='<div class="wr"><span style="font-weight:800;min-width:80px;font-family:var(--font-mono);">'+esc(a.vid)+'</span><span style="background:var(--amb-bg);padding:2px 7px;border-radius:4px;font-weight:800;font-family:var(--font-mono);">P#'+pad2(a.pos)+'</span><span>'+a.dep.toFixed(2)+' mm</span></div>';});h+='</div>';}
-      abEl.innerHTML=h;
+      dlEl.innerHTML = allDoneRows.map(function(s) {
+        var rec = insps[s.vid] || {}, isSk = !!rec.skipReason, isAdd = !!s.isAdd;
+        var meta = [];
+        if (rec.km && rec.km !== 0) meta.push('<span>🔢 ' + rec.km + ' km</span>');
+        if (rec.inspector)           meta.push('<span>👤 ' + esc(rec.inspector) + '</span>');
+        if (rec.inTime)              meta.push('<span>⏱ ' + esc(rec.inTime) + '</span>');
+        if (rec.outTime)             meta.push('<span>out: ' + esc(rec.outTime) + '</span>');
+        var hc = (rec.tyres || []).some(function(t){ var d=parseFloat(t.depth); return !isNaN(d)&&d>0&&d<=CRIT; });
+        var hw = (rec.tyres || []).some(function(t){ var d=parseFloat(t.depth); return !isNaN(d)&&d>CRIT&&d<=WARN; });
+        return '<div class="sr ' + (isSk ? 's-r' : isAdd ? 'sr-add' : 'd-r') + '">' +
+          '<div class="srl"><div class="srl-top">' +
+          '<span class="tchip c-' + s.type + '">' + s.type + '</span>' +
+          '<span class="svid">' + esc(s.vid) + '</span>' +
+          (isAdd ? '<span class="etag">EXTRA</span>' : '') +
+          (isSk  ? '<span class="badge b-skp">SKIPPED</span>'
+                 : hc ? '<span class="badge b-red">⚠ CRIT</span>'
+                 : hw ? '<span class="badge b-amb">WARN</span>'
+                      : '<span class="badge b-grn">✓ Done</span>') +
+          '</div>' +
+          (meta.length ? '<div class="done-meta">' + meta.join('') + '</div>' : '') +
+          '</div></div>';
+      }).join('');
+    }
+  }
+
+  /* ── Pending list ── */
+  var plEl = document.getElementById('ana-pend-list');
+  if (plEl) {
+    if (!pendingVids.length) {
+      plEl.innerHTML = '<div class="empty" style="color:var(--green);">✅ All accounted for!</div>';
+    } else {
+      var pendSchedMap = {};
+      sched.forEach(function(s){ pendSchedMap[s.vid] = s.type; });
+      plEl.innerHTML = pendingVids.map(function(vid) {
+        var type = pendSchedMap[vid] || tyOf(vid) || 'PM';
+        return '<div class="sr p-r"><div class="srl"><div class="srl-top">' +
+          '<span class="tchip c-' + type + '">' + type + '</span>' +
+          '<span class="svid">' + esc(vid) + '</span>' +
+          '</div></div><span class="badge b-amb">⏳ Pending</span></div>';
+      }).join('');
+    }
+  }
+
+  /* ── Critical alerts panel ── */
+  var crit2 = [], warn2 = [];
+  Object.keys(insps).forEach(function(vid) {
+    var rec = insps[vid]; if (rec.skipReason) return;
+    (rec.tyres || []).forEach(function(t) {
+      var dep = parseFloat(t.depth); if (isNaN(dep) || dep === 0) return;
+      if (dep <= CRIT) crit2.push({ vid:vid, pos:t.position, dep:dep, km:rec.km });
+      else if (dep <= WARN) warn2.push({ vid:vid, pos:t.position, dep:dep, km:rec.km });
+    });
+  });
+  var abEl = document.getElementById('ana-alert-body');
+  if (abEl) {
+    if (!crit2.length && !warn2.length) {
+      abEl.innerHTML = '<div class="aok"><div style="font-size:22px;">✅</div><div><div class="aok-t">No Critical Alerts</div><div class="aok-s">All tyres within safe limits.</div></div></div>';
+    } else {
+      var h = '';
+      if (crit2.length) {
+        h += '<div class="cab"><div class="cabh">🔴 CRITICAL <span class="cabb">REPLACE NOW</span></div>';
+        crit2.forEach(function(a) { h += '<div class="air air-vis"><span class="airvid">' + esc(a.vid) + '</span><span class="airpos">P#' + pad2(a.pos) + '</span><span class="airdep">' + a.dep.toFixed(2) + ' mm</span><span class="airact">⚠ REPLACE NOW</span></div>'; });
+        h += '</div>';
+      }
+      if (warn2.length) {
+        h += '<div class="wb"><div class="wbh">🟡 Warning (' + warn2.length + ')</div>';
+        warn2.forEach(function(a) { h += '<div class="wr"><span style="font-weight:800;min-width:80px;font-family:var(--font-mono);">' + esc(a.vid) + '</span><span style="background:var(--amb-bg);padding:2px 7px;border-radius:4px;font-weight:800;font-family:var(--font-mono);">P#' + pad2(a.pos) + '</span><span>' + a.dep.toFixed(2) + ' mm</span></div>'; });
+        h += '</div>';
+      }
+      abEl.innerHTML = h;
     }
   }
 }
 
-function _renderPieChart(scheduled,additional,skipped,pending){
-  if(typeof Chart==='undefined') return;
-  var ctx=document.getElementById('ana-pie-chart'); if(!ctx) return;
-  if(ANA.chart){ANA.chart.destroy();ANA.chart=null;}
-  var total=scheduled+additional+skipped+pending; if(total===0) return;
-  ANA.chart=new Chart(ctx,{
-    type:'doughnut',
-    data:{labels:['Sched Done','Additional','Skipped','Pending'],datasets:[{data:[scheduled,additional,skipped,pending],backgroundColor:['#007AFF','#32ADE6','#AF52DE','#FF9500'],borderColor:['#ffffff','#ffffff','#ffffff','#ffffff'],borderWidth:2,hoverOffset:10}]},
-    options:{responsive:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx2){var pct=total>0?Math.round(ctx2.parsed/total*100):0;return ' '+ctx2.label+': '+ctx2.parsed+' ('+pct+'%)';}}}},cutout:'62%',animation:{duration:700,easing:'easeOutQuart'}}
+function _renderPieChart(scheduled, additional, skipped, pending) {
+  if (typeof Chart === 'undefined') return;
+  var ctx = document.getElementById('ana-pie-chart'); if (!ctx) return;
+  if (ANA.chart) { ANA.chart.destroy(); ANA.chart = null; }
+  var total = scheduled + additional + skipped + pending; if (total === 0) return;
+  ANA.chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Sched Done', 'Additional', 'Skipped', 'Pending'],
+      datasets: [{
+        data: [scheduled, additional, skipped, pending],
+        backgroundColor: ['#007AFF', '#32ADE6', '#AF52DE', '#FF9500'],
+        borderColor: ['#ffffff', '#ffffff', '#ffffff', '#ffffff'],
+        borderWidth: 2,
+        hoverOffset: 10
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: function(ctx2) {
+          var pct = total > 0 ? Math.round(ctx2.parsed / total * 100) : 0;
+          return ' ' + ctx2.label + ': ' + ctx2.parsed + ' (' + pct + '%)';
+        }}}
+      },
+      cutout: '62%',
+      animation: { duration: 700, easing: 'easeOutQuart' }
+    }
   });
 }
 
 /* ════════════════════════════════════════════════════════════
-   ANALYTICS — COMPARE TOOL (Pillar 2)
-   [NEW v14] PSI comparison against targets:
-     PM / TT / IT → target 145 psi
-     PI           → target 135 psi
-     RTG          → raw PSI displayed, NO target comparison
+   ANALYTICS — COMPARE TOOL
 ════════════════════════════════════════════════════════════ */
-function cmpFillVidList(){
-  var date=(document.getElementById('ana-date')||{value:''}).value||td();
-  if(!_dbCheck()) return;
-  Promise.all([fbGD(date),fbGD(yd())]).then(function(results){
-    var seen={};
-    [results[0],results[1]].forEach(function(dayData){Object.keys(dayData).forEach(function(vid){seen[vid]=1;});});
-    var dl=document.getElementById('cmp-vid-list'); if(!dl) return;
-    dl.innerHTML=Object.keys(seen).sort().map(function(vid){return '<option value="'+esc(vid)+'"></option>';}).join('');
-  }).catch(function(){});
+function cmpFillVidList() {
+  var date = (document.getElementById('ana-date') || {value:''}).value || td();
+  if (!_dbCheck()) return;
+  Promise.all([fbGD(date), fbGD(yd())]).then(function(results) {
+    var seen = {};
+    [results[0], results[1]].forEach(function(dayData) { Object.keys(dayData).forEach(function(vid) { seen[vid] = 1; }); });
+    var dl = document.getElementById('cmp-vid-list'); if (!dl) return;
+    dl.innerHTML = Object.keys(seen).sort().map(function(vid) { return '<option value="' + esc(vid) + '"></option>'; }).join('');
+  }).catch(function() {});
 }
 
-function cmpLoadVehicleDates(){
-  var vid=(document.getElementById('cmp-sv-id')||{value:''}).value.trim().toUpperCase();
-  var hint=document.getElementById('cmp-sv-hint');
-  if(!vid||vid.length<2){if(hint)hint.style.display='none';return;}
-  if(!_dbCheck()){if(hint){hint.textContent='Offline — enter dates manually';hint.style.display='';}return;}
-  if(hint){hint.textContent='Searching records for '+vid+'…';hint.style.display='';}
-  var today=new Date(),dates=[];
-  for(var i=0;i<30;i++){var d=new Date(today);d.setDate(today.getDate()-i);dates.push(d.toISOString().slice(0,10));}
-  Promise.all(dates.map(function(d){return fbGD(d).then(function(data){return {date:d,rec:data[vid]||null};});}))
-    .then(function(results){
-      var found=results.filter(function(r){return r.rec&&r.rec.savedAt&&!r.rec.skipReason;});
-      if(!found.length){if(hint){hint.innerHTML='No records found for <strong>'+esc(vid)+'</strong> in the last 30 days.';hint.style.display='';}return;}
-      var da=document.getElementById('cmp-sv-date-a'),db=document.getElementById('cmp-sv-date-b');
-      if(found.length>=1&&db&&!db.value) db.value=found[0].date;
-      if(found.length>=2&&da&&!da.value) da.value=found[1].date;
-      var pills=found.slice(0,12).map(function(r){
-        var deps=normalizeTyres(r.rec.tyres).map(function(t){return parseFloat(t.depth)||0;}).filter(function(v){return v>0;});
-        var avgD=deps.length?(deps.reduce(function(s,v){return s+v;},0)/deps.length).toFixed(1):'—';
-        return '<span class="date-pill" onclick="cmpFillDate(\''+r.date+'\')">'+r.date+' ('+avgD+'mm)</span>';
+function cmpLoadVehicleDates() {
+  var vid = (document.getElementById('cmp-sv-id') || {value:''}).value.trim().toUpperCase();
+  var hint = document.getElementById('cmp-sv-hint');
+  if (!vid || vid.length < 2) { if (hint) hint.style.display = 'none'; return; }
+  if (!_dbCheck()) { if (hint) { hint.textContent = 'Offline — enter dates manually'; hint.style.display = ''; } return; }
+  if (hint) { hint.textContent = 'Searching records for ' + vid + '…'; hint.style.display = ''; }
+  var today = new Date(), dates = [];
+  for (var i = 0; i < 30; i++) { var d = new Date(today); d.setDate(today.getDate() - i); dates.push(d.toISOString().slice(0, 10)); }
+  Promise.all(dates.map(function(d) { return fbGD(d).then(function(data) { return { date: d, rec: data[vid] || null }; }); }))
+    .then(function(results) {
+      var found = results.filter(function(r) { return r.rec && r.rec.savedAt && !r.rec.skipReason; });
+      if (!found.length) { if (hint) { hint.innerHTML = 'No records found for <strong>' + esc(vid) + '</strong> in the last 30 days.'; hint.style.display = ''; } return; }
+      var da = document.getElementById('cmp-sv-date-a'), db = document.getElementById('cmp-sv-date-b');
+      if (found.length >= 1 && db && !db.value) db.value = found[0].date;
+      if (found.length >= 2 && da && !da.value) da.value = found[1].date;
+      var pills = found.slice(0, 12).map(function(r) {
+        var deps = normalizeTyres(r.rec.tyres).map(function(t) { return parseFloat(t.depth) || 0; }).filter(function(v) { return v > 0; });
+        var avgD = deps.length ? (deps.reduce(function(s, v) { return s + v; }, 0) / deps.length).toFixed(1) : '—';
+        return '<span class="date-pill" onclick="cmpFillDate(\'' + r.date + '\')">' + r.date + ' (' + avgD + 'mm)</span>';
       }).join('');
-      if(hint){hint.innerHTML='Found <strong>'+found.length+'</strong> record'+(found.length===1?'':'s')+' → click to fill: '+pills;hint.style.display='';}
+      if (hint) { hint.innerHTML = 'Found <strong>' + found.length + '</strong> record' + (found.length === 1 ? '' : 's') + ' → click to fill: ' + pills; hint.style.display = ''; }
     })
-    .catch(function(e){if(hint){hint.textContent='Search error: '+e.message;hint.style.display='';}});
+    .catch(function(e) { if (hint) { hint.textContent = 'Search error: ' + e.message; hint.style.display = ''; } });
 }
 
-function cmpFillDate(date){
-  var da=document.getElementById('cmp-sv-date-a'),db=document.getElementById('cmp-sv-date-b');
-  if(!db.value||db.value===date){db.value=date;}
-  else if(!da.value){da.value=date;}
-  else{da.value=date;}
+function cmpFillDate(date) {
+  var da = document.getElementById('cmp-sv-date-a'), db = document.getElementById('cmp-sv-date-b');
+  if (!db.value || db.value === date) { db.value = date; }
+  else if (!da.value) { da.value = date; }
+  else { da.value = date; }
 }
 
-function runSameVehicleCompare(){
-  var vid=(document.getElementById('cmp-sv-id')||{value:''}).value.trim().toUpperCase();
-  var dateA=(document.getElementById('cmp-sv-date-a')||{value:''}).value;
-  var dateB=(document.getElementById('cmp-sv-date-b')||{value:''}).value;
-  if(!vid){toast('Enter a Vehicle ID','err');return;}
-  if(!dateA){toast('Select Date A (earlier)','err');return;}
-  if(!dateB){toast('Select Date B (later)','err');return;}
-  if(dateA===dateB){toast('Select two different dates','err');return;}
-  if(dateA>dateB){var tmp=dateA;dateA=dateB;dateB=tmp;}
-  var loader=document.getElementById('cmp-loading'),dash=document.getElementById('cmp-dashboard'),empty=document.getElementById('cmp-empty-state');
-  if(loader)loader.style.display='flex';
-  if(dash)dash.style.display='none';
-  if(empty)empty.style.display='none';
-  Promise.all([fbGD(dateA),fbGD(dateB)]).then(function(results){
-    var recA=results[0][vid]||null,recB=results[1][vid]||null;
-    if(loader)loader.style.display='none';
-    if(!recA&&!recB){toast('No records found for '+vid+' on either date','err');if(empty)empty.style.display='';return;}
-    var banner=document.getElementById('cmp-result-banner');
-    if(banner){banner.innerHTML='📋 Comparing <strong>'+esc(vid)+'</strong> — <span style="color:#007AFF;">'+dateA+'</span> vs <span style="color:#32ADE6;">'+dateB+'</span>'+(!recA?'<span style="color:#FF9500;margin-left:8px;">⚠ No record on '+dateA+'</span>':!recB?'<span style="color:#FF9500;margin-left:8px;">⚠ No record on '+dateB+'</span>':'');}
-    _renderSameVehicleCompare(vid,dateA,recA,dateB,recB);
-    if(dash)dash.style.display='block';
-    toast('Comparison loaded for '+vid,'ok');
-  }).catch(function(e){
-    if(loader)loader.style.display='none';
-    if(empty)empty.style.display='';
-    toast('Compare error: '+e.message,'err',6000);
+function runSameVehicleCompare() {
+  var vid = (document.getElementById('cmp-sv-id') || {value:''}).value.trim().toUpperCase();
+  var dateA = (document.getElementById('cmp-sv-date-a') || {value:''}).value;
+  var dateB = (document.getElementById('cmp-sv-date-b') || {value:''}).value;
+  if (!vid)  { toast('Enter a Vehicle ID', 'err'); return; }
+  if (!dateA){ toast('Select Date A (earlier)', 'err'); return; }
+  if (!dateB){ toast('Select Date B (later)',   'err'); return; }
+  if (dateA === dateB) { toast('Select two different dates', 'err'); return; }
+  if (dateA > dateB) { var tmp = dateA; dateA = dateB; dateB = tmp; }
+  var loader = document.getElementById('cmp-loading'), dash = document.getElementById('cmp-dashboard'), empty = document.getElementById('cmp-empty-state');
+  if (loader) loader.style.display = 'flex';
+  if (dash)   dash.style.display   = 'none';
+  if (empty)  empty.style.display  = 'none';
+  Promise.all([fbGD(dateA), fbGD(dateB)]).then(function(results) {
+    var recA = results[0][vid] || null, recB = results[1][vid] || null;
+    if (loader) loader.style.display = 'none';
+    if (!recA && !recB) { toast('No records found for ' + vid + ' on either date', 'err'); if (empty) empty.style.display = ''; return; }
+    var banner = document.getElementById('cmp-result-banner');
+    if (banner) { banner.innerHTML = '📋 Comparing <strong>' + esc(vid) + '</strong> — <span style="color:#007AFF;">' + dateA + '</span> vs <span style="color:#32ADE6;">' + dateB + '</span>' + (!recA ? '<span style="color:#FF9500;margin-left:8px;">⚠ No record on ' + dateA + '</span>' : !recB ? '<span style="color:#FF9500;margin-left:8px;">⚠ No record on ' + dateB + '</span>' : ''); }
+    _renderSameVehicleCompare(vid, dateA, recA, dateB, recB);
+    if (dash) dash.style.display = 'block';
+    toast('Comparison loaded for ' + vid, 'ok');
+  }).catch(function(e) {
+    if (loader) loader.style.display = 'none';
+    if (empty)  empty.style.display  = '';
+    toast('Compare error: ' + e.message, 'err', 6000);
   });
 }
 
-function _renderSameVehicleCompare(vid,dateA,recA,dateB,recB){
-
-  function wCls(v){ return v===null?'wear-ok':Math.abs(v)>2?'wear-crit':Math.abs(v)>0.8?'wear-warn':'wear-ok'; }
-
-  function condStatus(dep){
-    if(dep===null)return {label:'No Data',color:'#8e8e93'};
-    if(dep<=CRIT) return {label:'⚠ REPLACE',color:'#d70015'};
-    if(dep<=WARN) return {label:'⚠ Fair',   color:'#8a5000'};
-    if(dep<=8)    return {label:'✓ Good',    color:'#1a8733'};
-    return              {label:'✓ Excellent',color:'#007AFF'};
+function _renderSameVehicleCompare(vid, dateA, recA, dateB, recB) {
+  function wCls(v) { return v === null ? 'wear-ok' : Math.abs(v) > 2 ? 'wear-crit' : Math.abs(v) > 0.8 ? 'wear-warn' : 'wear-ok'; }
+  function condStatus(dep) {
+    if (dep === null) return { label:'No Data',    color:'#8e8e93' };
+    if (dep <= CRIT)  return { label:'⚠ REPLACE',  color:'#d70015' };
+    if (dep <= WARN)  return { label:'⚠ Fair',      color:'#8a5000' };
+    if (dep <= 8)     return { label:'✓ Good',      color:'#1a8733' };
+    return                   { label:'✓ Excellent', color:'#007AFF' };
   }
-  function wearLabel(worn){
-    if(worn===null) return {label:'—',                  cls:''};
-    if(worn<=0)     return {label:'No wear / improved', cls:'wear-ok'};
-    if(worn<0.5)    return {label:'Minimal wear',       cls:'wear-ok'};
-    if(worn<2.0)    return {label:'Moderate wear',      cls:'wear-warn'};
-    if(worn<4.0)    return {label:'High wear',          cls:'wear-warn'};
-    return                {label:'Critical wear',       cls:'wear-crit'};
+  function wearLabel(worn) {
+    if (worn === null) return { label:'—',                   cls:'' };
+    if (worn <= 0)     return { label:'No wear / improved',  cls:'wear-ok' };
+    if (worn < 0.5)    return { label:'Minimal wear',        cls:'wear-ok' };
+    if (worn < 2.0)    return { label:'Moderate wear',       cls:'wear-warn' };
+    if (worn < 4.0)    return { label:'High wear',           cls:'wear-warn' };
+    return                   { label:'Critical wear',        cls:'wear-crit' };
   }
-
-  /* [NEW v14] PSI colour helper — RTG gets neutral colour, others vs target */
   function psiColor(psi, vtype) {
     if (!psi) return '#8e8e93';
-    var vt = (vtype||'').toUpperCase();
-    if (vt === 'RTG') return '#8e8e93'; /* No PSI comparison for RTG */
+    var vt = (vtype || '').toUpperCase();
+    if (vt === 'RTG') return '#8e8e93';
     var target = getPsiTarget(vt);
     if (target === null) return '#8e8e93';
     if (psi < target - 20) return '#d70015';
@@ -3138,321 +3146,283 @@ function _renderSameVehicleCompare(vid,dateA,recA,dateB,recB){
     return '#1a8733';
   }
 
-  var tmA={},tmB={};
-  if(recA)normalizeTyres(recA.tyres).forEach(function(t){tmA[t.position]=t;});
-  if(recB)normalizeTyres(recB.tyres).forEach(function(t){tmB[t.position]=t;});
-  var allPos={};
-  Object.keys(tmA).forEach(function(p){allPos[p]=1;}); Object.keys(tmB).forEach(function(p){allPos[p]=1;});
-  var positions=Object.keys(allPos).map(Number).sort(function(a,b){return a-b;});
-  var kmA=recA&&recA.km&&recA.km!==0?parseInt(recA.km):null;
-  var kmB=recB&&recB.km&&recB.km!==0?parseInt(recB.km):null;
-  var kmRun=(kmA!==null&&kmB!==null)?(kmB-kmA):null;
-  var vtA=recA?recA.vehicleType:(tyOf(vid)||'PM');
-  var vtB=recB?recB.vehicleType:(tyOf(vid)||'PM');
-  /* Determine single effective type for PSI target (A takes precedence) */
+  var tmA = {}, tmB = {};
+  if (recA) normalizeTyres(recA.tyres).forEach(function(t) { tmA[t.position] = t; });
+  if (recB) normalizeTyres(recB.tyres).forEach(function(t) { tmB[t.position] = t; });
+  var allPos = {};
+  Object.keys(tmA).forEach(function(p) { allPos[p] = 1; });
+  Object.keys(tmB).forEach(function(p) { allPos[p] = 1; });
+  var positions = Object.keys(allPos).map(Number).sort(function(a, b) { return a - b; });
+  var kmA = recA && recA.km && recA.km !== 0 ? parseInt(recA.km) : null;
+  var kmB = recB && recB.km && recB.km !== 0 ? parseInt(recB.km) : null;
+  var kmRun = (kmA !== null && kmB !== null) ? (kmB - kmA) : null;
+  var vtA = recA ? recA.vehicleType : (tyOf(vid) || 'PM');
+  var vtB = recB ? recB.vehicleType : (tyOf(vid) || 'PM');
   var effectiveType = vtA || vtB || '';
-  var psiTarget = getPsiTarget(effectiveType); /* null for RTG — means no target comparison */
-  var isRTG     = (effectiveType.toUpperCase() === 'RTG');
+  var psiTarget = getPsiTarget(effectiveType);
+  var isRTG = (effectiveType.toUpperCase() === 'RTG');
 
-  var perPos=positions.map(function(pos){
-    var tA=tmA[pos]||{},tB=tmB[pos]||{};
-    var dA=safeNum(tA.depth),dB=safeNum(tB.depth),pA=safeNum(tA.pressure),pB=safeNum(tB.pressure);
-    return {pos:pos,dA:dA,dB:dB,pA:pA,pB:pB,wornMm:(dA!==null&&dB!==null)?+(dA-dB).toFixed(2):null,psiDiff:(pA!==null&&pB!==null)?+(pA-pB).toFixed(0):null};
+  var perPos = positions.map(function(pos) {
+    var tA = tmA[pos] || {}, tB = tmB[pos] || {};
+    var dA = safeNum(tA.depth), dB = safeNum(tB.depth), pA = safeNum(tA.pressure), pB = safeNum(tB.pressure);
+    return { pos:pos, dA:dA, dB:dB, pA:pA, pB:pB, wornMm:(dA!==null&&dB!==null)?+(dA-dB).toFixed(2):null, psiDiff:(pA!==null&&pB!==null)?+(pA-pB).toFixed(0):null };
   });
-  var depsA=perPos.map(function(p){return p.dA;}).filter(function(v){return v!==null;});
-  var depsB=perPos.map(function(p){return p.dB;}).filter(function(v){return v!==null;});
-  var psisA=perPos.map(function(p){return p.pA;}).filter(function(v){return v!==null;});
-  var psisB=perPos.map(function(p){return p.pB;}).filter(function(v){return v!==null;});
-  var wears=perPos.map(function(p){return p.wornMm;}).filter(function(v){return v!==null;});
-  var avgDA=_avg(depsA),avgDB=_avg(depsB),avgPA=_avg(psisA),avgPB=_avg(psisB);
-  var avgWear=_avg(wears),maxWear=wears.length?Math.max.apply(null,wears):null;
-  var avgPsiDiff=(avgPA!==null&&avgPB!==null)?+(avgPA-avgPB).toFixed(0):null;
-  var wearPer1k=(avgWear!==null&&kmRun!==null&&kmRun>0)?+(avgWear/(kmRun/1000)).toFixed(3):null;
-  var ws2=wearLabel(avgWear),condA=condStatus(avgDA),condB=condStatus(avgDB);
+  var depsA = perPos.map(function(p) { return p.dA; }).filter(function(v) { return v !== null; });
+  var depsB = perPos.map(function(p) { return p.dB; }).filter(function(v) { return v !== null; });
+  var psisA = perPos.map(function(p) { return p.pA; }).filter(function(v) { return v !== null; });
+  var psisB = perPos.map(function(p) { return p.pB; }).filter(function(v) { return v !== null; });
+  var wears = perPos.map(function(p) { return p.wornMm; }).filter(function(v) { return v !== null; });
+  var avgDA = _avg(depsA), avgDB = _avg(depsB), avgPA = _avg(psisA), avgPB = _avg(psisB);
+  var avgWear = _avg(wears), maxWear = wears.length ? Math.max.apply(null, wears) : null;
+  var wearPer1k = (avgWear !== null && kmRun !== null && kmRun > 0) ? +(avgWear / (kmRun / 1000)).toFixed(3) : null;
+  var ws2 = wearLabel(avgWear), condA = condStatus(avgDA), condB = condStatus(avgDB);
 
-  /* Summary row */
-  var sumRow=document.getElementById('cmp-summary-row');
-  if(sumRow){
-    sumRow.innerHTML=
-      '<div class="cmp-sum-card" style="--c-accent:#007AFF;"><div class="cmp-sum-val" style="color:#007AFF;">'+(avgDA!==null?avgDA.toFixed(1)+' mm':'—')+'</div><div class="cmp-sum-lbl">Date A Avg Depth</div><div class="cmp-sum-sub" style="color:'+condA.color+';font-weight:700;">'+condA.label+'</div></div>'+
-      '<div class="cmp-sum-card" style="--c-accent:#32ADE6;"><div class="cmp-sum-val" style="color:#32ADE6;">'+(avgDB!==null?avgDB.toFixed(1)+' mm':'—')+'</div><div class="cmp-sum-lbl">Date B Avg Depth</div><div class="cmp-sum-sub" style="color:'+condB.color+';font-weight:700;">'+condB.label+'</div></div>'+
-      '<div class="cmp-sum-card" style="--c-accent:'+(kmRun!==null&&kmRun<0?'#FF3B30':kmRun!==null?'#34C759':'#8e8e93')+'"><div class="cmp-sum-val" style="color:'+(kmRun!==null&&kmRun<0?'#d70015':kmRun!==null?'#1a8733':'var(--t3)')+';">'+(kmRun!==null?(kmRun>0?'+':'')+kmRun.toLocaleString()+' km':'—')+'</div><div class="cmp-sum-lbl">KM Run (B − A)</div><div class="cmp-sum-sub">Odometer change</div></div>'+
-      '<div class="cmp-sum-card" style="--c-accent:'+(avgWear===null?'#8e8e93':Math.abs(avgWear)>2?'#FF3B30':Math.abs(avgWear)>0.8?'#FF9500':'#34C759')+'"><div class="cmp-sum-val '+wCls(avgWear)+'">'+(avgWear!==null?(avgWear>0?'+':'')+avgWear.toFixed(2)+' mm':'—')+'</div><div class="cmp-sum-lbl">Avg Tyre Wear (A − B)</div><div class="cmp-sum-sub '+ws2.cls+'">'+ws2.label+'</div></div>';
+  var sumRow = document.getElementById('cmp-summary-row');
+  if (sumRow) {
+    sumRow.innerHTML =
+      '<div class="cmp-sum-card" style="--c-accent:#007AFF;"><div class="cmp-sum-val" style="color:#007AFF;">' + (avgDA !== null ? avgDA.toFixed(1) + ' mm' : '—') + '</div><div class="cmp-sum-lbl">Date A Avg Depth</div><div class="cmp-sum-sub" style="color:' + condA.color + ';font-weight:700;">' + condA.label + '</div></div>' +
+      '<div class="cmp-sum-card" style="--c-accent:#32ADE6;"><div class="cmp-sum-val" style="color:#32ADE6;">' + (avgDB !== null ? avgDB.toFixed(1) + ' mm' : '—') + '</div><div class="cmp-sum-lbl">Date B Avg Depth</div><div class="cmp-sum-sub" style="color:' + condB.color + ';font-weight:700;">' + condB.label + '</div></div>' +
+      '<div class="cmp-sum-card" style="--c-accent:' + (kmRun !== null && kmRun < 0 ? '#FF3B30' : kmRun !== null ? '#34C759' : '#8e8e93') + '"><div class="cmp-sum-val" style="color:' + (kmRun !== null && kmRun < 0 ? '#d70015' : kmRun !== null ? '#1a8733' : 'var(--t3)') + ';">' + (kmRun !== null ? (kmRun > 0 ? '+' : '') + kmRun.toLocaleString() + ' km' : '—') + '</div><div class="cmp-sum-lbl">KM Run (B − A)</div><div class="cmp-sum-sub">Odometer change</div></div>' +
+      '<div class="cmp-sum-card" style="--c-accent:' + (avgWear === null ? '#8e8e93' : Math.abs(avgWear) > 2 ? '#FF3B30' : Math.abs(avgWear) > 0.8 ? '#FF9500' : '#34C759') + '"><div class="cmp-sum-val ' + wCls(avgWear) + '">' + (avgWear !== null ? (avgWear > 0 ? '+' : '') + avgWear.toFixed(2) + ' mm' : '—') + '</div><div class="cmp-sum-lbl">Avg Tyre Wear (A − B)</div><div class="cmp-sum-sub ' + ws2.cls + '">' + ws2.label + '</div></div>';
   }
 
-  /* Detail cards */
-  function buildCard(date,rec,vtype,headCls){
-    if(!rec) return '<div class="cmp-detail-card"><div class="cmp-detail-head '+headCls+'"><span class="cmp-detail-vid">'+esc(vid)+'</span><span class="badge b-amb" style="margin-left:auto;">No record for '+date+'</span></div><div class="cmp-detail-body"><div class="empty" style="padding:20px 0;">No inspection on this date</div></div></div>';
-    var allD=normalizeTyres(rec.tyres).map(function(t){return safeNum(t.depth);}).filter(function(v){return v!==null;});
-    var avgD=_avg(allD),cond=condStatus(avgD);
-    var hc=normalizeTyres(rec.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>0&&d<=CRIT;});
-    var hw=normalizeTyres(rec.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>CRIT&&d<=WARN;});
-    var tyreHtml=normalizeTyres(rec.tyres).map(function(t){
-      var d=safeNum(t.depth),p=safeNum(t.pressure);
-      var cls=d!==null?(d<=CRIT?'chip-crit':d<=WARN?'chip-warn':'chip-ok'):'';
-      return '<div class="cmp-tyre-chip '+cls+'"><span class="chip-pos">P'+pad2(t.position)+'</span><span class="chip-dep">'+(d?d.toFixed(1)+'mm':'—')+'</span><span class="chip-psi">'+(p?p+'psi':'—')+'</span></div>';
+  function buildCard(date, rec, vtype, headCls) {
+    if (!rec) return '<div class="cmp-detail-card"><div class="cmp-detail-head ' + headCls + '"><span class="cmp-detail-vid">' + esc(vid) + '</span><span class="badge b-amb" style="margin-left:auto;">No record for ' + date + '</span></div><div class="cmp-detail-body"><div class="empty" style="padding:20px 0;">No inspection on this date</div></div></div>';
+    var allD = normalizeTyres(rec.tyres).map(function(t) { return safeNum(t.depth); }).filter(function(v) { return v !== null; });
+    var avgD = _avg(allD), cond = condStatus(avgD);
+    var hc = normalizeTyres(rec.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > 0 && d <= CRIT; });
+    var hw = normalizeTyres(rec.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > CRIT && d <= WARN; });
+    var tyreHtml = normalizeTyres(rec.tyres).map(function(t) {
+      var d = safeNum(t.depth), p = safeNum(t.pressure);
+      var cls = d !== null ? (d <= CRIT ? 'chip-crit' : d <= WARN ? 'chip-warn' : 'chip-ok') : '';
+      return '<div class="cmp-tyre-chip ' + cls + '"><span class="chip-pos">P' + pad2(t.position) + '</span><span class="chip-dep">' + (d ? d.toFixed(1) + 'mm' : '—') + '</span><span class="chip-psi">' + (p ? p + 'psi' : '—') + '</span></div>';
     }).join('');
-    return '<div class="cmp-detail-card"><div class="cmp-detail-head '+headCls+'"><span class="cmp-detail-vid">'+esc(vid)+'</span><span class="tchip c-'+vtype+'" style="font-size:10px;">'+esc(vtype)+'</span>'+(hc?'<span class="badge b-red" style="margin-left:auto;">⚠ CRIT</span>':hw?'<span class="badge b-amb" style="margin-left:auto;">WARN</span>':'<span class="badge b-grn" style="margin-left:auto;">✓ OK</span>')+'</div><div class="cmp-detail-body"><div class="cmp-inspector-row"><span class="cmp-inspector-label">👤 Inspector</span><span class="cmp-inspector-name">'+esc(rec.inspector||'Not recorded')+'</span></div><div class="cmp-time-row">⏱ <strong>In:</strong> '+(rec.inTime||'—')+'&nbsp;&nbsp;<strong>Out:</strong> '+(rec.outTime||'—')+'</div><div class="cmp-detail-stat"><span class="cmp-detail-slbl">Date</span><span class="cmp-detail-sval">'+date+'</span></div><div class="cmp-detail-stat"><span class="cmp-detail-slbl">Avg Depth</span><span class="cmp-detail-sval" style="color:'+cond.color+';">'+(avgD?avgD.toFixed(2)+' mm':'—')+'</span></div><div class="cmp-detail-stat"><span class="cmp-detail-slbl">Condition</span><span class="cmp-detail-sval" style="color:'+cond.color+';">'+cond.label+'</span></div><div class="cmp-detail-stat"><span class="cmp-detail-slbl">KM Reading</span><span class="cmp-detail-sval">'+(rec.km&&rec.km!==0?parseInt(rec.km).toLocaleString()+' km':'—')+'</span></div>'+(rec.remarks?'<div class="cmp-detail-stat"><span class="cmp-detail-slbl">Remarks</span><span class="cmp-detail-sval" style="font-size:11px;">'+esc(rec.remarks)+'</span></div>':'')+'<div class="cmp-detail-tyres"><div class="cmp-detail-tyres-lbl">Tyre Readings</div><div class="cmp-tyre-chips">'+tyreHtml+'</div></div></div></div>';
+    return '<div class="cmp-detail-card"><div class="cmp-detail-head ' + headCls + '"><span class="cmp-detail-vid">' + esc(vid) + '</span><span class="tchip c-' + vtype + '" style="font-size:10px;">' + esc(vtype) + '</span>' + (hc ? '<span class="badge b-red" style="margin-left:auto;">⚠ CRIT</span>' : hw ? '<span class="badge b-amb" style="margin-left:auto;">WARN</span>' : '<span class="badge b-grn" style="margin-left:auto;">✓ OK</span>') + '</div><div class="cmp-detail-body"><div class="cmp-inspector-row"><span class="cmp-inspector-label">👤 Inspector</span><span class="cmp-inspector-name">' + esc(rec.inspector || 'Not recorded') + '</span></div><div class="cmp-time-row">⏱ <strong>In:</strong> ' + (rec.inTime || '—') + '&nbsp;&nbsp;<strong>Out:</strong> ' + (rec.outTime || '—') + '</div><div class="cmp-detail-stat"><span class="cmp-detail-slbl">Date</span><span class="cmp-detail-sval">' + date + '</span></div><div class="cmp-detail-stat"><span class="cmp-detail-slbl">Avg Depth</span><span class="cmp-detail-sval" style="color:' + cond.color + ';">' + (avgD ? avgD.toFixed(2) + ' mm' : '—') + '</span></div><div class="cmp-detail-stat"><span class="cmp-detail-slbl">Condition</span><span class="cmp-detail-sval" style="color:' + cond.color + ';">' + cond.label + '</span></div><div class="cmp-detail-stat"><span class="cmp-detail-slbl">KM Reading</span><span class="cmp-detail-sval">' + (rec.km && rec.km !== 0 ? parseInt(rec.km).toLocaleString() + ' km' : '—') + '</span></div>' + (rec.remarks ? '<div class="cmp-detail-stat"><span class="cmp-detail-slbl">Remarks</span><span class="cmp-detail-sval" style="font-size:11px;">' + esc(rec.remarks) + '</span></div>' : '') + '<div class="cmp-detail-tyres"><div class="cmp-detail-tyres-lbl">Tyre Readings</div><div class="cmp-tyre-chips">' + tyreHtml + '</div></div></div></div>';
   }
-  var dg=document.getElementById('cmp-detail-grid');
-  if(dg){dg.innerHTML=buildCard(dateA,recA,vtA,'v1-head')+buildCard(dateB,recB,vtB,'v2-head');}
+  var dg = document.getElementById('cmp-detail-grid');
+  if (dg) { dg.innerHTML = buildCard(dateA, recA, vtA, 'v1-head') + buildCard(dateB, recB, vtB, 'v2-head'); }
 
-  /* ── PSI BARS [NEW v14]
-     Non-RTG: show reading vs target (e.g. "142 psi  −3 from target 145")
-     RTG:     show raw reading only, no target reference                  */
-  var psiBars=document.getElementById('cmp-psi-bars');
-  if(psiBars){
-    if(!positions.length){psiBars.innerHTML='<div class="empty">No tyre data found</div>';}
-    else{
-      var maxP=0;
-      perPos.forEach(function(p){if(p.pA&&p.pA>maxP)maxP=p.pA;if(p.pB&&p.pB>maxP)maxP=p.pB;});
-      if(!maxP) maxP=200;
-      /* Include target in scale if applicable */
-      if(psiTarget!==null&&psiTarget>maxP) maxP=psiTarget;
-
-      psiBars.innerHTML=perPos.map(function(p){
-        var pct1=p.pA?Math.min(100,p.pA/maxP*100):0;
-        var pct2=p.pB?Math.min(100,p.pB/maxP*100):0;
-        var c1=psiColor(p.pA,vtA), c2=psiColor(p.pB,vtB);
-
-        /* Delta from target for each date — omit for RTG */
-        var deltaA = (!isRTG && psiTarget!==null && p.pA!==null) ? (p.pA - psiTarget) : null;
-        var deltaB = (!isRTG && psiTarget!==null && p.pB!==null) ? (p.pB - psiTarget) : null;
-
-        function fmtDelta(delta){
-          if(delta===null) return '';
-          var col=delta<-20?'#d70015':delta<0?'#8a5000':'#1a8733';
-          return '<span style="font-family:var(--font-mono);font-size:9px;color:'+col+';margin-left:4px;">'+(delta>0?'+':'')+delta+' from '+psiTarget+'psi target</span>';
+  var psiBars = document.getElementById('cmp-psi-bars');
+  if (psiBars) {
+    if (!positions.length) { psiBars.innerHTML = '<div class="empty">No tyre data found</div>'; }
+    else {
+      var maxP = 0;
+      perPos.forEach(function(p) { if (p.pA && p.pA > maxP) maxP = p.pA; if (p.pB && p.pB > maxP) maxP = p.pB; });
+      if (!maxP) maxP = 200;
+      if (psiTarget !== null && psiTarget > maxP) maxP = psiTarget;
+      psiBars.innerHTML = perPos.map(function(p) {
+        var pct1 = p.pA ? Math.min(100, p.pA / maxP * 100) : 0;
+        var pct2 = p.pB ? Math.min(100, p.pB / maxP * 100) : 0;
+        var c1 = psiColor(p.pA, vtA), c2 = psiColor(p.pB, vtB);
+        var deltaA = (!isRTG && psiTarget !== null && p.pA !== null) ? (p.pA - psiTarget) : null;
+        var deltaB = (!isRTG && psiTarget !== null && p.pB !== null) ? (p.pB - psiTarget) : null;
+        function fmtDelta(delta) {
+          if (delta === null) return '';
+          var col = delta < -20 ? '#d70015' : delta < 0 ? '#8a5000' : '#1a8733';
+          return '<span style="font-family:var(--font-mono);font-size:9px;color:' + col + ';margin-left:4px;">' + (delta > 0 ? '+' : '') + delta + ' from ' + psiTarget + 'psi target</span>';
         }
-
-        /* Between-date PSI change */
-        var diffStr=p.psiDiff!==null?'<span style="font-family:var(--font-mono);font-size:9px;color:'+(p.psiDiff<-10?'#d70015':p.psiDiff<0?'#8a5000':'#1a8733')+';">Δ'+(p.psiDiff>0?'+':'')+p.psiDiff+' psi A→B</span>':'';
-
-        return '<div class="cmp-bar-row">'+
-          '<div class="cmp-bar-pos">P#'+pad2(p.pos)+'<br>'+diffStr+'</div>'+
-          '<div class="cmp-bar-side cmp-bar-v1">'+
-            '<div class="cmp-bar-label">'+
-              '<span class="cmp-bar-name">Date A ('+dateA+')</span>'+
-              '<span class="cmp-bar-val" style="color:'+c1+';">'+(p.pA!==null?p.pA+' psi':'—')+fmtDelta(deltaA)+'</span>'+
-            '</div>'+
-            '<div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pct1+'%;background:'+(p.pA!==null&&psiTarget!==null&&p.pA<psiTarget?'#FF3B30':'#007AFF')+'"></div></div>'+
-          '</div>'+
-          '<div class="cmp-bar-side cmp-bar-v2">'+
-            '<div class="cmp-bar-label">'+
-              '<span class="cmp-bar-name">Date B ('+dateB+')</span>'+
-              '<span class="cmp-bar-val" style="color:'+c2+';">'+(p.pB!==null?p.pB+' psi':'—')+fmtDelta(deltaB)+'</span>'+
-            '</div>'+
-            '<div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pct2+'%;background:'+(p.pB!==null&&psiTarget!==null&&p.pB<psiTarget?'#FF3B30':'#32ADE6')+'"></div></div>'+
-          '</div>'+
+        var diffStr = p.psiDiff !== null ? '<span style="font-family:var(--font-mono);font-size:9px;color:' + (p.psiDiff < -10 ? '#d70015' : p.psiDiff < 0 ? '#8a5000' : '#1a8733') + ';">Δ' + (p.psiDiff > 0 ? '+' : '') + p.psiDiff + ' psi A→B</span>' : '';
+        return '<div class="cmp-bar-row">' +
+          '<div class="cmp-bar-pos">P#' + pad2(p.pos) + '<br>' + diffStr + '</div>' +
+          '<div class="cmp-bar-side cmp-bar-v1"><div class="cmp-bar-label"><span class="cmp-bar-name">Date A (' + dateA + ')</span><span class="cmp-bar-val" style="color:' + c1 + ';">' + (p.pA !== null ? p.pA + ' psi' : '—') + fmtDelta(deltaA) + '</span></div><div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:' + pct1 + '%;background:' + (p.pA !== null && psiTarget !== null && p.pA < psiTarget ? '#FF3B30' : '#007AFF') + '"></div></div></div>' +
+          '<div class="cmp-bar-side cmp-bar-v2"><div class="cmp-bar-label"><span class="cmp-bar-name">Date B (' + dateB + ')</span><span class="cmp-bar-val" style="color:' + c2 + ';">' + (p.pB !== null ? p.pB + ' psi' : '—') + fmtDelta(deltaB) + '</span></div><div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:' + pct2 + '%;background:' + (p.pB !== null && psiTarget !== null && p.pB < psiTarget ? '#FF3B30' : '#32ADE6') + '"></div></div></div>' +
         '</div>';
       }).join('');
-
-      /* Target reference line note — shown for non-RTG only */
-      if(!isRTG&&psiTarget!==null){
-        psiBars.innerHTML+='<div style="margin-top:10px;padding:7px 12px;background:var(--blue-lt);border:1px solid var(--blue-bd);border-radius:8px;font-family:var(--font-mono);font-size:10px;color:var(--blue);font-weight:700;">'+
-          'PSI Target Standard — '+effectiveType+': <strong>'+psiTarget+' psi</strong> &nbsp;|&nbsp; '+
-          'Values below target are shown in '+
-          '<span style="color:#8a5000;">amber</span> (minor) or '+
-          '<span style="color:#d70015;">red</span> (&gt;20 psi below target)</div>';
+      if (!isRTG && psiTarget !== null) {
+        psiBars.innerHTML += '<div style="margin-top:10px;padding:7px 12px;background:var(--blue-lt);border:1px solid var(--blue-bd);border-radius:8px;font-family:var(--font-mono);font-size:10px;color:var(--blue);font-weight:700;">PSI Target Standard — ' + effectiveType + ': <strong>' + psiTarget + ' psi</strong> &nbsp;|&nbsp; Values below target are shown in <span style="color:#8a5000;">amber</span> (minor) or <span style="color:#d70015;">red</span> (&gt;20 psi below target)</div>';
       }
     }
   }
 
-  /* Depth bars */
-  var depBars=document.getElementById('cmp-depth-bars');
-  if(depBars){
-    if(!positions.length){depBars.innerHTML='<div class="empty">No tyre data found</div>';}
-    else{
-      var maxDep=14;
-      depBars.innerHTML=perPos.map(function(p){
-        var pct1=p.dA?Math.min(100,p.dA/maxDep*100):0,pct2=p.dB?Math.min(100,p.dB/maxDep*100):0;
-        var cA=condStatus(p.dA),cB=condStatus(p.dB);
-        var bg1=p.dA===null?'#e0e0e5':p.dA<=CRIT?'#FF3B30':p.dA<=WARN?'#FF9500':'#34C759';
-        var bg2=p.dB===null?'#e0e0e5':p.dB<=CRIT?'#FF3B30':p.dB<=WARN?'#FF9500':'#34C759';
-        var wornStr=p.wornMm!==null?'<span style="font-family:var(--font-mono);font-size:9px;color:'+(p.wornMm>2?'#d70015':p.wornMm>0.5?'#8a5000':'#1a8733')+';">wear: '+(p.wornMm>0?'+':'')+p.wornMm+'mm</span>':'';
-        return '<div class="cmp-bar-row"><div class="cmp-bar-pos">P#'+pad2(p.pos)+'<br>'+wornStr+'</div><div class="cmp-bar-side cmp-bar-v1"><div class="cmp-bar-label"><span class="cmp-bar-name">Date A</span><span class="cmp-bar-val" style="color:'+cA.color+';">'+(p.dA?p.dA.toFixed(2)+' mm':'—')+'</span></div><div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pct1+'%;background:'+bg1+'"></div></div></div><div class="cmp-bar-side cmp-bar-v2"><div class="cmp-bar-label"><span class="cmp-bar-name">Date B</span><span class="cmp-bar-val" style="color:'+cB.color+';">'+(p.dB?p.dB.toFixed(2)+' mm':'—')+'</span></div><div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:'+pct2+'%;background:'+bg2+'"></div></div></div></div>';
+  var depBars = document.getElementById('cmp-depth-bars');
+  if (depBars) {
+    if (!positions.length) { depBars.innerHTML = '<div class="empty">No tyre data found</div>'; }
+    else {
+      var maxDep = 14;
+      depBars.innerHTML = perPos.map(function(p) {
+        var pct1 = p.dA ? Math.min(100, p.dA / maxDep * 100) : 0, pct2 = p.dB ? Math.min(100, p.dB / maxDep * 100) : 0;
+        var cA = condStatus(p.dA), cB = condStatus(p.dB);
+        var bg1 = p.dA === null ? '#e0e0e5' : p.dA <= CRIT ? '#FF3B30' : p.dA <= WARN ? '#FF9500' : '#34C759';
+        var bg2 = p.dB === null ? '#e0e0e5' : p.dB <= CRIT ? '#FF3B30' : p.dB <= WARN ? '#FF9500' : '#34C759';
+        var wornStr = p.wornMm !== null ? '<span style="font-family:var(--font-mono);font-size:9px;color:' + (p.wornMm > 2 ? '#d70015' : p.wornMm > 0.5 ? '#8a5000' : '#1a8733') + ';">wear: ' + (p.wornMm > 0 ? '+' : '') + p.wornMm + 'mm</span>' : '';
+        return '<div class="cmp-bar-row"><div class="cmp-bar-pos">P#' + pad2(p.pos) + '<br>' + wornStr + '</div><div class="cmp-bar-side cmp-bar-v1"><div class="cmp-bar-label"><span class="cmp-bar-name">Date A</span><span class="cmp-bar-val" style="color:' + cA.color + ';">' + (p.dA ? p.dA.toFixed(2) + ' mm' : '—') + '</span></div><div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:' + pct1 + '%;background:' + bg1 + '"></div></div></div><div class="cmp-bar-side cmp-bar-v2"><div class="cmp-bar-label"><span class="cmp-bar-name">Date B</span><span class="cmp-bar-val" style="color:' + cB.color + ';">' + (p.dB ? p.dB.toFixed(2) + ' mm' : '—') + '</span></div><div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:' + pct2 + '%;background:' + bg2 + '"></div></div></div></div>';
       }).join('');
     }
   }
 
-  /* Analysis metrics */
-  var ag=document.getElementById('cmp-analysis-grid');
-  if(ag){
-    /* PSI loss vs target for analysis grid — non-RTG only */
-    var psiLossA = (!isRTG&&psiTarget!==null&&avgPA!==null)?(avgPA-psiTarget):null;
-    var psiLossB = (!isRTG&&psiTarget!==null&&avgPB!==null)?(avgPB-psiTarget):null;
-    var psiLossStr = (psiLossA!==null&&psiLossB!==null)?
-      'A: '+(psiLossA>0?'+':'')+psiLossA.toFixed(0)+' · B: '+(psiLossB>0?'+':'')+psiLossB.toFixed(0)+' vs '+psiTarget+'psi target' :
-      (isRTG?'Not applicable for RTG':'Enter PSI readings');
-
-    ag.innerHTML=
-      '<div class="cmp-metric"><div class="cmp-metric-val '+wCls(avgWear)+'">'+(avgWear!==null?(avgWear>0?'+':'')+avgWear.toFixed(2)+' mm':'—')+'</div><div class="cmp-metric-lbl">Avg Wear (A−B)</div><div class="cmp-metric-sub '+ws2.cls+'">'+ws2.label+'</div></div>'+
-      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:'+(kmRun!==null&&kmRun<0?'#d70015':kmRun!==null?'#1a8733':'var(--t3)')+';">'+(kmRun!==null?(kmRun>0?'+':'')+kmRun.toLocaleString()+' km':'—')+'</div><div class="cmp-metric-lbl">KM Run (B−A)</div><div class="cmp-metric-sub">Odometer difference</div></div>'+
-      '<div class="cmp-metric"><div class="cmp-metric-val '+wCls(wearPer1k)+'">'+(wearPer1k!==null?wearPer1k.toFixed(3)+' mm/1k':'—')+'</div><div class="cmp-metric-lbl">Wear per 1,000 km</div><div class="cmp-metric-sub">'+(wearPer1k===null?'Need KM data':wearPer1k>1.5?'⚠ High — inspect soon':wearPer1k>0.6?'Monitor closely':'Within normal range')+'</div></div>'+
-      /* [NEW v14] PSI vs target metric */
-      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:'+(isRTG?'#8e8e93':psiLossA!==null&&psiLossA<-10?'#d70015':psiLossA!==null&&psiLossA<0?'#8a5000':'#1a8733')+';">'+(isRTG?'N/A':(psiLossA!==null?(psiLossA>0?'+':'')+psiLossA.toFixed(0)+' psi':'—'))+'</div><div class="cmp-metric-lbl">PSI vs Target (Date A)</div><div class="cmp-metric-sub">'+psiLossStr+'</div></div>'+
-      '<div class="cmp-metric"><div class="cmp-metric-val '+wCls(maxWear)+'">'+(maxWear!==null?maxWear.toFixed(2)+' mm':'—')+'</div><div class="cmp-metric-lbl">Max Single-Tyre Wear</div><div class="cmp-metric-sub">Worst position depth gap</div></div>'+
-      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:#007AFF;">'+(avgDA!==null?avgDA.toFixed(2)+' mm':'—')+'</div><div class="cmp-metric-lbl">Date A Avg Depth</div><div class="cmp-metric-sub" style="color:'+condA.color+';font-weight:700;">'+condA.label+'</div></div>'+
-      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:#32ADE6;">'+(avgDB!==null?avgDB.toFixed(2)+' mm':'—')+'</div><div class="cmp-metric-lbl">Date B Avg Depth</div><div class="cmp-metric-sub" style="color:'+condB.color+';font-weight:700;">'+condB.label+'</div></div>'+
-      '<div class="cmp-metric" style="border-left:3px solid '+(wearPer1k!==null&&wearPer1k>1?'#FF3B30':'#34C759')+';padding-left:13px;"><div class="cmp-metric-val '+(wearPer1k!==null&&wearPer1k>1.5?'wear-crit':'wear-ok')+'">'+(wearPer1k!==null&&wearPer1k>1.5?'REPLACE SOON':wearPer1k!==null&&wearPer1k>0.6?'MONITOR':'GOOD')+'</div><div class="cmp-metric-lbl">Recommendation</div><div class="cmp-metric-sub">'+(wearPer1k!==null?'Based on '+wearPer1k.toFixed(3)+' mm/1,000km':'Enter KM readings for recommendation')+'</div></div>';
+  var ag = document.getElementById('cmp-analysis-grid');
+  if (ag) {
+    var psiLossA = (!isRTG && psiTarget !== null && avgPA !== null) ? (avgPA - psiTarget) : null;
+    var psiLossB = (!isRTG && psiTarget !== null && avgPB !== null) ? (avgPB - psiTarget) : null;
+    var psiLossStr = (psiLossA !== null && psiLossB !== null)
+      ? 'A: ' + (psiLossA > 0 ? '+' : '') + psiLossA.toFixed(0) + ' · B: ' + (psiLossB > 0 ? '+' : '') + psiLossB.toFixed(0) + ' vs ' + psiTarget + 'psi target'
+      : (isRTG ? 'Not applicable for RTG' : 'Enter PSI readings');
+    ag.innerHTML =
+      '<div class="cmp-metric"><div class="cmp-metric-val ' + wCls(avgWear) + '">' + (avgWear !== null ? (avgWear > 0 ? '+' : '') + avgWear.toFixed(2) + ' mm' : '—') + '</div><div class="cmp-metric-lbl">Avg Wear (A−B)</div><div class="cmp-metric-sub ' + ws2.cls + '">' + ws2.label + '</div></div>' +
+      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:' + (kmRun !== null && kmRun < 0 ? '#d70015' : kmRun !== null ? '#1a8733' : 'var(--t3)') + ';">' + (kmRun !== null ? (kmRun > 0 ? '+' : '') + kmRun.toLocaleString() + ' km' : '—') + '</div><div class="cmp-metric-lbl">KM Run (B−A)</div><div class="cmp-metric-sub">Odometer difference</div></div>' +
+      '<div class="cmp-metric"><div class="cmp-metric-val ' + wCls(wearPer1k) + '">' + (wearPer1k !== null ? wearPer1k.toFixed(3) + ' mm/1k' : '—') + '</div><div class="cmp-metric-lbl">Wear per 1,000 km</div><div class="cmp-metric-sub">' + (wearPer1k === null ? 'Need KM data' : wearPer1k > 1.5 ? '⚠ High — inspect soon' : wearPer1k > 0.6 ? 'Monitor closely' : 'Within normal range') + '</div></div>' +
+      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:' + (isRTG ? '#8e8e93' : psiLossA !== null && psiLossA < -10 ? '#d70015' : psiLossA !== null && psiLossA < 0 ? '#8a5000' : '#1a8733') + ';">' + (isRTG ? 'N/A' : (psiLossA !== null ? (psiLossA > 0 ? '+' : '') + psiLossA.toFixed(0) + ' psi' : '—')) + '</div><div class="cmp-metric-lbl">PSI vs Target (Date A)</div><div class="cmp-metric-sub">' + psiLossStr + '</div></div>' +
+      '<div class="cmp-metric"><div class="cmp-metric-val ' + wCls(maxWear) + '">' + (maxWear !== null ? maxWear.toFixed(2) + ' mm' : '—') + '</div><div class="cmp-metric-lbl">Max Single-Tyre Wear</div><div class="cmp-metric-sub">Worst position depth gap</div></div>' +
+      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:#007AFF;">' + (avgDA !== null ? avgDA.toFixed(2) + ' mm' : '—') + '</div><div class="cmp-metric-lbl">Date A Avg Depth</div><div class="cmp-metric-sub" style="color:' + condA.color + ';font-weight:700;">' + condA.label + '</div></div>' +
+      '<div class="cmp-metric"><div class="cmp-metric-val" style="color:#32ADE6;">' + (avgDB !== null ? avgDB.toFixed(2) + ' mm' : '—') + '</div><div class="cmp-metric-lbl">Date B Avg Depth</div><div class="cmp-metric-sub" style="color:' + condB.color + ';font-weight:700;">' + condB.label + '</div></div>' +
+      '<div class="cmp-metric" style="border-left:3px solid ' + (wearPer1k !== null && wearPer1k > 1 ? '#FF3B30' : '#34C759') + ';padding-left:13px;"><div class="cmp-metric-val ' + (wearPer1k !== null && wearPer1k > 1.5 ? 'wear-crit' : 'wear-ok') + '">' + (wearPer1k !== null && wearPer1k > 1.5 ? 'REPLACE SOON' : wearPer1k !== null && wearPer1k > 0.6 ? 'MONITOR' : 'GOOD') + '</div><div class="cmp-metric-lbl">Recommendation</div><div class="cmp-metric-sub">' + (wearPer1k !== null ? 'Based on ' + wearPer1k.toFixed(3) + ' mm/1,000km' : 'Enter KM readings for recommendation') + '</div></div>';
   }
 }
 
-function clearCompare(){
-  ['cmp-sv-id','cmp-sv-date-a','cmp-sv-date-b'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
-  var hint=document.getElementById('cmp-sv-hint');     if(hint)  hint.style.display='none';
-  var dash=document.getElementById('cmp-dashboard');   if(dash)  dash.style.display='none';
-  var empty=document.getElementById('cmp-empty-state');if(empty) empty.style.display='';
+function clearCompare() {
+  ['cmp-sv-id','cmp-sv-date-a','cmp-sv-date-b'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+  var hint  = document.getElementById('cmp-sv-hint');     if (hint)  hint.style.display  = 'none';
+  var dash  = document.getElementById('cmp-dashboard');   if (dash)  dash.style.display  = 'none';
+  var empty = document.getElementById('cmp-empty-state'); if (empty) empty.style.display = '';
 }
 
 /* ════════════════════════════════════════════════════════════
-   ANALYTICS — ADDITIONAL LOGS (Pillar 3)
+   ANALYTICS — ADDITIONAL LOGS
 ════════════════════════════════════════════════════════════ */
-function loadAddLogs(){
-  var date=(document.getElementById('addlogs-date')||{value:''}).value;
-  if(!date){toast('Select a date','err');return;}
-  var emptyEl=document.getElementById('addlogs-empty-state');
-  if(emptyEl)emptyEl.innerHTML='<div class="addlogs-empty"><div class="addlogs-empty-ico">⏳</div><div style="font-size:13px;color:var(--t3);font-family:var(--font-mono);">Loading…</div></div>';
+function loadAddLogs() {
+  var date = (document.getElementById('addlogs-date') || {value:''}).value;
+  if (!date) { toast('Select a date', 'err'); return; }
+  var emptyEl = document.getElementById('addlogs-empty-state');
+  if (emptyEl) emptyEl.innerHTML = '<div class="addlogs-empty"><div class="addlogs-empty-ico">⏳</div><div style="font-size:13px;color:var(--t3);font-family:var(--font-mono);">Loading…</div></div>';
   _addlogsShowState('empty');
-  var tog=document.getElementById('addlogs-view-toggle');if(tog)tog.style.display='none';
-  if(!_dbCheck()){
-    if(emptyEl)emptyEl.innerHTML='<div class="addlogs-empty"><div class="addlogs-empty-ico">⚡</div><div style="font-size:13px;color:var(--t3);">Offline — connect to Firebase to load</div></div>';
+  var tog = document.getElementById('addlogs-view-toggle'); if (tog) tog.style.display = 'none';
+  if (!_dbCheck()) {
+    if (emptyEl) emptyEl.innerHTML = '<div class="addlogs-empty"><div class="addlogs-empty-ico">⚡</div><div style="font-size:13px;color:var(--t3);">Offline — connect to Firebase to load</div></div>';
     return;
   }
-  Promise.all([fbGS(date),fbGD(date)]).then(function(results){
-    var sd=results[0],insps=results[1],schedVids={};
-    if(sd)Object.keys(sd.vehicles||{}).forEach(function(type){(sd.vehicles[type]||[]).forEach(function(vid){if(vid)schedVids[vid]=1;});});
-    var addRecs=Object.keys(insps).filter(function(vid){
-      var rec=insps[vid];
-      if(!rec.savedAt||rec.skipReason)return false;
-      if(schedVids[vid])return false;
+  Promise.all([fbGS(date), fbGD(date)]).then(function(results) {
+    var sd = results[0], insps = results[1], schedVids = {};
+    if (sd) Object.keys(sd.vehicles || {}).forEach(function(type) { (sd.vehicles[type] || []).forEach(function(vid) { if (vid) schedVids[vid] = 1; }); });
+    var addRecs = Object.keys(insps).filter(function(vid) {
+      var rec = insps[vid];
+      if (!rec.savedAt || rec.skipReason) return false;
+      if (schedVids[vid]) return false;
       return true;
-    }).map(function(vid){return insps[vid];}).sort(function(a,b){
-      return (a.vehicleType||'').localeCompare(b.vehicleType||'')||(a.vehicleId||'').localeCompare(b.vehicleId||'');
+    }).map(function(vid) { return insps[vid]; }).sort(function(a, b) {
+      return (a.vehicleType || '').localeCompare(b.vehicleType || '') || (a.vehicleId || '').localeCompare(b.vehicleId || '');
     });
-    ANA.addLogsCache=addRecs.map(function(r){return Object.assign({},r,{_date:date});});
-    if(!addRecs.length){
-      if(emptyEl)emptyEl.innerHTML='<div class="addlogs-empty"><div class="addlogs-empty-ico">✅</div><div style="font-size:15px;font-weight:700;color:var(--t2);margin-bottom:6px;">No Additional Logs</div><div style="font-size:12px;color:var(--t4);">All inspections matched the pre-schedule for '+date+'</div></div>';
-      _addlogsShowState('empty');return;
+    ANA.addLogsCache = addRecs.map(function(r) { return Object.assign({}, r, { _date: date }); });
+    if (!addRecs.length) {
+      if (emptyEl) emptyEl.innerHTML = '<div class="addlogs-empty"><div class="addlogs-empty-ico">✅</div><div style="font-size:15px;font-weight:700;color:var(--t2);margin-bottom:6px;">No Additional Logs</div><div style="font-size:12px;color:var(--t4);">All inspections matched the pre-schedule for ' + date + '</div></div>';
+      _addlogsShowState('empty'); return;
     }
-    var critC=addRecs.filter(function(r){return normalizeTyres(r.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>0&&d<=CRIT;});}).length;
-    var warnC=addRecs.filter(function(r){return normalizeTyres(r.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>CRIT&&d<=WARN;});}).length;
-    var typeC={};addRecs.forEach(function(r){var t=r.vehicleType||'?';typeC[t]=(typeC[t]||0)+1;});
-    var strip=document.getElementById('addlogs-summary-strip');
-    if(strip){
-      var chips='<div class="addlogs-sum-chip"><div class="addlogs-sum-chip-val">'+addRecs.length+'</div><div class="addlogs-sum-chip-lbl">Total Extra</div></div>';
-      if(critC)chips+='<div class="addlogs-sum-chip" style="border-color:rgba(255,59,48,0.20);"><div class="addlogs-sum-chip-val" style="color:#d70015;">'+critC+'</div><div class="addlogs-sum-chip-lbl" style="color:#d70015;">Critical</div></div>';
-      if(warnC)chips+='<div class="addlogs-sum-chip" style="border-color:rgba(255,149,0,0.20);"><div class="addlogs-sum-chip-val" style="color:#8a5000;">'+warnC+'</div><div class="addlogs-sum-chip-lbl" style="color:#8a5000;">Warning</div></div>';
-      Object.keys(typeC).forEach(function(t){chips+='<div class="addlogs-sum-chip"><div class="addlogs-sum-chip-val">'+typeC[t]+'</div><div class="addlogs-sum-chip-lbl">'+t+'</div></div>';});
-      strip.innerHTML=chips;
+    var critC = addRecs.filter(function(r) { return normalizeTyres(r.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > 0 && d <= CRIT; }); }).length;
+    var warnC = addRecs.filter(function(r) { return normalizeTyres(r.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > CRIT && d <= WARN; }); }).length;
+    var typeC = {}; addRecs.forEach(function(r) { var t = r.vehicleType || '?'; typeC[t] = (typeC[t] || 0) + 1; });
+    var strip = document.getElementById('addlogs-summary-strip');
+    if (strip) {
+      var chips = '<div class="addlogs-sum-chip"><div class="addlogs-sum-chip-val">' + addRecs.length + '</div><div class="addlogs-sum-chip-lbl">Total Extra</div></div>';
+      if (critC) chips += '<div class="addlogs-sum-chip" style="border-color:rgba(255,59,48,0.20);"><div class="addlogs-sum-chip-val" style="color:#d70015;">' + critC + '</div><div class="addlogs-sum-chip-lbl" style="color:#d70015;">Critical</div></div>';
+      if (warnC) chips += '<div class="addlogs-sum-chip" style="border-color:rgba(255,149,0,0.20);"><div class="addlogs-sum-chip-val" style="color:#8a5000;">' + warnC + '</div><div class="addlogs-sum-chip-lbl" style="color:#8a5000;">Warning</div></div>';
+      Object.keys(typeC).forEach(function(t) { chips += '<div class="addlogs-sum-chip"><div class="addlogs-sum-chip-val">' + typeC[t] + '</div><div class="addlogs-sum-chip-lbl">' + t + '</div></div>'; });
+      strip.innerHTML = chips;
     }
-    var sumEl=document.getElementById('addlogs-summary');if(sumEl)sumEl.style.display='block';
-    var cg=document.getElementById('addlogs-cards-grid');
-    if(cg){
-      cg.innerHTML=addRecs.map(function(r){
-        var hc=normalizeTyres(r.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>0&&d<=CRIT;});
-        var hw=normalizeTyres(r.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>CRIT&&d<=WARN;});
-        var tyreChips=normalizeTyres(r.tyres).map(function(t){
-          var d=t.depth!=null?parseFloat(t.depth):null;
-          var cls=d&&d!==0?(d<=CRIT?'atc-crit':d<=WARN?'atc-warn':'atc-ok'):'';
-          return '<div class="addlog-tyre-chip '+cls+'">P'+pad2(t.position)+': '+(d&&d!==0?d.toFixed(1):'—')+'mm / '+(t.pressure&&t.pressure!==0?t.pressure:'—')+'psi</div>';
+    var sumEl = document.getElementById('addlogs-summary'); if (sumEl) sumEl.style.display = 'block';
+    var cg = document.getElementById('addlogs-cards-grid');
+    if (cg) {
+      cg.innerHTML = addRecs.map(function(r) {
+        var hc = normalizeTyres(r.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > 0 && d <= CRIT; });
+        var hw = normalizeTyres(r.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > CRIT && d <= WARN; });
+        var tyreChips = normalizeTyres(r.tyres).map(function(t) {
+          var d = t.depth != null ? parseFloat(t.depth) : null;
+          var cls = d && d !== 0 ? (d <= CRIT ? 'atc-crit' : d <= WARN ? 'atc-warn' : 'atc-ok') : '';
+          return '<div class="addlog-tyre-chip ' + cls + '">P' + pad2(t.position) + ': ' + (d && d !== 0 ? d.toFixed(1) : '—') + 'mm / ' + (t.pressure && t.pressure !== 0 ? t.pressure : '—') + 'psi</div>';
         }).join('');
-        return '<div class="addlog-card"><div class="addlog-card-head"><span class="addlog-card-vid">'+esc(r.vehicleId)+'</span><span class="tchip c-'+(r.vehicleType||'')+'">'+esc(r.vehicleType||'?')+'</span>'+(hc?'<span class="badge b-red" style="margin-left:auto;">⚠ CRIT</span>':hw?'<span class="badge b-amb" style="margin-left:auto;">WARN</span>':'<span class="badge b-grn" style="margin-left:auto;">✓ OK</span>')+'</div><div class="addlog-card-body"><div class="addlog-inspector-row"><span class="addlog-inspector-icon">👤</span><span class="addlog-inspector-name">'+esc(r.inspector||'Not recorded')+'</span></div><div class="addlog-card-stat"><span class="addlog-card-slbl">Date</span><span class="addlog-card-sval">'+date+'</span></div><div class="addlog-card-stat"><span class="addlog-card-slbl">KM</span><span class="addlog-card-sval">'+(r.km&&r.km!==0?parseInt(r.km).toLocaleString()+' km':'—')+'</span></div><div class="addlog-card-stat"><span class="addlog-card-slbl">In Time</span><span class="addlog-card-sval">'+(r.inTime||'—')+'</span></div><div class="addlog-card-stat"><span class="addlog-card-slbl">Out Time</span><span class="addlog-card-sval">'+(r.outTime||'—')+'</span></div>'+(r.remarks?'<div class="addlog-card-stat"><span class="addlog-card-slbl">Remarks</span><span class="addlog-card-sval" style="font-size:11px;word-break:break-word;">'+esc(r.remarks)+'</span></div>':'')+'<div class="addlog-card-tyres"><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1px;font-weight:700;color:var(--t3);text-transform:uppercase;margin-bottom:5px;">Tyre Readings</div><div class="addlog-tyre-row">'+tyreChips+'</div></div>'+(hc?'<div class="addlog-crit-strip">⚠ Critical depth — immediate replacement required</div>':'')+'</div></div>';
+        return '<div class="addlog-card"><div class="addlog-card-head"><span class="addlog-card-vid">' + esc(r.vehicleId) + '</span><span class="tchip c-' + (r.vehicleType || '') + '">' + esc(r.vehicleType || '?') + '</span>' + (hc ? '<span class="badge b-red" style="margin-left:auto;">⚠ CRIT</span>' : hw ? '<span class="badge b-amb" style="margin-left:auto;">WARN</span>' : '<span class="badge b-grn" style="margin-left:auto;">✓ OK</span>') + '</div><div class="addlog-card-body"><div class="addlog-inspector-row"><span class="addlog-inspector-icon">👤</span><span class="addlog-inspector-name">' + esc(r.inspector || 'Not recorded') + '</span></div><div class="addlog-card-stat"><span class="addlog-card-slbl">Date</span><span class="addlog-card-sval">' + date + '</span></div><div class="addlog-card-stat"><span class="addlog-card-slbl">KM</span><span class="addlog-card-sval">' + (r.km && r.km !== 0 ? parseInt(r.km).toLocaleString() + ' km' : '—') + '</span></div><div class="addlog-card-stat"><span class="addlog-card-slbl">In Time</span><span class="addlog-card-sval">' + (r.inTime || '—') + '</span></div><div class="addlog-card-stat"><span class="addlog-card-slbl">Out Time</span><span class="addlog-card-sval">' + (r.outTime || '—') + '</span></div>' + (r.remarks ? '<div class="addlog-card-stat"><span class="addlog-card-slbl">Remarks</span><span class="addlog-card-sval" style="font-size:11px;word-break:break-word;">' + esc(r.remarks) + '</span></div>' : '') + '<div class="addlog-card-tyres"><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1px;font-weight:700;color:var(--t3);text-transform:uppercase;margin-bottom:5px;">Tyre Readings</div><div class="addlog-tyre-row">' + tyreChips + '</div></div>' + (hc ? '<div class="addlog-crit-strip">⚠ Critical depth — immediate replacement required</div>' : '') + '</div></div>';
       }).join('');
     }
-    var tbody=document.getElementById('addlogs-tbody');
-    if(tbody){
-      tbody.innerHTML=addRecs.map(function(r){
-        var hc=normalizeTyres(r.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>0&&d<=CRIT;});
-        var hw=normalizeTyres(r.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>CRIT&&d<=WARN;});
-        function tyreCol(field){
-          return normalizeTyres(r.tyres).map(function(t){
-            var v=field==='depth'?t.depth:t.pressure;if(!v||v===0)return '';
-            var dep=t.depth&&t.depth!==0?parseFloat(t.depth):null;
-            var cls=field==='depth'?(dep<=CRIT?'atc-crit':dep<=WARN?'atc-warn':'atc-ok'):'';
-            return '<span class="addlog-tyre-chip '+cls+'" style="font-size:10px;padding:2px 5px;">P'+pad2(t.position)+':'+parseFloat(v).toFixed(field==='depth'?1:0)+'</span>';
+    var tbody = document.getElementById('addlogs-tbody');
+    if (tbody) {
+      tbody.innerHTML = addRecs.map(function(r) {
+        var hc = normalizeTyres(r.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > 0 && d <= CRIT; });
+        var hw = normalizeTyres(r.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > CRIT && d <= WARN; });
+        function tyreCol(field) {
+          return normalizeTyres(r.tyres).map(function(t) {
+            var v = field === 'depth' ? t.depth : t.pressure; if (!v || v === 0) return '';
+            var dep = t.depth && t.depth !== 0 ? parseFloat(t.depth) : null;
+            var cls = field === 'depth' ? (dep <= CRIT ? 'atc-crit' : dep <= WARN ? 'atc-warn' : 'atc-ok') : '';
+            return '<span class="addlog-tyre-chip ' + cls + '" style="font-size:10px;padding:2px 5px;">P' + pad2(t.position) + ':' + parseFloat(v).toFixed(field === 'depth' ? 1 : 0) + '</span>';
           }).join('');
         }
-        return '<tr class="tbrow"><td class="al-vid">'+esc(r.vehicleId)+'</td><td><span class="tchip c-'+(r.vehicleType||'')+'">'+esc(r.vehicleType||'?')+'</span></td><td style="font-family:var(--font-mono);">'+(r.km&&r.km!==0?parseInt(r.km).toLocaleString():'—')+'</td><td style="font-family:var(--font-mono);">'+(r.inTime||'—')+'</td><td style="font-family:var(--font-mono);">'+(r.outTime||'—')+'</td><td class="al-inspector">'+(r.inspector?'<span style="display:flex;align-items:center;gap:4px;"><span>👤</span>'+esc(r.inspector)+'</span>':'<span style="color:var(--t4);">—</span>')+'</td><td>'+tyreCol('depth')+'</td><td>'+tyreCol('pressure')+'</td><td>'+(hc?'<span class="badge b-red">CRIT</span>':hw?'<span class="badge b-amb">WARN</span>':'<span class="badge b-grn">OK</span>')+'</td></tr>';
+        return '<tr class="tbrow"><td class="al-vid">' + esc(r.vehicleId) + '</td><td><span class="tchip c-' + (r.vehicleType || '') + '">' + esc(r.vehicleType || '?') + '</span></td><td style="font-family:var(--font-mono);">' + (r.km && r.km !== 0 ? parseInt(r.km).toLocaleString() : '—') + '</td><td style="font-family:var(--font-mono);">' + (r.inTime || '—') + '</td><td style="font-family:var(--font-mono);">' + (r.outTime || '—') + '</td><td class="al-inspector">' + (r.inspector ? '<span style="display:flex;align-items:center;gap:4px;"><span>👤</span>' + esc(r.inspector) + '</span>' : '<span style="color:var(--t4);">—</span>') + '</td><td>' + tyreCol('depth') + '</td><td>' + tyreCol('pressure') + '</td><td>' + (hc ? '<span class="badge b-red">CRIT</span>' : hw ? '<span class="badge b-amb">WARN</span>' : '<span class="badge b-grn">OK</span>') + '</td></tr>';
       }).join('');
     }
-    var cr=document.getElementById('addlogs-count-row');
-    if(cr){cr.innerHTML='<span>'+addRecs.length+' additional vehicle'+(addRecs.length===1?'':'s')+' on '+date+'</span><div style="display:flex;gap:6px;"><button class="view-toggle-btn active" id="toggle-cards-btn" onclick="addlogsToggleView(\'cards\')">🃏 Cards</button><button class="view-toggle-btn" id="toggle-table-btn" onclick="addlogsToggleView(\'table\')">📋 Table</button></div>';}
-    if(tog)tog.style.display='flex';
+    var cr = document.getElementById('addlogs-count-row');
+    if (cr) { cr.innerHTML = '<span>' + addRecs.length + ' additional vehicle' + (addRecs.length === 1 ? '' : 's') + ' on ' + date + '</span><div style="display:flex;gap:6px;"><button class="view-toggle-btn active" id="toggle-cards-btn" onclick="addlogsToggleView(\'cards\')">🃏 Cards</button><button class="view-toggle-btn" id="toggle-table-btn" onclick="addlogsToggleView(\'table\')">📋 Table</button></div>'; }
+    if (tog) tog.style.display = 'flex';
     _addlogsShowState('data');
     addlogsToggleView('cards');
-    toast('Loaded '+addRecs.length+' additional log'+(addRecs.length===1?'':'s'),'ok');
-  }).catch(function(e){
-    if(emptyEl)emptyEl.innerHTML='<div class="addlogs-empty"><div class="addlogs-empty-ico">⚠</div><div style="font-size:13px;color:var(--red-hi);">Load error: '+esc(e.message)+'</div></div>';
+    toast('Loaded ' + addRecs.length + ' additional log' + (addRecs.length === 1 ? '' : 's'), 'ok');
+  }).catch(function(e) {
+    if (emptyEl) emptyEl.innerHTML = '<div class="addlogs-empty"><div class="addlogs-empty-ico">⚠</div><div style="font-size:13px;color:var(--red-hi);">Load error: ' + esc(e.message) + '</div></div>';
     _addlogsShowState('empty');
-    toast('Additional logs error: '+e.message,'err',6000);
+    toast('Additional logs error: ' + e.message, 'err', 6000);
   });
 }
 
-function _addlogsShowState(state){
-  var empty=document.getElementById('addlogs-empty-state');
-  var cards=document.getElementById('addlogs-cards');
-  var table=document.getElementById('addlogs-table-section');
-  var summ =document.getElementById('addlogs-summary');
-  if(state==='empty'){
-    if(empty)empty.style.display='block';
-    if(cards)cards.style.display='none';
-    if(table)table.style.display='none';
-    if(summ) summ.style.display='none';
+function _addlogsShowState(state) {
+  var empty = document.getElementById('addlogs-empty-state');
+  var cards = document.getElementById('addlogs-cards');
+  var table = document.getElementById('addlogs-table-section');
+  var summ  = document.getElementById('addlogs-summary');
+  if (state === 'empty') {
+    if (empty) empty.style.display = 'block';
+    if (cards) cards.style.display = 'none';
+    if (table) table.style.display = 'none';
+    if (summ)  summ.style.display  = 'none';
   } else {
-    if(empty)empty.style.display='none';
+    if (empty) empty.style.display = 'none';
   }
 }
-function addlogsToggleView(view){
-  var cards=document.getElementById('addlogs-cards'),table=document.getElementById('addlogs-table-section');
-  var cb=document.getElementById('toggle-cards-btn'),tb=document.getElementById('toggle-table-btn');
-  if(view==='cards'){
-    if(cards)cards.style.display='block';if(table)table.style.display='none';
-    if(cb)cb.classList.add('active');    if(tb)tb.classList.remove('active');
+function addlogsToggleView(view) {
+  var cards = document.getElementById('addlogs-cards'), table = document.getElementById('addlogs-table-section');
+  var cb = document.getElementById('toggle-cards-btn'), tb = document.getElementById('toggle-table-btn');
+  if (view === 'cards') {
+    if (cards) cards.style.display = 'block'; if (table) table.style.display = 'none';
+    if (cb) cb.classList.add('active');       if (tb)    tb.classList.remove('active');
   } else {
-    if(cards)cards.style.display='none';if(table)table.style.display='block';
-    if(cb)cb.classList.remove('active');if(tb)tb.classList.add('active');
+    if (cards) cards.style.display = 'none';  if (table) table.style.display = 'block';
+    if (cb) cb.classList.remove('active');    if (tb)    tb.classList.add('active');
   }
 }
 
 /* ════════════════════════════════════════════════════════════
-   CSV EXPORT (Pillar 4)
+   CSV EXPORT
 ════════════════════════════════════════════════════════════ */
-function exportAddLogsCSV(){
-  if(!ANA.addLogsCache.length){toast('Load logs first — no data to export','err');return;}
-  try{
-    var hdr=['Date','Vehicle ID','Type','KM','In Time','Out Time','Inspector','Remarks'];
-    for(var p=1;p<=8;p++){hdr.push('T'+p+' Depth (mm)');hdr.push('T'+p+' PSI');}
+function exportAddLogsCSV() {
+  if (!ANA.addLogsCache.length) { toast('Load logs first — no data to export', 'err'); return; }
+  try {
+    var hdr = ['Date','Vehicle ID','Type','KM','In Time','Out Time','Inspector','Remarks'];
+    for (var p = 1; p <= 8; p++) { hdr.push('T' + p + ' Depth (mm)'); hdr.push('T' + p + ' PSI'); }
     hdr.push('Alert');
-    var rows=[hdr];
-    ANA.addLogsCache.forEach(function(r){
-      var hc=normalizeTyres(r.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>0&&d<=CRIT;});
-      var hw=normalizeTyres(r.tyres).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>CRIT&&d<=WARN;});
-      var row=[r._date||r.date||'',r.vehicleId||'',r.vehicleType||'',r.km!=null?r.km:'',r.inTime||'',r.outTime||'',r.inspector||'',r.remarks||''];
-      var tmap={};normalizeTyres(r.tyres).forEach(function(t){tmap[t.position]=t;});
-      for(var pos=1;pos<=8;pos++){var t=tmap[pos]||{};row.push((t.depth!=null&&t.depth!==0)?t.depth:'');row.push((t.pressure!=null&&t.pressure!==0)?t.pressure:'');}
-      row.push(hc?'CRITICAL':hw?'WARNING':'OK');
+    var rows = [hdr];
+    ANA.addLogsCache.forEach(function(r) {
+      var hc = normalizeTyres(r.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > 0 && d <= CRIT; });
+      var hw = normalizeTyres(r.tyres).some(function(t) { var d = parseFloat(t.depth); return !isNaN(d) && d > CRIT && d <= WARN; });
+      var row = [r._date||r.date||'', r.vehicleId||'', r.vehicleType||'', r.km!=null?r.km:'', r.inTime||'', r.outTime||'', r.inspector||'', r.remarks||''];
+      var tmap = {}; normalizeTyres(r.tyres).forEach(function(t) { tmap[t.position] = t; });
+      for (var pos = 1; pos <= 8; pos++) { var t = tmap[pos] || {}; row.push((t.depth != null && t.depth !== 0) ? t.depth : ''); row.push((t.pressure != null && t.pressure !== 0) ? t.pressure : ''); }
+      row.push(hc ? 'CRITICAL' : hw ? 'WARNING' : 'OK');
       rows.push(row);
     });
-    var csv=rows.map(function(r){
-      return r.map(function(v){var s=String(v).replace(/"/g,'""');return (s.indexOf(',')>=0||s.indexOf('"')>=0||s.indexOf('\n')>=0)?'"'+s+'"':s;}).join(',');
+    var csv = rows.map(function(r) {
+      return r.map(function(v) { var s = String(v).replace(/"/g, '""'); return (s.indexOf(',') >= 0 || s.indexOf('"') >= 0 || s.indexOf('\n') >= 0) ? '"' + s + '"' : s; }).join(',');
     }).join('\r\n');
-    var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
-    var url=URL.createObjectURL(blob);
-    var a=document.createElement('a');
-    a.href=url; a.download='FleetTyre_Additional_Logs_'+((ANA.addLogsCache[0]&&ANA.addLogsCache[0]._date)||'export')+'.csv';
-    document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
-    toast('CSV exported — '+ANA.addLogsCache.length+' records ✓','ok');
-  } catch(e){
-    toast('CSV export error: '+e.message,'err',6000);
-    console.error('[exportAddLogsCSV]',e);
+    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'FleetTyre_Additional_Logs_' + ((ANA.addLogsCache[0] && ANA.addLogsCache[0]._date) || 'export') + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    toast('CSV exported — ' + ANA.addLogsCache.length + ' records ✓', 'ok');
+  } catch(e) {
+    toast('CSV export error: ' + e.message, 'err', 6000);
+    console.error('[exportAddLogsCSV]', e);
   }
 }
 
 /* ════════════════════════════════════════════════════════════
-   FleetTyre Pro v14.0 — Part 02 complete.
+   FleetTyre Pro v14.1 — Part 02 complete.
 ════════════════════════════════════════════════════════════ */
 </script>
 </body>
 </html>
-
