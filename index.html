@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>FleetTyre Pro — Port Terminal System v16.1</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>FleetTyre Pro | S.A.G.T v17.5</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 
 <!-- ═══════════════════════════════════════════════════════════════
@@ -37,9 +38,9 @@
 
 <style>
 /* ═══════════════════════════════════════════════════════════════════
-   FleetTyre Pro v16.1 — PART 01 CSS
+   FleetTyre Pro v17.5 — PART 01 CSS
    ─────────────────────────────────────────────────────────────────
-   CHANGE LOG v16.1:
+   CHANGE LOG v17.5:
    [C01] Dynamic Remark Container — flexes between table and sig block,
          eliminates the empty gap shown in the annotated screenshot.
          The container uses flex-grow so it fills all available space
@@ -53,23 +54,27 @@
 
 /* ── DESIGN TOKENS ── */
 :root {
-  --ff-ui:   'IBM Plex Sans', -apple-system, sans-serif;
+  --ff-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
   --ff-mono: 'IBM Plex Mono', 'Menlo', monospace;
 
   /* Surface hierarchy */
-  --bg-page:    #f0eff4;
-  --bg-surface: #ffffff;
+  --bg-page: #f2f4f7;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,0,0,0.05);
   --bg-inset:   #f5f5f8;
   --bg-stripe:  #fafafa;
-  --bg-thead:   #1a1a2e;
-  --bg-sub-hdr: #252542;
+  --bg-thead:   #1D2939;
+  --thead-text: #FFFFFF;
+  --bg-sub-hdr: #344054;
   --bg-date-sep:#e8eaf6;
 
   /* Text */
-  --t1: #0d0d0d;
-  --t2: #2a2a3a;
-  --t3: #5a5a72;
-  --t4: #9696aa;
+  --t1: #101828;
+  --t2: #344054;
+  --t3: #667085;
+  --t4: #98a2b3;
   --t-inv: #ffffff;
 
   /* Brand */
@@ -127,65 +132,63 @@
   --a4-h: 210mm;
 }
 
-/* ── DARK MODE TOKENS ── */
+
+/* ── DARK MODE TOKENS (iOS 26 Liquid Glass) ── */
 body.dark-mode {
-  --bg-page:    #0a0a12;
-  --bg-surface: #12121e;
-  --bg-inset:   #1a1a2a;
-  --bg-stripe:  #161624;
-  --bg-thead:   #0d0d1a;
-  --bg-sub-hdr: #1a1a30;
-  --bg-date-sep:#1e2040;
-  --t1:  #f0f0f8;
-  --t2:  rgba(240,240,248,0.75);
-  --t3:  rgba(240,240,248,0.45);
-  --t4:  rgba(240,240,248,0.22);
-  --t-inv: #0d0d1a;
-  --blue:    #4d8eff;
-  --blue-lt: rgba(77,142,255,0.12);
-  --blue-bd: rgba(77,142,255,0.35);
-  --green:   #10b981;
-  --grn-bg:  rgba(16,185,129,0.10);
-  --grn-bd:  rgba(16,185,129,0.30);
-  --orange:  #f59e0b;
-  --amb-bg:  rgba(245,158,11,0.10);
-  --amb-bd:  rgba(245,158,11,0.30);
-  --red:     #f87171;
-  --red-bg:  rgba(248,113,113,0.10);
-  --red-bd:  rgba(248,113,113,0.30);
-  --purple:  #a78bfa;
-  --skp-bg:  rgba(167,139,250,0.10);
-  --skp-bd:  rgba(167,139,250,0.30);
-  --day-bg:   rgba(253,224,71,0.10);
-  --day-bd:   rgba(253,224,71,0.30);
-  --day-t:    #fde047;
-  --night-bg: rgba(99,102,241,0.12);
-  --night-bd: rgba(99,102,241,0.35);
-  --night-t:  #c7d2fe;
-  --c-PM-bg:  rgba(29,78,216,0.15);  --c-PM-t:  #93c5fd;
-  --c-TT-bg:  rgba(194,65,12,0.15);  --c-TT-t:  #fdba74;
-  --c-PI-bg:  rgba(126,34,206,0.15); --c-PI-t:  #d8b4fe;
-  --c-IT-bg:  rgba(157,23,77,0.15);  --c-IT-t:  #f9a8d4;
-  --c-RTG-bg: rgba(22,101,52,0.15);  --c-RTG-t: #86efac;
-  --sh: 0 2px 8px rgba(0,0,0,0.4), 0 8px 32px rgba(0,0,0,0.25);
-  --sh-card: 0 4px 16px rgba(0,0,0,0.5), 0 16px 48px rgba(0,0,0,0.3);
+  --bg-page: #050505;
+  --bg-surface: rgba(25, 25, 30, 0.7);
+  --bg-inset: rgba(35, 35, 45, 0.4);
+  --bg-stripe: rgba(255, 255, 255, 0.03);
+  --bg-thead: #DEFF9A;
+  --thead-text: #101828;
+  --bg-sub-hdr: rgba(30,30,40,0.6);
+  --bg-date-sep: rgba(50, 50, 60, 0.5);
+  
+  --t1: #FFFFFF;
+  --t2: #d0d5dd;
+  --t3: #98a2b3;
+  --t4: #667085;
+  --t-inv: #000000;
+  
+  --blue: #0a84ff; /* iOS Neon Blue */
+  --blue-lt: rgba(10, 132, 255, 0.15);
+  --blue-bd: rgba(10, 132, 255, 0.4);
+  
+  --green: #30d158; /* iOS Neon Green */
+  --grn-bg: rgba(48, 209, 88, 0.1);
+  --grn-bd: rgba(48, 209, 88, 0.3);
+  
+  --orange: #ff9f0a; /* iOS Neon Orange */
+  --amb-bg: rgba(255, 159, 10, 0.1);
+  --amb-bd: rgba(255, 159, 10, 0.3);
+  
+  --red: #ff453a; /* iOS Neon Red */
+  --red-bg: rgba(255, 69, 58, 0.1);
+  --red-bd: rgba(255, 69, 58, 0.3);
+  
+  --purple: #bf5af2; /* iOS Neon Purple */
+  --skp-bg: rgba(191, 90, 242, 0.1);
+  --skp-bd: rgba(191, 90, 242, 0.3);
+  
+  --day-bg: rgba(255, 214, 10, 0.15);
+  --day-bd: rgba(255, 214, 10, 0.4);
+  --day-t: #ffd60a;
+  
+  --night-bg: rgba(94, 92, 230, 0.2);
+  --night-bd: rgba(94, 92, 230, 0.4);
+  --night-t: #5e5ce6;
+  
+  --c-PM-bg: rgba(10, 132, 255, 0.2); --c-PM-t: #64d2ff;
+  --c-TT-bg: rgba(255, 159, 10, 0.2); --c-TT-t: #ffcc00;
+  --c-PI-bg: rgba(191, 90, 242, 0.2); --c-PI-t: #e497ff;
+  --c-IT-bg: rgba(255, 55, 95, 0.2); --c-IT-t: #ff8aa5;
+  --c-RTG-bg: rgba(48, 209, 88, 0.2); --c-RTG-t: #86ff9c;
+  
+  --sh: 0 4px 24px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  --sh-card: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(10, 132, 255, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.25);
 }
 
-/* ── RESET ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { height: 100%; }
-body {
-  font-family: var(--ff-ui);
-  background: var(--bg-page);
-  color: var(--t1);
-  font-size: 14px;
-  line-height: 1.5;
-  min-height: 100vh;
-  overflow: hidden;
-  /* [C03] GPU layer for the root — promotes compositing */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+
 
 /* [C03] Opt-in GPU compositing for animated elements */
 .gpu { will-change: transform, opacity; transform: translateZ(0); }
@@ -414,6 +417,26 @@ body.dark-mode #th-tog, body.dark-mode #ana-th-tog { border-color: rgba(255,255,
 #th-tog:hover, #ana-th-tog:hover { border-color: var(--blue); color: var(--blue); }
 
 /* ── GLASS CARD ── */
+/* Glassmorphism Classes replacing previous logic */
+
+
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+body {
+  font-family: var(--ff-ui);
+  background: var(--bg-page);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow: hidden;
+  /* [C03] GPU layer for the root — promotes compositing */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .gc {
   background: var(--bg-surface);
   border: 1px solid rgba(0,0,0,0.07);
@@ -421,8 +444,14 @@ body.dark-mode #th-tog, body.dark-mode #ana-th-tog { border-color: rgba(255,255,
   box-shadow: var(--sh);
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
-body.dark-mode .gc { border-color: rgba(255,255,255,0.07); }
+body.dark-mode .gc { 
+  border: 1px solid rgba(255,255,255,0.08); 
+  border-top: 1px solid rgba(255,255,255,0.15); 
+}
+
 .sc { margin-bottom: 16px; }
 .sc.gc { padding: 14px 16px; }
 .sch {
@@ -481,8 +510,9 @@ body.dark-mode .bs { border-color: rgba(255,255,255,0.12); }
 .bf:hover { opacity: .85; }
 .bpu { background: var(--skp-bg); border-color: var(--skp-bd); color: var(--purple); }
 .bpu:hover { opacity: .85; }
-.bpdf { background: var(--bg-thead); color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+.bpdf { background: var(--bg-thead); color: #fff; border-color: transparent; box-shadow: 0 2px 10px rgba(0,0,0,0.25); font-weight: 800; }
 .bpdf:hover { opacity: .88; }
+body.dark-mode .bpdf { color: #000 !important; }
 .btn-sm { padding: 5px 12px; font-size: 12px; min-height: 30px; }
 
 .ibtn {
@@ -655,8 +685,8 @@ select option { background: var(--bg-surface); color: var(--t1); }
   background: var(--bg-surface);
   border: 1px solid rgba(0,0,0,0.07);
   border-radius: var(--r-card);
-  padding: 16px 14px 14px;
-  border-top-width: 3px;
+  padding: 24px 20px 20px;
+  border-top-width: 5px;
   box-shadow: var(--sh);
   /* [C03] Entrance: transform+opacity only */
   opacity: 0;
@@ -679,16 +709,16 @@ select option { background: var(--bg-surface); color: var(--t1); }
 .kpi.ka { border-top-color: var(--orange); }
 .kpi.kr { border-top-color: var(--red); }
 .kpi.kp { border-top-color: var(--purple); }
-.kl { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1.4px; color: var(--t3); text-transform: uppercase; margin-bottom: 5px; font-weight: 600; }
+.kl { font-family: var(--ff-ui); font-size: 11px; letter-spacing: 1.8px; color: var(--t3); text-transform: uppercase; margin-bottom: 8px; font-weight: 800; }
 .kv {
   font-family: var(--ff-ui);
-  font-size: 38px;
-  font-weight: 800;
+  font-size: 48px;
+  font-weight: 900;
   line-height: 1;
-  margin-bottom: 3px;
-  letter-spacing: -1.5px;
+  margin-bottom: 6px;
+  letter-spacing: -2px;
   overflow: hidden;
-  height: 40px;
+  height: 52px;
 }
 .kv span {
   display: inline-block;
@@ -871,10 +901,13 @@ body.dark-mode .spin { border-color: rgba(255,255,255,0.08); border-top-color: v
 .pcnt { font-family: var(--ff-mono); font-size: 10px; color: var(--t4); min-width: 44px; text-align: right; font-weight: 700; }
 
 /* ── YESTERDAY ── */
-.ykr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
-.yk { background: var(--bg-surface); border: 1px solid rgba(0,0,0,0.07); border-radius: 14px; padding: 13px 14px; text-align: center; }
-.ykl { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1px; color: var(--t3); text-transform: uppercase; margin-bottom: 5px; font-weight: 600; }
-.ykv { font-family: var(--ff-ui); font-size: 30px; font-weight: 800; color: var(--blue); }
+.ykr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+.yk { background: var(--bg-surface); border: 1px solid rgba(0,0,0,0.07); border-radius: 16px; padding: 24px 16px 20px; text-align: center; box-shadow: var(--sh); border-top: 5px solid var(--blue); position: relative; overflow: hidden; }
+.ykl { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; color: var(--t3); text-transform: uppercase; margin-bottom: 10px; font-weight: 800; }
+.ykv { font-family: var(--ff-ui); font-size: 54px; font-weight: 900; color: var(--blue); line-height: 1; letter-spacing: -3px; }
+.yk.kg { border-top-color: var(--green); } .yk.kg .ykv { color: var(--green); }
+.yk.ka { border-top-color: var(--orange); } .yk.ka .ykv { color: var(--orange); }
+.yk.kr { border-top-color: var(--red); } .yk.kr .ykv { color: var(--red); }
 .ykv.yg { color: var(--green); }
 .ykv.ya { color: var(--orange); }
 .ykv.yr { color: var(--red); }
@@ -915,6 +948,7 @@ body.dark-mode .spin { border-color: rgba(255,255,255,0.08); border-top-color: v
 .vpb.va      { border-color: var(--blue); background: var(--blue); color: #fff; transform: translateY(-1px) translateZ(0); }
 .vpb.vd      { border-color: var(--grn-bd); background: var(--grn-bg); color: var(--green); }
 .vpb.vs      { border-color: var(--skp-bd); background: var(--skp-bg); color: var(--purple); }
+.vpb.v-add-red { border-color: var(--red-bd); background: var(--red-bg); color: var(--red); animation: critPulse 2s ease-in-out infinite; }
 .vpb.vpb-day   { border-left: 3px solid var(--day-bd); }
 .vpb.vpb-night { border-left: 3px solid var(--night-bd); }
 
@@ -1620,9 +1654,13 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
   #mw { width: 100%; }
   #tc  { bottom: 11px; right: 11px; }
 }
+.gtbl input {
+  box-sizing: border-box;
+  width: 100%;
+}
 </style>
 </head>
-<body>
+<body class="dark-mode">
 <div id="app">
 
 <!-- Sidebar overlay (mobile) -->
@@ -1647,22 +1685,23 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
 
   <nav class="sb-nav">
     <div class="ngl">OPERATIONS</div>
-    <a class="ni on"  data-pg="dash"  onclick="pg('dash');closeMobSB()"><span class="nico">◈</span><span>Dashboard</span></a>
-    <a class="ni"     data-pg="hist"  onclick="pg('hist');closeMobSB()"><span class="nico">📦</span><span>KPI History</span></a>
-    <a class="ni"     data-pg="yest"  onclick="pg('yest');closeMobSB()"><span class="nico">📋</span><span>Yesterday</span></a>
-    <a class="ni"     data-pg="sched" onclick="pg('sched');closeMobSB()"><span class="nico">◫</span><span>Pre-Schedule</span></a>
-    <a class="ni"     data-pg="entry" onclick="pg('entry');closeMobSB()"><span class="nico">✎</span><span>Daily Entry</span></a>
+    <a class="ni on"  data-pg="dash"  onclick="pg('dash');closeMobSB()"><span class="nico"><i class="fa-solid fa-house"></i></span><span>Dashboard</span></a>
+    <a class="ni"     data-pg="hist"  onclick="pg('hist');closeMobSB()"><span class="nico"><i class="fa-solid fa-box-archive"></i></span><span>KPI History</span></a>
+    <a class="ni"     data-pg="yest"  onclick="pg('yest');closeMobSB()"><span class="nico"><i class="fa-solid fa-clipboard-list"></i></span><span>Yesterday</span></a>
+    <a class="ni"     data-pg="sched" onclick="pg('sched');closeMobSB()"><span class="nico"><i class="fa-solid fa-calendar-days"></i></span><span>Pre-Schedule</span></a>
+    <a class="ni"     data-pg="entry" onclick="pg('entry');closeMobSB()"><span class="nico"><i class="fa-solid fa-pen-to-square"></i></span><span>Daily Entry</span></a>
     <div class="ngl">REPORTS</div>
-    <a class="ni"     data-pg="grid"  onclick="pg('grid');closeMobSB()"><span class="nico">▦</span><span>Grid Report</span></a>
-    <a class="ni"     data-pg="log"   onclick="pg('log');closeMobSB()"><span class="nico">▤</span><span>History Log</span></a>
+    <a class="ni"     data-pg="action"  onclick="pg('action');closeMobSB()"><span class="nico"><i class="fa-solid fa-wrench"></i></span><span>Action Center</span></a>
+    <a class="ni"     data-pg="grid"  onclick="pg('grid');closeMobSB()"><span class="nico"><i class="fa-solid fa-table-cells"></i></span><span>Grid Report</span></a>
+    <a class="ni"     data-pg="log"   onclick="pg('log');closeMobSB()"><span class="nico"><i class="fa-solid fa-list-ul"></i></span><span>History Log</span></a>
     <div class="ngl" style="color:var(--teal)">ANALYTICS</div>
     <a class="ni" data-pg="ana" onclick="openAnalytics();closeMobSB()" id="ni-ana">
-      <span class="nico" style="color:var(--teal)">📊</span><span>Analytics Hub</span>
+      <span class="nico" style="color:var(--teal)"><i class="fa-solid fa-chart-pie"></i></span><span>Analytics Hub</span>
     </a>
   </nav>
 
   <div class="sb-foot">
-    <div class="sb-ver">FleetTyre Pro v16.1 · C01 Dynamic Remarks</div>
+    <div class="sb-ver">FleetTyre Pro v17.5 · Apple Native UI</div>
   </div>
 </aside>
 
@@ -1747,7 +1786,12 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
       <div class="kpi ka">
         <div class="kl">Not Arrival</div>
         <div class="kv" id="k2"><span>—</span></div>
-        <div class="ksub">Pending / Skipped</div>
+        <div class="ksub">Pending</div>
+      </div>
+      <div class="kpi kg" style="border-color:var(--orange);">
+        <div class="kl" style="color:var(--orange);">Daily Skip</div>
+        <div class="kv" id="dash-skip-cnt" style="color:var(--orange);"><span>0</span></div>
+        <div class="ksub">Vehicles Skipped</div>
       </div>
       <div class="kpi kr">
         <div class="kl">Tyres ≤ 4mm</div>
@@ -1848,22 +1892,22 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
           <span class="ksplit-night" id="yt1-night">Night: —</span>
         </div>
       </div>
-      <div class="yk"><div class="ykl">Vehicles Skipped</div><div class="ykv ya" id="yt2">—</div></div>
-      <div class="yk"><div class="ykl">Tyres Replaced (&gt;8mm)</div><div class="ykv yg" id="yt3">—</div></div>
-      <div class="yk"><div class="ykl">Need Replacement</div><div class="ykv yr" id="yt4">—</div></div>
+      <div class="yk ka"><div class="ykl">Vehicles Skipped</div><div class="ykv" id="yt2">—</div></div>
+      <div class="yk kg"><div class="ykl">Tyres Replaced (&gt;8mm)</div><div class="ykv" id="yt3">—</div></div>
+      <div class="yk kr"><div class="ykl">Need Replacement</div><div class="ykv" id="yt4">—</div></div>
     </div>
     <div class="d2c" style="margin-top:4px;">
       <div class="sc gc">
-        <div class="sch"><span class="si si-r">⚠</span><h2>Tyre Issues Found</h2></div>
-        <div id="yiss"><div class="empty">Load a date above</div></div>
+        <div class="sch"><h2>Tyre Issues Found</h2></div>
+        <div id="yiss"><div class="empty">Click "Load Summary" to view data</div></div>
       </div>
       <div class="sc gc">
-        <div class="sch"><span class="si si-b">📝</span><h2>Remarks &amp; Inspectors</h2></div>
-        <div id="yrem"><div class="empty">Load a date above</div></div>
+        <div class="sch"><h2>Remarks &amp; Inspectors</h2></div>
+        <div id="yrem"><div class="empty">Click "Load Summary" to view data</div></div>
       </div>
     </div>
     <div class="sc gc">
-      <div class="sch"><span class="si si-g">▤</span><h2>All Vehicles — Detailed</h2></div>
+      <div class="sch"><h2>All Vehicles — Detailed</h2></div>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:13px;">
           <thead><tr>
@@ -1990,8 +2034,8 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
           <option value="night">Night</option>
         </select>
       </div>
-      <button class="btn bp" onclick="searchLog()">🔍 Search</button>
-      <button class="btn bs" onclick="clearLog()">✕ Clear</button>
+      <button class="btn bp" onclick="searchLog()"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+      <button class="btn bs" onclick="clearLog()"><i class="fa-solid fa-xmark"></i> Clear</button>
       <button class="btn bg" onclick="exportLogXL()" style="margin-left:auto;">📊 Excel</button>
     </div></div>
     <div class="log-wrap">
@@ -2009,6 +2053,49 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
       </table>
     </div>
   </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PAGE: ACTION CENTER
+  ════════════════════════════════════════════════════════════ -->
+  <section class="page" id="page-action">
+    <div class="ptb"><div class="tg">
+      <div class="fw" style="width:143px;"><label>Date From</label><input type="date" id="act-f"/></div>
+      <div class="fw" style="width:143px;"><label>Date To</label><input type="date" id="act-t"/></div>
+      <button class="btn bp" onclick="loadActionCenter()"><i class="fa-solid fa-magnifying-glass"></i> Load Issues</button>
+      <button class="btn bg" onclick="exportActionXL()" style="margin-left:auto;">📊 Excel</button>
+      <button class="btn bp" style="background:var(--blue);" onclick="exportActionPDF()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+    </div></div>
+    
+    <div id="act-metrics" class="card" style="display:flex; gap:20px; padding:12px 18px; margin-bottom:15px; background:var(--bg-card); font-family:var(--ff-mono);">
+         <div><span style="font-size:11px;color:var(--t4);">Total Exceptions</span><br><b style="font-size:18px;color:var(--t1);" id="act-m-tot">0</b></div>
+         <div><span style="font-size:11px;color:var(--t4);">Skips</span><br><b style="font-size:18px;color:var(--orange);" id="act-m-skp">0</b></div>
+         <div><span style="font-size:11px;color:var(--t4);">Remarks</span><br><b style="font-size:18px;color:var(--blue);" id="act-m-rem">0</b></div>
+         <div><span style="font-size:11px;color:var(--t4);">Actioned</span><br><b style="font-size:18px;color:var(--green);" id="act-m-act">0</b></div>
+         <div><span style="font-size:11px;color:var(--t4);">Pending</span><br><b style="font-size:18px;color:var(--red);" id="act-m-pen">0</b></div>
+    </div>
+
+    <div class="table-wrap" style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:13px; min-width:900px;">
+        <thead>
+          <tr>
+            <th class="tbhd">Date</th>
+            <th class="tbhd">Shift</th>
+            <th class="tbhd">Vehicle No</th>
+            <th class="tbhd">Inspector</th>
+            <th class="tbhd">Original Exception (Skip / Remark)</th>
+            <th class="tbhd">Action Taken</th>
+            <th class="tbhd">Action By</th>
+            <th class="tbhd">Action Date</th>
+            <th class="tbhd" style="text-align:right;">Controls</th>
+          </tr>
+        </thead>
+        <tbody id="act-tbody">
+          <tr><td colspan="9" class="empty">Set a date range and click Load Issues</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
 
 </div><!-- //#mw -->
 
@@ -2295,7 +2382,7 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
 ════════════════════════════════════════════════════════════════ -->
 <div id="pdf-loading-overlay">
   <div class="pdf-loading-box">
-    <div class="pdf-loading-icon">🖨</div>
+    <div class="pdf-loading-icon"><i class="fa-solid fa-print"></i></div>
     <div class="pdf-loading-title">Generating PDF…</div>
     <div class="pdf-loading-sub" id="pdf-loading-sub">Building shift-based report pages</div>
     <div class="pdf-progress-bar"><div class="pdf-progress-fill"></div></div>
@@ -2368,7 +2455,7 @@ function filterPickShift(val){
 }
 
 /* ═════════════════════════════════════════════════════════════════
-   PDF_CONST — v16.1
+   PDF_CONST — v17.5
    [C01] KEY CHANGE: Added REMARK_MIN_H, REMARK_FLEX_LINES,
          and SIG_ANCHOR_FROM_BOTTOM so Part 02's _buildPDF()
          can compute exactly how many ruled blank lines to draw
@@ -2481,7 +2568,7 @@ function PDF_CALC_REMARK_SECTION(pageH, MB, lastRowY) {
 // --- END OF PART 01 ---
 // PASTE PART 02 HERE
 /* ═══════════════════════════════════════════════════════════════════
-   FleetTyre Pro v16.1 — PART 02 (JavaScript)
+   FleetTyre Pro v17.5 — PART 02 (JavaScript)
    [C01] Smart Remarks: fluid font scaling, line-by-line, fills space
    [C02] Print Preview: doc.output('dataurlnewwindow') — no download
    [C03] DOM: DocumentFragment for batch updates, GPU animations kept
@@ -2696,6 +2783,10 @@ function fbDelS(date){ if(!_dbCheck()) return Promise.reject(new Error('DB not r
 function fbGD(date){ if(!_dbCheck()) return Promise.resolve({}); return DB.ref('inspections/'+fk(date)).once('value').then(function(s){ var out={}; if(!s.exists()) return out; var val=s.val(); Object.keys(val).forEach(function(k){ var rec=val[k]; if(rec&&rec.vehicleId){ rec.tyres=normalizeTyres(rec.tyres); out[rec.vehicleId]=rec; } }); return out; }); }
 function fbRange(from,to){ if(!_dbCheck()) return Promise.resolve([]); return DB.ref('inspections').once('value').then(function(s){ if(!s.exists()) return []; var arr=[],val=s.val(); Object.keys(val).forEach(function(dk){ if(dk<fk(from)||dk>fk(to)) return; var veh=val[dk]; Object.keys(veh).forEach(function(vk){ var rec=veh[vk]; if(rec&&rec.vehicleId){ var r=Object.assign({},rec,{_dk:dk}); r.tyres=normalizeTyres(rec.tyres); arr.push(r); } }); }); return arr; }); }
 
+function fbLoadActions(from,to){ if(!_dbCheck()) return Promise.resolve({}); return DB.ref('maintenance_actions').once('value').then(function(s){ var out={}; if(s.exists()){ var val=s.val(); Object.keys(val).forEach(function(dk){ if(dk>=fk(from)&&dk<=fk(to)){ Object.keys(val[dk]).forEach(function(vid){ out[dk+'_'+vid]=val[dk][vid]; }); } }); } return out; }); }
+function fbSaveAct(dk,vid,act){ if(!_dbCheck()) return Promise.reject('Offline'); return DB.ref('maintenance_actions/'+dk+'/'+fk(vid)).set(act); }
+function fbDelAct(dk,vid){ if(!_dbCheck()) return Promise.reject('Offline'); return DB.ref('maintenance_actions/'+dk+'/'+fk(vid)).remove(); }
+
 /* ── SHIFT MAP HELPERS ── */
 function _buildShiftMap(sd){
   var map={};
@@ -2730,6 +2821,7 @@ function syncToGS(data){
   var vtype=(data.vehicleType||tyOf(data.vehicleId)||'').toUpperCase();
   var isRTG=vtype==='RTG';
   var payload={ vehicleId:String(data.vehicleId||''),vehicleType:String(data.vehicleType||''),date:fmtDate(data.date||''),km:(data.km&&data.km!==0&&!isNaN(Number(data.km)))?Number(data.km):null,inTime:String(data.inTime||''),outTime:String(data.outTime||''),inspector:String(data.inspector||''),remarks:String(data.remarks||''),skipReason:String(data.skipReason||''),hasAlerts:!!data.hasAlerts,isAdditional:!!data.isAdditional,shift:String(data.shift||'day'),savedAt:String(data.savedAt||new Date().toISOString()),tyres:tyresList,mergeMode:isRTG?'upsert':'append',vehicleKey:fmtDate(data.date||'')+'|'+(data.vehicleId||'') };
+  // v67.0: actionTaken, actionBy, actionDate, actionHistory strictly EXCLUDED from GSheets sync to prevent contamination.
   var dot=document.getElementById('gsdot'),lbl=document.getElementById('gslbl');
   if(dot) dot.className='gsdot'; if(lbl) lbl.textContent='GSheets: Syncing...';
   fetch(GS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
@@ -2824,7 +2916,8 @@ var _PMETA={
   sched: ['Pre-Schedule','Plan inspections with Day / Night shift assignment'],
   entry: ['Daily Entry','Auto-save + Google Sheets sync active'],
   grid:  ['Grid Report','Fixed rows · dates scroll right as columns'],
-  log:   ['History Log','Search and review past records']
+  log:   ['History Log','Search and review past records'],
+  action:['Action Center','Manage and audit maintenance actions']
 };
 function pg(id){
   if(document.body.classList.contains('analytics-mode')){ document.body.classList.remove('analytics-mode'); var niAna=document.getElementById('ni-ana'); if(niAna) niAna.classList.remove('on'); }
@@ -2908,7 +3001,7 @@ function renderDash(date,sched,insps,sm){
     var sp=el.querySelector('span');
     if(sp){ sp.style.animation='none'; sp.textContent=val; void sp.offsetWidth; sp.style.animation='numSlide .5s var(--ease-spring) forwards'; }
   }
-  setKPI('k0',sched.length); setKPI('k1',done.length); setKPI('k2',pending.length+skipped.length); setKPI('k3',crit.length); setKPI('k4',warn.length);
+  setKPI('k0',sched.length); setKPI('k1',done.length); setKPI('k2', pending.length); setKPI('k-skip', skipped.length); setKPI('dash-skip-cnt', skipped.length); setKPI('k3',crit.length); setKPI('k4',warn.length);
   stx('cb-done',done.length+skipped.length); stx('cb-pend',pending.length);
 
   function _showSplit(splitId,dayId,nightId,dayVal,nightVal){
@@ -2940,7 +3033,7 @@ function renderDash(date,sched,insps,sm){
         var meta=[];
         if(rec.km) meta.push('<span>KM: '+rec.km+'</span>');
         if(rec.inspector) meta.push('<span>'+esc(rec.inspector)+'</span>');
-        if(rec.inTime) meta.push('<span>'+rec.inTime+'</span>');
+        if(rec.inTime) meta.push('<span>In: '+rec.inTime+'</span>'); if(rec.outTime) meta.push('<span>Out: '+rec.outTime+'</span>');
         div.innerHTML='<div class="srl"><div class="srl-top"><span class="tchip c-'+s.type+'">'+s.type+'</span><span class="svid">'+esc(s.vid)+'</span>'+shiftLabel(shift)+(isSk?'<span class="badge b-skp">SKIPPED</span>':'<span class="badge b-grn">Done</span>')+'</div>'+(isSk?'<div style="font-size:11px;color:var(--purple);font-style:italic;">'+esc(skipMap[s.vid])+'</div>':(meta.length?'<div class="done-meta">'+meta.join('')+'</div>':''))+'</div><div class="sr-acts"><button class="ibtn ibtn-edt" onclick="dashEdit(\''+fk(date)+'\',\''+esc(s.vid)+'\')" title="Edit">Edit</button><button class="ibtn ibtn-del" onclick="dashDel(\''+fk(date)+'\',\''+esc(s.vid)+'\')" title="Delete">Del</button></div>';
         frag.appendChild(div);
       });
@@ -3082,7 +3175,7 @@ function histDel(dk,vid,dateKey){
 function histEdit(dk,vid){ document.getElementById('end').value=dk; pg('entry'); loadEntry().then(function(){ var ri=_findRi(vid); if(ri>=0){openForm(ri);toast('Editing '+vid,'info');}else toast('Not found','err'); }); }
 
 /* ═══════════════════════════════════════════════════════════════════
-   PDF EXPORT — v16.1
+   PDF EXPORT — v17.5
    [C01] Smart Remarks: fluid font scaling, numbered list,
          dynamic fill of all available space above sig block.
    [C02] Print Preview via doc.output('dataurlnewwindow') — NO download.
@@ -3128,13 +3221,20 @@ function _statusInfo(rec, schedVidSet) {
 }
 
 /* [C01] Collect numbered remarks from page records */
-function _collectRemarks(recs) {
-  var out=[];
+function _collectRemarks(recs, acts) {
+  var out=[]; acts = acts || {};
   recs.forEach(function(r){
     var parts=[];
     if(r.skipReason) parts.push('Not Arrival: '+r.skipReason);
     if(r.remarks&&r.remarks.trim()) parts.push(r.remarks.trim());
-    if(parts.length) out.push({ vid:r.vehicleId||'', text:parts.join(' | ') });
+    if(parts.length) {
+      var actStr = '';
+      var ak = r._dk + '_' + fk(r.vehicleId);
+      if(acts[ak] && acts[ak].actionTaken) {
+        actStr = ' - Action: ' + acts[ak].actionTaken + ' (' + (acts[ak].actionBy||'Unknown') + ' ' + (acts[ak].actionDate||'') + ')';
+      }
+      out.push({ vid:r.vehicleId||'', text:parts.join(' | ') + actStr });
+    }
   });
   return out;
 }
@@ -3149,112 +3249,49 @@ function _collectRemarks(recs) {
 ═══════════════════════════════════════════════════════════════════ */
 function _drawSmartRemarkSection(doc, pageH, MB, ML, contentW, lastRowY, remarks) {
   var C = PDF_CONST;
-
-  /* ── Geometry: available height above bottom margin ── */
   var bottomEdge   = pageH - MB;
-  var sigTotal     = C.SIG_BOX_H + C.SIG_GAP;       /* fixed sig block height */
-  var sectionTop   = lastRowY + C.SIG_MARGIN_T;      /* start of remark+sig region */
-  var totalAvail   = bottomEdge - sectionTop;         /* total mm we have */
-  var remarkBoxH   = totalAvail - sigTotal;           /* all space given to remark box */
-
-  /* minimum guard */
-  var minRemarkH = C.SIG_REMARK_HEADER_H + C.SIG_REMARK_PAD*2 + C.SIG_REMARK_LINE_H*2;
-  if(remarkBoxH < minRemarkH) remarkBoxH = minRemarkH;
-
-  var remarkTop = sectionTop;
-  var sigY      = remarkTop + remarkBoxH + C.SIG_GAP;
-
-  /* ── Draw remark box border ── */
-  doc.setDrawColor(0,0,0); doc.setLineWidth(0.6);
-  doc.rect(ML, remarkTop, contentW, remarkBoxH, 'S');
-
-  /* ── Dark header bar ── */
-  doc.setFillColor(C.COL_HEAD_BG[0], C.COL_HEAD_BG[1], C.COL_HEAD_BG[2]);
-  doc.rect(ML, remarkTop, contentW, C.SIG_REMARK_HEADER_H, 'F');
-  doc.setTextColor(255,255,255); doc.setFontSize(8); doc.setFont('helvetica','bold');
-  doc.text('REMARK :', ML+4, remarkTop + C.SIG_REMARK_HEADER_H*0.68);
-
-  /* ── Body area ── */
-  var bodyTop  = remarkTop + C.SIG_REMARK_HEADER_H + C.SIG_REMARK_PAD;
-  var bodyH    = remarkBoxH - C.SIG_REMARK_HEADER_H - C.SIG_REMARK_PAD*2;
-  var bodyLeft = ML + 3;
-  var bodyW    = contentW - 6;
-
-  doc.setTextColor(0,0,0);
-
-  if(remarks && remarks.length > 0) {
-    /* [C01] Smart font scaling:
-       Start at 8pt. If all remarks fit in bodyH, use it.
-       Otherwise scale down by 0.5pt steps until they fit or hit 5pt floor. */
-    var MIN_FONT = 5.0, MAX_FONT = 8.0, STEP = 0.5;
-    var LINE_PAD = 1.2; /* mm padding between remark lines */
-    var chosenFont = MAX_FONT;
-
-    function _estimateLineH(fsz) { return fsz * 0.3528 + LINE_PAD; } /* pt→mm + padding */
-    function _fitsAll(fsz) {
-      var lh = _estimateLineH(fsz);
-      return remarks.length * lh <= bodyH;
-    }
-
-    /* Find largest font that fits */
-    for(var sz = MAX_FONT; sz >= MIN_FONT; sz -= STEP) {
-      chosenFont = sz;
-      if(_fitsAll(sz)) break;
-    }
-
-    var lineH = _estimateLineH(chosenFont);
-    doc.setFontSize(chosenFont); doc.setFont('helvetica','normal');
-
-    remarks.forEach(function(rem, i) {
-      var y = bodyTop + (i + 0.75) * lineH;
-      if(y > remarkTop + remarkBoxH - 1) return; /* safety clip */
-
-      /* Numbered prefix */
-      doc.setFont('helvetica','bold');
-      var prefix = String(i+1) + '.';
-      doc.text(prefix, bodyLeft, y);
-
-      /* Vehicle ID */
-      doc.setFont('helvetica','bold'); doc.setTextColor(26,86,219);
-      var pidX = bodyLeft + 6;
-      doc.text(rem.vid, pidX, y);
-
-      /* Remark text — truncate if too long for width */
-      doc.setFont('helvetica','normal'); doc.setTextColor(0,0,0);
-      var maxTxtW = bodyW - 6 - rem.vid.length * chosenFont * 0.55 - 4;
-      var txt = rem.text;
-      /* Simple truncation: estimate chars that fit */
-      var maxChars = Math.floor(maxTxtW / (chosenFont * 0.52));
-      if(txt.length > maxChars) txt = txt.slice(0, maxChars-1) + '…';
-      doc.text(txt, pidX + rem.vid.length * chosenFont * 0.55 + 3, y);
-    });
-
-    /* If there's extra space below remarks, draw faint ruled lines to fill */
-    var usedH = remarks.length * lineH;
-    if(usedH < bodyH - 4) {
-      var remainY = bodyTop + usedH + LINE_PAD;
-      var lineSpacing = Math.min(5, (bodyH - usedH) / 3);
-      doc.setDrawColor(C.COL_REM_LINE[0], C.COL_REM_LINE[1], C.COL_REM_LINE[2]);
-      doc.setLineWidth(0.15);
-      while(remainY + lineSpacing < remarkTop + remarkBoxH - 1) {
-        remainY += lineSpacing;
-        doc.line(bodyLeft, remainY, ML + contentW - 3, remainY);
-      }
-    }
-
-  } else {
-    /* [C01] No remarks — fill body entirely with evenly-spaced ruled lines */
-    var numLines = Math.max(2, Math.floor(bodyH / C.SIG_REMARK_LINE_H));
-    var lineSpacing = bodyH / (numLines + 1);
-    doc.setDrawColor(C.COL_REM_LINE[0], C.COL_REM_LINE[1], C.COL_REM_LINE[2]);
-    doc.setLineWidth(0.25);
-    for(var li = 1; li <= numLines; li++) {
-      var ly = bodyTop + li * lineSpacing;
-      doc.line(bodyLeft, ly, ML + contentW - 3, ly);
-    }
+  var absoluteFooterSigY = bottomEdge - C.SIG_BOX_H;
+  
+  var hasRemarks = (remarks && remarks.length > 0);
+  
+  if (!hasRemarks) {
+    return absoluteFooterSigY;
   }
+  
+  var sectionTop   = lastRowY + C.SIG_MARGIN_T;
+  var currentY = sectionTop;
 
-  return sigY;
+  doc.setFillColor(C.COL_HEAD_BG[0], C.COL_HEAD_BG[1], C.COL_HEAD_BG[2]);
+  doc.rect(ML, currentY, contentW, 6, 'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(9); doc.setFont('helvetica','bold');
+  doc.text('REMARKS / EXCEPTIONS', ML+2, currentY + 4.2);
+  currentY += 6;
+
+  doc.setTextColor(0,0,0); doc.setFontSize(9); doc.setFont('helvetica','normal');
+  var lineH = 9 * 0.3528 + 1.2;
+
+  remarks.forEach(function(rem, i) {
+    if (currentY > absoluteFooterSigY - C.SIG_GAP - lineH) return; // Prevent overlapping footer
+    var prefix = String(i+1).padStart(2,'0') + '.';
+    var txtStr = prefix + ' [' + rem.vid + ']: ' + (rem.text || '');
+    
+    var textLines = doc.splitTextToSize(txtStr, contentW - 4); 
+    var stripH = (textLines.length * lineH) + 2;
+
+    if (currentY + stripH > absoluteFooterSigY - C.SIG_GAP) {
+      stripH = (absoluteFooterSigY - C.SIG_GAP) - currentY;
+    }
+
+    if (i % 2 === 0) {
+      doc.setFillColor(248,248,252);
+      doc.rect(ML, currentY, contentW, stripH, 'F');
+    }
+    
+    doc.text(textLines, ML + 2, currentY + lineH);
+    currentY += stripH;
+  });
+
+  return absoluteFooterSigY;
 }
 
 /* ── [R02] Draw fixed signature boxes ── */
@@ -3355,7 +3392,7 @@ function _drawColHeaders(doc, y, fixedCols, tyreCols, statusW, ML, contentW, HDR
     doc.setFontSize(FONT_B); doc.setFont('helvetica','bold');
     doc.text(tc2.label, cx+(tc2.depW+tc2.psiW)/2, y+4, {align:'center'});
     doc.setFontSize(FONT_S); doc.setFont('helvetica','normal');
-    doc.text('Dep', cx+tc2.depW/2, y+HDR_H-2, {align:'center'});
+    doc.text('DEP', cx+tc2.depW/2, y+HDR_H-2, {align:'center'});
     doc.text('PSI', cx+tc2.depW+tc2.psiW/2, y+HDR_H-2, {align:'center'});
     doc.setDrawColor(80,80,120); doc.setLineWidth(0.15);
     doc.line(cx+tc2.depW, y+5, cx+tc2.depW, y+HDR_H);
@@ -3402,19 +3439,23 @@ function _drawRow(doc, y, rowIdx, rec, fixedCols, tyreCols, statusW, schedVidSet
       var dep=t.depth&&t.depth!==0?parseFloat(t.depth):null;
       var psi=t.pressure&&t.pressure!==0?t.pressure:null;
       if(dep!==null){ if(dep<=CRIT){doc.setFillColor(255,240,240);doc.rect(cx,y,tc2.depW,ROW_H,'F');}else if(dep<=WARN){doc.setFillColor(255,251,235);doc.rect(cx,y,tc2.depW,ROW_H,'F');} }
+      
       doc.setFontSize(FONT_B);
       if(dep!==null&&dep<=CRIT){doc.setFont('helvetica','bold');doc.setTextColor(200,30,30);}
       else if(dep!==null&&dep<=WARN){doc.setFont('helvetica','bold');doc.setTextColor(180,83,9);}
       else{doc.setFont('helvetica','normal');doc.setTextColor(0,0,0);}
       doc.text(dep!==null?dep.toFixed(1):'--', cx+tc2.depW/2, y+ROW_H*0.62, {align:'center'});
       if(dep!==null&&dep<=CRIT){doc.setFontSize(FONT_T);doc.setFont('helvetica','bold');doc.setTextColor(200,30,30);doc.text('!',cx+tc2.depW/2,y+ROW_H*0.88,{align:'center'});}
+      
       doc.setDrawColor(180,180,200); doc.setLineWidth(0.18);
       doc.line(cx+tc2.depW, y, cx+tc2.depW, y+ROW_H);
+
       doc.setFontSize(FONT_B);
       var psiTgt=getPsiTarget(rec.vehicleType);
       if(psi!==null&&psiTgt!==null&&psi<psiTgt){doc.setFont('helvetica','bold');doc.setTextColor(180,83,9);}
       else{doc.setFont('helvetica','normal');doc.setTextColor(0,0,0);}
       doc.text(psi!==null?String(psi):'--', cx+tc2.depW+tc2.psiW/2, y+ROW_H*0.62, {align:'center'});
+      
       doc.setDrawColor(0,0,0); doc.setLineWidth(0.22);
       doc.line(cx+tc2.depW+tc2.psiW, y, cx+tc2.depW+tc2.psiW, y+ROW_H);
       cx+=tc2.depW+tc2.psiW;
@@ -3453,7 +3494,7 @@ function _drawRow(doc, y, rowIdx, rec, fixedCols, tyreCols, statusW, schedVidSet
 
 function _drawPageFooter(doc,PH,MB,ML,PW,MR,pageNum){
   doc.setFontSize(6.5); doc.setFont('helvetica','normal'); doc.setTextColor(0,0,0);
-  doc.text('FleetTyre Pro v16.1  —  Confidential', ML, PH-3);
+  doc.text('FleetTyre Pro v17.5  —  Confidential', ML, PH-3);
   doc.text('Page '+pageNum, PW-MR, PH-3, {align:'right'});
 }
 
@@ -3476,9 +3517,10 @@ function exportKPIPDF() {
   Promise.all(schedPromises).then(function(schedResults){
     var smByDate={},sdByDate={};
     schedResults.forEach(function(r){ smByDate[r.date]=r.sm; sdByDate[r.date]=r.sd; });
-    if(sub) sub.textContent='Building PDF pages…';
-    fbRange(from,to).then(function(allRecs){
-      _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay);
+    if(sub) sub.textContent='Fetching actions…';
+    Promise.all([fbRange(from,to), fbLoadActions(from,to)]).then(function(res){
+      var allRecs=res[0], acts=res[1]||{};
+      _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay,acts);
     }).catch(function(e){
       if(overlay) overlay.classList.remove('show');
       toast('PDF error: '+e.message,'err',7000);
@@ -3486,7 +3528,7 @@ function exportKPIPDF() {
   });
 }
 
-function _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay){
+function _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay,acts){
   var PW=297,PH=210,ML=7,MR=7,MT=7,MB=8;
   var contentW=PW-ML-MR;
   var C=PDF_CONST;
@@ -3542,7 +3584,7 @@ function _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay){
     }
 
     /* [C01] Collect remarks for the full page */
-    var pageRemarks=_collectRemarks(pageRecs);
+    var pageRemarks=_collectRemarks(pageRecs, acts);
 
     var y=MT;
     var lastDate='';
@@ -3557,10 +3599,7 @@ function _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay){
 
       if(rDate!==lastDate){
         lastDate=rDate;
-        if(y+6+ROW_H>PH-FOOTER_RESERVE){
-          /* [C01] Close page with smart remark fill + sig */
-          var sigY=_drawSmartRemarkSection(doc,PH,MB,ML,contentW,y,pageRemarks);
-          _drawSignatureBoxes(doc,sigY,ML,contentW);
+        if(y+6+ROW_H>PH-15){
           _drawPageFooter(doc,PH,MB,ML,PW,MR,currentPageNum);
           newPage(); y=MT;
           y=_drawHeader(doc,y,pageDef,from,to,pageRecs.length,ML,contentW,PW,MR);
@@ -3573,9 +3612,7 @@ function _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay){
         y+=5.5;
       }
 
-      if(y+ROW_H>PH-FOOTER_RESERVE){
-        var sigY2=_drawSmartRemarkSection(doc,PH,MB,ML,contentW,y,pageRemarks);
-        _drawSignatureBoxes(doc,sigY2,ML,contentW);
+      if(y+ROW_H>PH-15){
         _drawPageFooter(doc,PH,MB,ML,PW,MR,currentPageNum);
         newPage(); y=MT;
         y=_drawHeader(doc,y,pageDef,from,to,pageRecs.length,ML,contentW,PW,MR);
@@ -3598,9 +3635,7 @@ function _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay){
 
     /* Summary bar */
     var sumH=6;
-    if(y+sumH>PH-FOOTER_RESERVE){
-      var sigY3=_drawSmartRemarkSection(doc,PH,MB,ML,contentW,y,pageRemarks);
-      _drawSignatureBoxes(doc,sigY3,ML,contentW);
+    if(y+sumH>PH-15){
       _drawPageFooter(doc,PH,MB,ML,PW,MR,currentPageNum);
       newPage(); y=MT;
     }
@@ -3614,6 +3649,11 @@ function _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay){
     if(skipCount){doc.text('SKIPPED: '+skipCount,sx,y+4.2);sx+=42;}
     if(addCount){doc.text('ADDITIONAL: '+addCount,sx,y+4.2);}
     y+=sumH;
+
+    if (y + FOOTER_RESERVE > PH - MB) {
+      _drawPageFooter(doc,PH,MB,ML,PW,MR,currentPageNum);
+      newPage(); y=MT;
+    }
 
     /* [C01] Final page: smart remark fills all remaining space */
     var finalSigY=_drawSmartRemarkSection(doc,PH,MB,ML,contentW,y,pageRemarks);
@@ -3682,7 +3722,7 @@ function loadYest(){
     if(rem.length){
       rem.forEach(function(r){
         var div=document.createElement('div'); div.className='yrr';
-        div.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong>'+esc(r.vid)+'</strong>'+(r.km&&r.km!==0?'<span class="badge b-blu">KM: '+r.km+'</span>':'')+'<span class="badge b-blu">'+esc(r.insp)+'</span></div>'+(r.remark?'<div style="font-size:12px;color:var(--t2);">'+esc(r.remark)+'</div>':'');
+        div.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong>'+esc(r.vid)+'</strong>'+(r.km&&r.km!==0?'<span class="badge b-blu">KM: '+r.km+'</span>':'')+'<span class="badge b-blu">'+esc(r.insp)+'</span></div>'+(r.remark?'<div style="font-size:12px;color:var(--t2);margin-bottom:2px;"><span style="color:var(--t3);font-weight:800;font-size:10px;text-transform:uppercase;">Remark: </span>'+esc(r.remark)+'</div>':'');
         remFrag.appendChild(div);
       });
     } else { var re=document.createElement('div'); re.className='empty'; re.textContent='No remarks'; remFrag.appendChild(re); }
@@ -3802,13 +3842,14 @@ function renderPick(){
     if(ri===S.activeRi) cls+=' va';
     else if(row.data&&row.data.skipReason) cls+=' vs';
     else if(row.data&&row.data.savedAt)    cls+=' vd';
+    else if(!row.sched && !row.data)       cls+=' v-add-red';
     if(ri!==S.activeRi) cls+=(row.shift==='night')?' vpb-night':' vpb-day';
     var btn=document.createElement('button');
     btn.className=cls; btn.title=row.vid+' — '+(row.shift==='night'?'Night':'Day')+' Shift';
     btn.onclick=(function(r){ return function(){ openForm(r); }; })(ri);
-    var icon=row.data&&row.data.skipReason?'×':row.data&&row.data.savedAt?'✓':'○';
+    var icon=row.data&&row.data.skipReason?'<i class="fa-solid fa-xmark"></i>':row.data&&row.data.savedAt?'<i class="fa-solid fa-check"></i>':'<i class="fa-regular fa-circle"></i>';
     var sLabel=(row.shift==='night')?'N':'D';
-    btn.textContent=icon+' ['+sLabel+'] '+row.vid;
+    btn.innerHTML=icon+' ['+sLabel+'] '+row.vid;
     frag.appendChild(btn);
   });
   el.innerHTML=''; el.appendChild(frag);
@@ -3840,7 +3881,16 @@ function renderForm(ri){
   var alwaysDay=ALWAYS_DAY.indexOf(row.type)>=0, curShift=row.shift||'day';
   var shiftCtrl=alwaysDay?'<span class="shift-label day-label">DAY (fixed)</span>':'<div class="shift-mini-sel"><button class="shift-mini-btn'+(curShift==='day'?' active-day':'')+'" onclick="setFormShift('+ri+',\'day\')">DAY</button><button class="shift-mini-btn'+(curShift==='night'?' active-night':'')+'" onclick="setFormShift('+ri+',\'night\')">NIGHT</button></div><input type="hidden" id="shift-sel-'+ri+'" value="'+curShift+'">';
   var lockNote=locked?'<div class="lock-notice">Record saved. Click Unlock Edit to modify.</div>':'';
-  w.innerHTML='<div class="aec"><div class="aech"><div class="aect"><span class="tchip c-'+row.type+'">'+row.type+'</span>'+esc(row.vid)+shiftLabel(curShift)+(!row.sched?'<span class="etag">EXTRA</span>':'')+(d&&d.savedAt?'<span class="stag">SAVED</span>':'')+(locked?'<span style="font-size:10px;background:var(--amb-bg);color:var(--orange);border:1px solid var(--amb-bd);padding:2px 8px;border-radius:9px;margin-left:4px;font-family:var(--ff-mono);">LOCKED</span>':'')+'</div><div style="display:flex;gap:8px;align-items:center;"><button class="btn bd btn-sm" onclick="permDelRow('+ri+')">Delete</button><button class="btn bs btn-sm" onclick="closeForm()">Close</button></div></div><div class="aecb">'+lockNote+(skip?'<div class="skip-ban">Not Arrival: '+esc(skip)+'</div>':'')+'<div class="mgrid"><div class="fw"><label>KM Reading</label><input type="number" id="km-'+ri+'" value="'+(d&&d.km&&d.km!==0?d.km:'')+'" placeholder="00000" '+(skip||locked?'disabled':'')+' oninput="FT.meta('+ri+')"/></div><div class="fw"><label>In-Time</label><input type="time" id="in-'+ri+'" value="'+(d&&d.inTime?d.inTime:'')+'" '+(skip||locked?'disabled':'')+' onchange="FT.meta('+ri+')"/></div><div class="fw"><label>Out-Time</label><input type="time" id="ot-'+ri+'" value="'+(d&&d.outTime?d.outTime:'')+'" '+(skip||locked?'disabled':'')+' onchange="FT.meta('+ri+')"/></div><div class="fw"><label>Inspector</label><input type="text" id="ins-'+ri+'" value="'+esc(d&&d.inspector?d.inspector:'')+'" placeholder="Inspector" '+(skip||locked?'disabled':'')+' oninput="FT.meta('+ri+')" style="width:100%;"/></div><div class="fw"><label>Remarks</label><input type="text" id="rem-'+ri+'" value="'+esc(d&&d.remarks?d.remarks:'')+'" placeholder="Any remarks…" '+(locked?'disabled':'')+' oninput="FT.meta('+ri+')" /></div><div class="fw skipf"><label>Not Arrival / Skip Reason</label><input type="text" id="sk-'+ri+'" value="'+esc(skip)+'" placeholder="e.g. Breakdown…" '+sdis+' oninput="FT.skip('+ri+')"/></div><div class="shiftf"><label>Shift Assignment</label>'+shiftCtrl+'</div></div><div class="tyre-section"><div class="section-label"><span>Tyre Depth (mm)</span> — '+n+' tyres</div><div class="trw"><table class="trtbl" style="min-width:280px;"><thead><tr><th style="width:80px;">Position</th><th>Depth mm</th><th style="width:90px;">Status</th></tr></thead><tbody>'+depParts.join('')+'</tbody></table></div></div><div class="tyre-section"><div class="section-label"><span>Tyre Pressure (PSI)</span> — '+n+' tyres</div><div class="trw"><table class="trtbl" style="min-width:280px;"><thead><tr><th style="width:80px;">Position</th><th>PSI</th></tr></thead><tbody>'+psiParts.join('')+'</tbody></table></div></div></div><div class="aecf"><button class="btn bp" onclick="saveRow('+ri+')">💾 Save '+esc(row.vid)+'</button><button class="btn bs btn-sm" onclick="clrRow('+ri+')">Clear</button><span style="font-size:12px;color:var(--green);font-weight:700;font-family:var(--ff-mono);">Auto-save active</span><span style="margin-left:auto;font-size:12px;color:var(--t3);font-family:var(--ff-mono);">'+S.rows.length+' vehicles</span></div></div>';
+  
+  var bannerParts=[];
+  if(d && d.remarks && d.remarks.length > 0) {
+    bannerParts.push('<div class="skip-ban" style="background:var(--blu-bg);color:var(--blue);border-color:var(--blu-bd);">Remark: '+esc(d.remarks)+'</div>');
+  }
+  if(d && d.skipReason && d.skipReason.length > 0) {
+    bannerParts.push('<div class="skip-ban">Skip Reason: '+esc(d.skipReason)+'</div>');
+  }
+
+  w.innerHTML='<div class="aec"><div class="aech"><div class="aect"><span class="tchip c-'+row.type+'">'+row.type+'</span>'+esc(row.vid)+shiftLabel(curShift)+(!row.sched?'<span class="etag">EXTRA</span>':'')+(d&&d.savedAt?'<span class="stag">SAVED</span>':'')+(locked?'<span style="font-size:10px;background:var(--amb-bg);color:var(--orange);border:1px solid var(--amb-bd);padding:2px 8px;border-radius:9px;margin-left:4px;font-family:var(--ff-mono);">LOCKED</span>':'')+'</div><div style="display:flex;gap:8px;align-items:center;"><button class="btn bd btn-sm" onclick="permDelRow('+ri+')">Delete</button><button class="btn bs btn-sm" onclick="closeForm()">Close</button></div></div><div class="aecb">'+lockNote+bannerParts.join('')+'<div class="mgrid"><div class="fw"><label>KM Reading</label><input type="number" id="km-'+ri+'" value="'+(d&&d.km&&d.km!==0?d.km:'')+'" placeholder="00000" '+(skip||locked?'disabled':'')+' oninput="FT.meta('+ri+')"/></div><div class="fw"><label>In-Time</label><input type="time" id="in-'+ri+'" value="'+(d&&d.inTime?d.inTime:'')+'" '+(skip||locked?'disabled':'')+' onchange="FT.meta('+ri+')"/></div><div class="fw"><label>Out-Time</label><input type="time" id="ot-'+ri+'" value="'+(d&&d.outTime?d.outTime:'')+'" '+(skip||locked?'disabled':'')+' onchange="FT.meta('+ri+')"/></div><div class="fw"><label>Inspector</label><input type="text" id="ins-'+ri+'" value="'+esc(d&&d.inspector?d.inspector:'')+'" placeholder="Inspector" '+(skip||locked?'disabled':'')+' oninput="FT.meta('+ri+')" style="width:100%;"/></div><div class="fw"><label>Remarks</label><input type="text" id="rem-'+ri+'" value="'+esc(d&&d.remarks?d.remarks:'')+'" placeholder="Any remarks…" '+(locked?'disabled':'')+' oninput="FT.meta('+ri+')" /></div><div class="fw skipf"><label>Skip Reason</label><input type="text" id="sk-'+ri+'" value="'+esc(skip)+'" placeholder="e.g. Breakdown…" '+sdis+' oninput="FT.skip('+ri+')"/></div><div class="shiftf"><label>Shift Assignment</label>'+shiftCtrl+'</div></div><div class="tyre-section"><div class="section-label"><span>Tyre Depth (mm)</span> — '+n+' tyres</div><div class="trw"><table class="trtbl" style="min-width:280px;"><thead><tr><th style="width:80px;">Position</th><th>Depth mm</th><th style="width:90px;">Status</th></tr></thead><tbody>'+depParts.join('')+'</tbody></table></div></div><div class="tyre-section"><div class="section-label"><span>Tyre Pressure (PSI)</span> — '+n+' tyres</div><div class="trw"><table class="trtbl" style="min-width:280px;"><thead><tr><th style="width:80px;">Position</th><th>PSI</th></tr></thead><tbody>'+psiParts.join('')+'</tbody></table></div></div></div><div class="aecf"><button class="btn bp" onclick="saveRow('+ri+')"><i class="fa-solid fa-floppy-disk"></i> Save '+esc(row.vid)+'</button><button class="btn bs btn-sm" onclick="clrRow('+ri+')">Clear</button><span style="font-size:12px;color:var(--green);font-weight:700;font-family:var(--ff-mono);">Auto-save active</span><span style="margin-left:auto;font-size:12px;color:var(--t3);font-family:var(--ff-mono);">'+S.rows.length+' vehicles</span></div></div>';
 }
 
 function setFormShift(ri,shift){
@@ -4065,7 +4115,7 @@ function _renderAnalyticsDash(date,sched,insps,sm){
       allDoneRows.forEach(function(s){
         var rec=insps[s.vid]||{},isSk=!!rec.skipReason,isAdd=!!s.isAdd;
         var shift=(rec.shift)||_getShift(sm,s.vid,s.type);
-        var meta=[]; if(rec.km&&rec.km!==0) meta.push('<span>KM: '+rec.km+'</span>'); if(rec.inspector) meta.push('<span>'+esc(rec.inspector)+'</span>'); if(rec.inTime) meta.push('<span>'+rec.inTime+'</span>');
+        var meta=[]; if(rec.km&&rec.km!==0) meta.push('<span>KM: '+rec.km+'</span>'); if(rec.inspector) meta.push('<span>'+esc(rec.inspector)+'</span>'); if(rec.inTime) meta.push('<span>In: '+rec.inTime+'</span>'); if(rec.outTime) meta.push('<span>Out: '+rec.outTime+'</span>');
         var hc=(rec.tyres||[]).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>0&&d<=CRIT;}), hw=(rec.tyres||[]).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>CRIT&&d<=WARN;});
         var div=document.createElement('div'); div.className='sr '+(isSk?'s-r':isAdd?'sr-add':'d-r');
         div.innerHTML='<div class="srl"><div class="srl-top"><span class="tchip c-'+s.type+'">'+s.type+'</span><span class="svid">'+esc(s.vid)+'</span>'+shiftLabel(shift)+(isAdd?'<span class="etag">EXTRA</span>':'')+(isSk?'<span class="badge b-skp">SKIPPED</span>':hc?'<span class="badge b-red">CRIT</span>':hw?'<span class="badge b-amb">WARN</span>':'<span class="badge b-grn">Done</span>')+'</div>'+(meta.length?'<div class="done-meta">'+meta.join('')+'</div>':'')+'</div>';
@@ -4294,7 +4344,230 @@ function exportAddLogsCSV(){
   }catch(e){ toast('CSV export error: '+e.message,'err',6000); }
 }
 
+/* ── ACTION CENTER ── */
+var _actCache = {};
+var _actList = [];
+function loadActionCenter() {
+  var f = document.getElementById('act-f').value;
+  var t = document.getElementById('act-t').value;
+  if(!f || !t) { toast('Select date range', 'err'); return; }
+  toast('Loading issues...', 'info');
+  var p1 = fbRange(f, t);
+  var p2 = fbLoadActions(f, t);
+  return Promise.all([p1, p2]).then(function(res) {
+    var insps = res[0] || [];
+    var acts = res[1] || {};
+    _actCache = acts;
+    _actList = [];
+    var skipC=0, remC=0, actC=0;
+    insps.forEach(function(rec) {
+      if(!rec.skipReason && !rec.remarks) return;
+      var hasSkip = !!rec.skipReason;
+      var hasRem = !!rec.remarks;
+      if(hasSkip) skipC++;
+      if(hasRem) remC++;
+      var key = fk(rec._dk) + '_' + fk(rec.vehicleId);
+      var act = acts[key] || {};
+      if(act.actionTaken) actC++;
+      _actList.push(Object.assign({}, rec, {
+         _act: act, _key: key
+      }));
+    });
+    _actList.sort(function(a,b){ return a._dk.localeCompare(b._dk) || (a.vehicleId||'').localeCompare(b.vehicleId||''); });
+    
+    document.getElementById('act-m-tot').textContent = _actList.length;
+    document.getElementById('act-m-skp').textContent = skipC;
+    document.getElementById('act-m-rem').textContent = remC;
+    document.getElementById('act-m-act').textContent = actC;
+    document.getElementById('act-m-pen').textContent = _actList.length - actC;
+    document.getElementById('act-metrics').style.display = 'flex';
+    
+    renderActionTable();
+    toast('Loaded '+_actList.length+' issues', 'ok');
+  }).catch(function(e){ toast('Error: ' + e.message, 'err'); });
+}
+
+function renderActionTable() {
+  var tb = document.getElementById('act-tbody');
+  if(!_actList.length) {
+    tb.innerHTML = '<tr><td colspan="9" class="empty">No exceptions found in this date range.</td></tr>';
+    return;
+  }
+  tb.innerHTML = _actList.map(function(r, i) {
+    var a = r._act || {};
+    var exStr = '';
+    if(r.skipReason) exStr += '<span style="color:var(--orange);font-weight:bold;">[SKIP]</span> ' + esc(r.skipReason) + '<br>';
+    if(r.remarks) exStr += '<span style="color:var(--blue);font-weight:bold;">[REMARK]</span> ' + esc(r.remarks);
+    
+    var h = '<tr id="act-tr-'+i+'">';
+    h += '<td>'+r._dk+'</td>';
+    h += '<td>'+shiftBadgeText(r.shift||'day')+'</td>';
+    h += '<td style="font-weight:700;">'+esc(r.vehicleId)+'</td>';
+    h += '<td>'+esc(r.inspector||'--')+'</td>';
+    h += '<td>'+exStr+'</td>';
+    
+    // Inputs
+    h += '<td><input type="text" id="act-tt-'+i+'" value="'+esc(a.actionTaken||'')+'" style="width:100%; border:1px solid #ccc; padding:4px;" placeholder="Describe action..."></td>';
+    h += '<td><input type="text" id="act-tb-'+i+'" value="'+esc(a.actionBy||'')+'" style="width:100%; border:1px solid #ccc; padding:4px;" placeholder="Name"></td>';
+    h += '<td><input type="date" id="act-td-'+i+'" value="'+esc(a.actionDate||'')+'" style="width:100%; border:1px solid #ccc; padding:4px;"></td>';
+    
+    // Controls
+    h += '<td style="text-align:right;">';
+    h += '<button class="btn bp" style="font-size:11px;padding:3px 8px;margin-right:4px;" onclick="saveActRow('+i+')">Save</button>';
+    if(a.actionTaken) {
+      h += '<button class="btn bs" style="font-size:11px;padding:3px 8px;" onclick="delActRow('+i+')">Del</button>';
+    }
+    h += '</td></tr>';
+    return h;
+  }).join('');
+}
+
+function saveActRow(idx) {
+  var r = _actList[idx];
+  var tt = document.getElementById('act-tt-'+idx).value.trim();
+  var tb = document.getElementById('act-tb-'+idx).value.trim();
+  var td = document.getElementById('act-td-'+idx).value || new Date().toISOString().split('T')[0];
+  if(!tt) { toast('Action Taken is required', 'err'); return; }
+  var payload = { actionTaken: tt, actionBy: tb, actionDate: td, updatedAt: new Date().toISOString() };
+  toast('Saving...', 'info');
+  fbSaveAct(r._dk, r.vehicleId, payload).then(function(){
+    r._act = payload; _actCache[r._key] = payload;
+    toast('Saved action for ' + r.vehicleId, 'ok');
+    var actC = 0; _actList.forEach(function(x){ if(x._act&&x._act.actionTaken) actC++; });
+    document.getElementById('act-m-act').textContent = actC;
+    document.getElementById('act-m-pen').textContent = _actList.length - actC;
+    renderActionTable();
+  }).catch(function(e){ toast('Save error: '+e.message, 'err'); });
+}
+
+function delActRow(idx) {
+  var r = _actList[idx];
+  if(!confirm('Delete action for '+r.vehicleId+'?')) return;
+  fbDelAct(r._dk, r.vehicleId).then(function(){
+    r._act = {}; delete _actCache[r._key];
+    toast('Deleted action', 'ok');
+    var actC = 0; _actList.forEach(function(x){ if(x._act&&x._act.actionTaken) actC++; });
+    document.getElementById('act-m-act').textContent = actC;
+    document.getElementById('act-m-pen').textContent = _actList.length - actC;
+    renderActionTable();
+  }).catch(function(e){ toast('Delete error: '+e.message, 'err'); });
+}
+
+function exportActionXL() {
+  if(!_actList.length) { toast('No data', 'err'); return; }
+  try {
+    var hdr = ['Date', 'Vehicle No', 'Inspector', 'Shift', 'Skip Reason', 'Remark', 'Action Taken', 'Action Person', 'Action Date'];
+    var rows = [hdr];
+    _actList.forEach(function(r) {
+      var a = r._act || {};
+      rows.push([r._dk, r.vehicleId||'', r.inspector||'', String(r.shift||'day').toUpperCase(), r.skipReason||'', r.remarks||'', a.actionTaken||'', a.actionBy||'', a.actionDate||'']);
+    });
+    var csv=rows.map(function(rw){ return rw.map(function(v){ var s=String(v).replace(/"/g,'""'); return (s.indexOf(',')>=0||s.indexOf('"')>=0||s.indexOf('\n')>=0)?'"'+s+'"':s; }).join(','); }).join('\r\n');
+    var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}), url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download='ActionCenter_'+new Date().toISOString().split('T')[0]+'.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    toast('Excel Action Center Exported', 'ok');
+  } catch(e) {
+    toast('Export Excel error: '+e.message, 'err');
+  }
+}
+
+function exportActionPDF() {
+  if(!_actList.length) { toast('No data', 'err'); return; }
+  var jsPDFLib=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF;
+  if(!jsPDFLib){ toast('jsPDF library not loaded','err',6000); return; }
+  
+  var PW=297,PH=210,ML=10,MR=10,MT=10,MB=10;
+  var doc=new jsPDFLib({orientation:'landscape',unit:'mm',format:'a4'});
+  
+  var y=MT;
+  doc.setFillColor(30,40,70); doc.rect(0,0,PW,24,'F');
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(16); doc.setFont('helvetica','bold');
+  doc.text('MAINTENANCE ACTION CENTER - AUDIT SUMMARY', ML, MT+6);
+  
+  doc.setFontSize(10); doc.setFont('helvetica','normal');
+  var dFrom = document.getElementById('act-f').value;
+  var dTo = document.getElementById('act-t').value;
+  doc.text('Date Range: ' + dFrom + ' to ' + dTo, ML, MT+12);
+  
+  var actC = 0; _actList.forEach(function(x){ if(x._act&&x._act.actionTaken) actC++; });
+  var PEND = _actList.length - actC;
+  doc.text('Total Exceptions: ' + _actList.length + '  |  Actioned: ' + actC + '  |  Pending: ' + PEND, PW-MR, MT+12, {align:'right'});
+  
+  y=30;
+  
+  // Headers
+  var cw = [25, 25, 30, 80, 50, 25, 25]; // total 260. We have 277 available roughly
+  var cols = ['Date','Vehicle No','Inspector','Exception','Action Taken','Action By','Action Date'];
+  doc.setFillColor(200,200,210); doc.rect(ML, y, PW-ML-MR, 8, 'F');
+  doc.setTextColor(0,0,0); doc.setFontSize(10); doc.setFont('helvetica','bold');
+  var cx = ML+2;
+  cols.forEach(function(c, i){
+     doc.text(c, cx, y+5.5);
+     cx += cw[i];
+  });
+  
+  y += 8;
+  doc.setFont('helvetica','normal'); doc.setFontSize(9);
+  
+  _actList.forEach(function(r) {
+    if(y > PH - 20) {
+      doc.addPage();
+      y = MT;
+      doc.setFillColor(200,200,210); doc.rect(ML, y, PW-ML-MR, 8, 'F');
+      doc.setTextColor(0,0,0); doc.setFontSize(10); doc.setFont('helvetica','bold');
+      var cx2 = ML+2;
+      cols.forEach(function(c, i){ doc.text(c, cx2, y+5.5); cx2 += cw[i]; });
+      y += 8;
+      doc.setFont('helvetica','normal'); doc.setFontSize(9);
+    }
+    
+    var a = r._act || {};
+    var exParts = [];
+    if(r.skipReason) exParts.push('[SKIP] '+r.skipReason);
+    if(r.remarks) exParts.push('[REM] '+r.remarks);
+    var exStr = exParts.join(' ');
+    
+    var exSplit = doc.splitTextToSize(exStr, cw[3]-4);
+    var acSplit = doc.splitTextToSize(a.actionTaken||'--', cw[4]-4);
+    var lines = Math.max(exSplit.length, acSplit.length, 1);
+    var rh = (lines * 4) + 4;
+    
+    if(y + rh > PH - 15) {
+      doc.addPage();
+      y = MT;
+    }
+    
+    doc.setDrawColor(220,220,220); doc.setLineWidth(0.2);
+    doc.line(ML, y, PW-MR, y);
+    
+    var dx = ML+2;
+    doc.text(r._dk, dx, y+5); dx += cw[0];
+    doc.text(r.vehicleId||'', dx, y+5); dx += cw[1];
+    doc.text((r.inspector||'--').substring(0, 15), dx, y+5); dx += cw[2];
+    doc.text(exSplit, dx, y+5); dx += cw[3];
+    doc.text(acSplit, dx, y+5); dx += cw[4];
+    doc.text((a.actionBy||'--').substring(0, 15), dx, y+5); dx += cw[5];
+    doc.text(a.actionDate||'--', dx, y+5); dx += cw[6];
+    
+    y += rh;
+  });
+  
+  var blob = doc.output('blob');
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement('a');
+  link.href = url;
+  link.download = 'ActionAuditSummary_' + dFrom + '_to_' + dTo + '.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+  toast('Action PDF Exported', 'ok');
+}
+
 // --- END OF PART 02 ---
+
 </script>
 </body>
 </html>
