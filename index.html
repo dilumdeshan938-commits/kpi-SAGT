@@ -1658,7 +1658,230 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
   box-sizing: border-box;
   width: 100%;
 }
+
+/* ── ACTION CENTER SPECIFIC STYLES ── */
+.act-table-wrap {
+  overflow-y: auto;
+  overflow-x: auto;
+  max-height: 70vh;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  background: var(--bg-card);
+}
+.act-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 900px;
+}
+.act-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-thead);
+  color: var(--thead-text);
+  z-index: 10;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding: 10px 8px;
+  text-align: left;
+}
+.act-table td {
+  padding: 12px 8px;
+  font-size: 14px; /* Minimum 14px */
+  word-wrap: break-word;
+  white-space: normal;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.act-table tr.act-row:nth-child(even) {
+  background-color: var(--bg-inset);
+}
+.act-table tr.act-row:hover {
+  background-color: rgba(100, 100, 100, 0.05); /* Hover effect */
+}
+.badge-remark {
+  display: inline-block;
+  color: #00e5ff; /* Neon Blue */
+  background: rgba(0, 229, 255, 0.15);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+  font-size: 11px;
+}
+.badge-skip {
+  display: inline-block;
+  color: #ff9100; /* Neon Orange */
+  background: rgba(255, 145, 0, 0.15);
+  border: 1px solid rgba(255, 145, 0, 0.3);
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+  font-size: 11px;
+}
+.act-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--bg-surf);
+  color: var(--t1);
+  transition: all 0.2s;
+}
+.act-input:focus {
+  border-color: var(--blue);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--blue-bd);
+}
+/* ── YESTERDAY V110 DASHBOARD STYLES ── */
+.yest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+.yest-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body.dark-mode .yest-card {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 16px rgba(0,0,0,0.5);
+}
+.yest-card-title {
+  font-family: var(--ff-ui);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--t1);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.yest-chart {
+  flex-grow: 1;
+  min-height: 250px;
+}
+
+/* ApexCharts theme overrides */
+.apexcharts-tooltip {
+  background: var(--bg-tooltip) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--t1) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+.apexcharts-tooltip-title {
+  background: var(--bg-thead) !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-family: var(--ff-mono) !important;
+}
+.apexcharts-text {
+  fill: var(--t2) !important;
+  font-family: var(--ff-ui) !important;
+}
+.apexcharts-legend-text {
+  color: var(--t2) !important;
+}
+
+.yest-summary-table-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-top: 20px;
+}
+.yest-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ff-ui);
+}
+.yest-summary-table th {
+  background: var(--bg-thead);
+  color: var(--thead-text);
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.yest-summary-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.yest-summary-table tr:hover {
+  background: var(--bg-inset);
+}
+.yest-num {
+  font-family: var(--ff-mono);
+  font-weight: 600;
+}
+
+/* ── V130 ALERT ROWS ── */
+body.dark-mode #yest-list-crit-wrapper { background: #0a0a0a; border: 1px solid #ef4444; box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+body.dark-mode #yest-list-warn-wrapper { background: #0a0a0a; border: 1px solid #f59e0b; box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+body:not(.dark-mode) #yest-list-crit-wrapper { background: #fffcfc; border: 1px solid #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.2); }
+body:not(.dark-mode) #yest-list-warn-wrapper { background: #fffdfa; border: 1px solid #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.2); }
+
+.v130-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  color: var(--t1);
+}
+body:not(.dark-mode) .v130-row {
+  background: rgba(0,0,0,0.02);
+  border-color: rgba(0,0,0,0.1);
+}
+.v130-row-left { display: flex; align-items: center; gap: 16px; }
+.v130-sep { color: var(--t3); opacity: 0.5; }
+.v130-val-crit { color: #ef4444; font-weight: 700; }
+.v130-val-warn { color: #f59e0b; font-weight: 700; }
+
+.v130-btn-rep {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-family: var(--ff-ui);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.3);
+  text-transform: uppercase;
+}
+.v130-btn-rep:hover { background: #ef4444; }
+
+.cinematic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 </head>
 <body class="dark-mode">
 <div id="app">
@@ -1804,9 +2027,17 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
         <div class="ksub">Near limit</div>
       </div>
     </div>
+    <div class="sc gc" style="margin-top:16px; border-top:2px solid var(--blue);">
+      <div class="sch"><span class="si" style="color:var(--blue);"><i class="fa-solid fa-users"></i></span><h2 style="font-size:14px;">Shift Personnel</h2></div>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; padding:12px; font-family:var(--ff-ui); font-size:13px;">
+        <div style="flex:1;"><strong style="color:var(--t2);">Tyre Shop Team:</strong> <span id="dash-pers-ts" style="color:var(--t1); font-weight:700;">—</span></div>
+        <div style="flex:1;"><strong style="color:var(--t2);">RTG Day Team:</strong> <span id="dash-pers-rtg" style="color:var(--t1); font-weight:700;">—</span></div>
+        <div style="flex:1;"><strong style="color:var(--t2);">Night Shift:</strong> <span id="dash-pers-night" style="color:var(--t1); font-weight:700;">—</span></div>
+      </div>
+    </div>
     <div class="sc gc">
       <div class="sch"><span class="si si-r">⚠</span><h2>Critical Tyre Alerts</h2></div>
-      <div id="alert-body"><div class="empty">Loading…</div></div>
+      <div id="alert-body" class="v160-comp" style="max-height:360px; overflow-y:auto; padding-right:4px;"><div class="empty">Loading…</div></div>
     </div>
     <div class="dsg">
       <div class="sc gc">
@@ -1816,14 +2047,14 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
           <span id="cb-done-day"   style="display:none;font-family:var(--ff-mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:12px;background:var(--day-bg);color:var(--day-t);border:1px solid var(--day-bd);margin-left:3px;"></span>
           <span id="cb-done-night" style="display:none;font-family:var(--ff-mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:12px;background:var(--night-bg);color:var(--night-t);border:1px solid var(--night-bd);"></span>
         </div>
-        <div id="done-list" class="sl" style="max-height:360px;overflow-y:auto;"><div class="empty">None yet</div></div>
+        <div id="done-list" class="sl v160-comp" style="max-height:360px;overflow-y:auto;"><div class="empty">None yet</div></div>
       </div>
       <div class="sc gc">
         <div class="sch">
           <span class="si si-a">⏳</span><h2>Not Arrival</h2>
           <span class="cbub cbub-a" id="cb-pend" style="font-family:var(--ff-mono);font-size:11px;font-weight:800;padding:2px 9px;border-radius:18px;background:var(--amb-bg);color:var(--orange);border:1px solid var(--amb-bd);">0</span>
         </div>
-        <div id="pend-list" class="sl" style="max-height:360px;overflow-y:auto;"><div class="empty">None pending</div></div>
+        <div id="pend-list" class="sl v160-comp" style="max-height:360px;overflow-y:auto;"><div class="empty">None pending</div></div>
       </div>
       <div class="sc gc">
         <div class="sch"><span class="si si-b">◈</span><h2>Progress by Category</h2></div>
@@ -1874,49 +2105,105 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
   </section>
 
   <!-- ════════════════════════════════════════════════════════════
-       PAGE: YESTERDAY
+       PAGE: YESTERDAY (v115 NEXT LEVEL)
   ════════════════════════════════════════════════════════════ -->
   <section class="page" id="page-yest">
     <div class="ptb"><div class="tg">
       <div class="fw" style="width:165px;"><label>Report Date</label><input type="date" id="ystd"/></div>
-      <button class="btn bp" onclick="loadYest()">📋 Load Summary</button>
+      <button class="btn bp" onclick="loadYest()">📋 Reload Summary</button>
+      <div style="margin-left:auto; font-size: 13px; color: var(--t2); display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-chart-line" style="color:var(--blue)"></i> v115 Analytics
+      </div>
     </div></div>
-    <div class="ykr">
-      <div class="yk"><div class="ykl">Total Tyres Inspected</div><div class="ykv" id="yt0">—</div></div>
-      <div class="yk">
-        <div class="ykl">Vehicles Done</div>
-        <div class="ykv" id="yt1">—</div>
-        <div class="kpi-shift-split" id="yt1-split" style="display:none;justify-content:center;">
-          <span class="ksplit-day"   id="yt1-day">Day: —</span>
-          <span class="ksplit-sep">|</span>
-          <span class="ksplit-night" id="yt1-night">Night: —</span>
+
+    <div class="ykr" style="margin-top:16px;">
+      <div class="yk kr"><div class="ykl" style="color:var(--red);">Critical Tyre Alerts</div><div class="ykv" id="yest-m-crit" style="color:var(--red);">—</div></div>
+      <div class="yk ka"><div class="ykl" style="color:var(--orange);">Total Skip Vehicles</div><div class="ykv" id="yest-m-skip" style="color:var(--orange);">—</div></div>
+      <div class="yk" style="border-top-color:#eab308;"><div class="ykl" style="color:#eab308;">Tyres ≤ 4mm</div><div class="ykv" id="yest-m-u4" style="color:#eab308;">—</div></div>
+      <div class="yk" style="border-top-color:#0ea5e9;"><div class="ykl" style="color:#0ea5e9;">Tyres 4–6mm</div><div class="ykv" id="yest-m-4to6" style="color:#0ea5e9;">—</div></div>
+      <div class="yk" style="border-top-color:#8b5cf6;"><div class="ykl" style="color:#8b5cf6;">Tyre Issues Found</div><div class="ykv" id="yest-m-iss" style="color:#8b5cf6;">—</div></div>
+    </div>
+
+    <div class="sc gc" style="margin-top:16px; border-top:2px solid var(--blue);">
+      <div class="sch"><span class="si" style="color:var(--blue);"><i class="fa-solid fa-users"></i></span><h2 style="font-size:14px;">Shift Personnel for this Date</h2></div>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; padding:12px; font-family:var(--ff-ui); font-size:13px;">
+        <div style="flex:1;"><strong style="color:var(--t2);">Tyre Shop Team:</strong> <span id="yest-pers-ts" style="color:var(--t1); font-weight:700;">—</span></div>
+        <div style="flex:1;"><strong style="color:var(--t2);">RTG Day Team:</strong> <span id="yest-pers-rtg" style="color:var(--t1); font-weight:700;">—</span></div>
+        <div style="flex:1;"><strong style="color:var(--t2);">Night Shift:</strong> <span id="yest-pers-night" style="color:var(--t1); font-weight:700;">—</span></div>
+      </div>
+    </div>
+
+    <div class="yest-grid">
+      <!-- Chart 1: Vehicle Breakdown (Bar) -->
+      <div class="yest-card" style="grid-column: span 2;">
+        <div class="yest-card-title">Audits by Vehicle Class</div>
+        <div class="yest-chart" id="yest-chart-types"></div>
+      </div>
+      
+      <!-- Chart 2: Shift Distribution (Donut) -->
+      <div class="yest-card">
+        <div class="yest-card-title">Shift Distribution</div>
+        <div class="yest-chart" id="yest-chart-shift"></div>
+      </div>
+      
+      <!-- Chart 3: Target Completion (Radial) -->
+      <div class="yest-card">
+        <div class="yest-card-title">Completion vs Target</div>
+        <div class="yest-chart" id="yest-chart-target"></div>
+      </div>
+    </div>
+
+    <div class="d2c" style="margin-top:16px; gap:16px; display:flex; flex-wrap:wrap;">
+      <div class="sc gc" id="yest-list-crit-wrapper" style="flex:1; min-width:300px; border-top:3px solid #ef4444; position: relative;">
+        <div class="sch"><h2 style="color:#ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);"><i class="fa-solid fa-triangle-exclamation"></i> CRITICAL - REPLACE IMMEDIATELY ACTION NEEDED</h2></div>
+        <div id="yest-list-crit" class="cinematic-list">
+          <div class="empty" style="text-align:center;">No critical alerts</div>
         </div>
       </div>
-      <div class="yk ka"><div class="ykl">Vehicles Skipped</div><div class="ykv" id="yt2">—</div></div>
-      <div class="yk kg"><div class="ykl">Tyres Replaced (&gt;8mm)</div><div class="ykv" id="yt3">—</div></div>
-      <div class="yk kr"><div class="ykl">Need Replacement</div><div class="ykv" id="yt4">—</div></div>
-    </div>
-    <div class="d2c" style="margin-top:4px;">
-      <div class="sc gc">
-        <div class="sch"><h2>Tyre Issues Found</h2></div>
-        <div id="yiss"><div class="empty">Click "Load Summary" to view data</div></div>
-      </div>
-      <div class="sc gc">
-        <div class="sch"><h2>Remarks &amp; Inspectors</h2></div>
-        <div id="yrem"><div class="empty">Click "Load Summary" to view data</div></div>
+      <div class="sc gc" id="yest-list-warn-wrapper" style="flex:1; min-width:300px; border-top:3px solid #f59e0b; position: relative;">
+        <div class="sch"><h2 style="color:#f59e0b; text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);"><i class="fa-solid fa-circle-exclamation"></i> Warning - Near Replacement (<span id="yest-count-warn">0</span>)</h2></div>
+        <div id="yest-list-warn" class="cinematic-list">
+          <div class="empty" style="text-align:center;">No warnings</div>
+        </div>
       </div>
     </div>
+
+    <div class="sc gc" style="margin-top:16px;">
+      <div class="sch"><h2>Fleet Audit Summary Table</h2></div>
+      <div class="yest-summary-table-wrap">
+        <table class="yest-summary-table">
+          <thead>
+            <tr>
+              <th>Vehicle Class</th>
+              <th>Total Audited</th>
+              <th>Day Shift</th>
+              <th>Night Shift</th>
+              <th>Target</th>
+              <th>Completion %</th>
+            </tr>
+          </thead>
+          <tbody id="yest-summary-tbody">
+            <tr><td colspan="6" class="empty" style="text-align:center;">Click "Reload Summary" or wait for auto-load</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="sc gc">
-      <div class="sch"><h2>All Vehicles — Detailed</h2></div>
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
-          <thead><tr>
-            <th class="tbhd">Vehicle</th><th class="tbhd">Type</th><th class="tbhd">Shift</th>
-            <th class="tbhd">KM</th><th class="tbhd">In</th><th class="tbhd">Out</th>
-            <th class="tbhd">Inspector</th><th class="tbhd">Tyre Depth</th>
-            <th class="tbhd">Tyre PSI</th><th class="tbhd">Skip/Remarks</th><th class="tbhd">Alert</th>
-          </tr></thead>
-          <tbody id="ytbl"><tr><td colspan="11" class="empty">Load a date above</td></tr></tbody>
+      <div class="sch"><h2>Yesterday Inspection Log</h2></div>
+      <div class="act-table-wrap">
+        <table class="act-table">
+          <thead>
+            <tr>
+              <th style="width:15%;">Vehicle No</th>
+              <th style="width:10%;">Shift</th>
+              <th style="width:25%;">Inspector Name</th>
+              <th style="width:50%;">Remark / Skip Reason</th>
+            </tr>
+          </thead>
+          <tbody id="yest-log-tbody">
+            <tr><td colspan="4" class="empty" style="text-align:center;">No data</td></tr>
+          </tbody>
         </table>
       </div>
     </div>
@@ -1940,6 +2227,29 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
       IT, PI, and RTG are always <strong>Day shift</strong>.
     </div>
     <div id="sc-blocks"></div>
+    <div class="sc gc" style="margin-top:24px; border-top:3px solid var(--blue);">
+      <div class="sch"><h2><i class="fa-solid fa-users-gear"></i> Shift Personnel Assignment</h2></div>
+      <div class="mgrid">
+        <div class="fw">
+          <label>Tyre Shop Team</label>
+          <input type="text" id="sched-ts1" placeholder="Tyre Shop Team 1" style="margin-bottom:8px;" />
+          <input type="text" id="sched-ts2" placeholder="Tyre Shop Team 2" style="margin-bottom:8px;" />
+          <input type="text" id="sched-ts3" placeholder="Tyre Shop Team 3" style="margin-bottom:8px;" />
+          <input type="text" id="sched-ts4" placeholder="Tyre Shop Team 4" style="margin-bottom:8px;" />
+          <input type="text" id="sched-ts5" placeholder="Tyre Shop Team 5" />
+        </div>
+        <div class="fw">
+          <label>RTG Day Team</label>
+          <input type="text" id="sched-rtg1" placeholder="RTG Name 1" style="margin-bottom:8px;" />
+          <input type="text" id="sched-rtg2" placeholder="RTG Name 2" />
+        </div>
+        <div class="fw">
+          <label>Night Shift Team</label>
+          <input type="text" id="sched-night1" placeholder="Night Name 1" style="margin-bottom:8px;" />
+          <input type="text" id="sched-night2" placeholder="Night Name 2" />
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ════════════════════════════════════════════════════════════
@@ -2074,19 +2384,19 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
          <div><span style="font-size:11px;color:var(--t4);">Pending</span><br><b style="font-size:18px;color:var(--red);" id="act-m-pen">0</b></div>
     </div>
 
-    <div class="table-wrap" style="overflow-x:auto;">
-      <table style="width:100%; border-collapse:collapse; font-size:13px; min-width:900px;">
+    <div class="act-table-wrap">
+      <table class="act-table">
         <thead>
           <tr>
-            <th class="tbhd">Date</th>
-            <th class="tbhd">Shift</th>
-            <th class="tbhd">Vehicle No</th>
-            <th class="tbhd">Inspector</th>
-            <th class="tbhd">Original Exception (Skip / Remark)</th>
-            <th class="tbhd">Action Taken</th>
-            <th class="tbhd">Action By</th>
-            <th class="tbhd">Action Date</th>
-            <th class="tbhd" style="text-align:right;">Controls</th>
+            <th style="width:8%;">Date</th>
+            <th style="width:6%;">Shift</th>
+            <th style="width:9%;">Vehicle No</th>
+            <th style="width:9%;">Inspector</th>
+            <th style="width:28%;">Original Exception</th>
+            <th style="width:18%;">Action Taken</th>
+            <th style="width:8%;">Action By</th>
+            <th style="width:8%;">Action Date</th>
+            <th style="width:6%; text-align:right;">Controls</th>
           </tr>
         </thead>
         <tbody id="act-tbody">
@@ -2205,18 +2515,18 @@ body.dark-mode .cmp-metric { background: var(--bg-inset); }
           <span id="ana-done-day"   style="display:none;font-family:var(--ff-mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:12px;background:var(--day-bg);color:var(--day-t);border:1px solid var(--day-bd);margin-left:3px;"></span>
           <span id="ana-done-night" style="display:none;font-family:var(--ff-mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:12px;background:var(--night-bg);color:var(--night-t);border:1px solid var(--night-bd);"></span>
         </div>
-        <div id="ana-done-list" class="sl" style="max-height:360px;overflow-y:auto;"><div class="empty">Load a date above</div></div>
+        <div id="ana-done-list" class="sl v160-comp" style="max-height:360px;overflow-y:auto;"><div class="empty">Load a date above</div></div>
       </div>
       <div class="sc gc">
         <div class="sch">
           <span class="si si-a">⏳</span><h2>Not Arrival</h2>
           <span style="font-family:var(--ff-mono);font-size:11px;font-weight:800;padding:2px 9px;border-radius:18px;background:var(--amb-bg);color:var(--orange);border:1px solid var(--amb-bd);" id="ana-cb-pend">0</span>
         </div>
-        <div id="ana-pend-list" class="sl" style="max-height:360px;overflow-y:auto;"><div class="empty">Load a date above</div></div>
+        <div id="ana-pend-list" class="sl v160-comp" style="max-height:360px;overflow-y:auto;"><div class="empty">Load a date above</div></div>
       </div>
       <div class="sc gc">
         <div class="sch"><span class="si si-r">⚠</span><h2>Critical Alerts</h2></div>
-        <div id="ana-alert-body"><div class="empty">Load a date above</div></div>
+        <div id="ana-alert-body" class="v160-comp" style="max-height:360px; overflow-y:auto; padding-right:4px;"><div class="empty">Load a date above</div></div>
       </div>
     </div>
   </div>
@@ -2706,7 +3016,7 @@ function toggleFullscreen(){
   if(!_isFullscreen()){ if(el.requestFullscreen) el.requestFullscreen(); else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else if(el.mozRequestFullScreen) el.mozRequestFullScreen(); else if(el.msRequestFullscreen) el.msRequestFullscreen(); }
   else { if(document.exitFullscreen) document.exitFullscreen(); else if(document.webkitExitFullscreen) document.webkitExitFullscreen(); else if(document.mozCancelFullScreen) document.mozCancelFullScreen(); else if(document.msExitFullscreen) document.msExitFullscreen(); }
 }
-function _updateFSBtns(){ var label=_isFullscreen()?'Exit Full':'Full Screen'; document.querySelectorAll('.fs-toggle-btn').forEach(function(b){ b.textContent=label; }); }
+function _updateFSBtns(){ var label=_isFullscreen()?'Exit Full':'Full Screen'; document.querySelectorAll('.fs-toggle-btn').forEach(function(b){ b.textContent=label; }); v160Check(); }
 function _injectFSButton(){
   var tr=document.querySelector('.topbar-r');
   if(tr&&!document.getElementById('fs-btn-main')){ var b=document.createElement('button'); b.id='fs-btn-main'; b.className='btn bs btn-sm fs-toggle-btn'; b.textContent='Full Screen'; b.onclick=toggleFullscreen; b.style.minHeight='34px'; tr.insertBefore(b,tr.firstChild); }
@@ -2778,7 +3088,7 @@ function fbSave(date,vid,data){
 }
 function fbDel(date,vid){ if(!_dbCheck()) return Promise.reject(new Error('DB not ready')); return DB.ref('inspections/'+fk(date)+'/'+fk(vid)).remove(); }
 function fbGS(date){ if(!_dbCheck()) return Promise.resolve(null); return DB.ref('schedules/'+fk(date)).once('value').then(function(s){ return s.exists()?s.val():null; }); }
-function fbSS(date,v,shifts){ if(!_dbCheck()) return Promise.reject(new Error('DB not ready')); return DB.ref('schedules/'+fk(date)).set({date:date,vehicles:v,shifts:shifts||{},updatedAt:new Date().toISOString()}); }
+function fbSS(date,v,shifts,personnel){ if(!_dbCheck()) return Promise.reject(new Error('DB not ready')); return DB.ref('schedules/'+fk(date)).set({date:date,vehicles:v,shifts:shifts||{},personnel:personnel||{},updatedAt:new Date().toISOString()}); }
 function fbDelS(date){ if(!_dbCheck()) return Promise.reject(new Error('DB not ready')); return DB.ref('schedules/'+fk(date)).remove(); }
 function fbGD(date){ if(!_dbCheck()) return Promise.resolve({}); return DB.ref('inspections/'+fk(date)).once('value').then(function(s){ var out={}; if(!s.exists()) return out; var val=s.val(); Object.keys(val).forEach(function(k){ var rec=val[k]; if(rec&&rec.vehicleId){ rec.tyres=normalizeTyres(rec.tyres); out[rec.vehicleId]=rec; } }); return out; }); }
 function fbRange(from,to){ if(!_dbCheck()) return Promise.resolve([]); return DB.ref('inspections').once('value').then(function(s){ if(!s.exists()) return []; var arr=[],val=s.val(); Object.keys(val).forEach(function(dk){ if(dk<fk(from)||dk>fk(to)) return; var veh=val[dk]; Object.keys(veh).forEach(function(vk){ var rec=veh[vk]; if(rec&&rec.vehicleId){ var r=Object.assign({},rec,{_dk:dk}); r.tyres=normalizeTyres(rec.tyres); arr.push(r); } }); }); return arr; }); }
@@ -2865,7 +3175,9 @@ var FT = {
     }
     var shiftSel=document.getElementById('shift-sel-'+ri);
     var rowShift=shiftSel?shiftSel.value:(row.shift||'day');
-    var data={ vehicleId:row.vid,vehicleType:row.type,date:date,km:sk?null:(readNum('km-'+ri)||null),inTime:sk?'':((document.getElementById('in-'+ri)||{value:''}).value||''),outTime:sk?'':((document.getElementById('ot-'+ri)||{value:''}).value||''),inspector:sk?'':((document.getElementById('ins-'+ri)||{value:''}).value||''),remarks:((document.getElementById('rem-'+ri)||{value:''}).value||''),skipReason:sk||'',tyres:tyres,hasAlerts:hasAlerts,isAdditional:!row.sched,shift:rowShift };
+    var insVal = sk?'':((document.getElementById('ins-'+ri)||{value:''}).value||'');
+    insVal = insVal.replace(/\b\s+and\s+\b/gi, ' & ');
+    var data={ vehicleId:row.vid,vehicleType:row.type,date:date,km:sk?null:(readNum('km-'+ri)||null),inTime:sk?'':((document.getElementById('in-'+ri)||{value:''}).value||''),outTime:sk?'':((document.getElementById('ot-'+ri)||{value:''}).value||''),inspector:insVal,remarks:((document.getElementById('rem-'+ri)||{value:''}).value||''),skipReason:sk||'',tyres:tyres,hasAlerts:hasAlerts,isAdditional:!row.sched,shift:rowShift };
     fbSave(date,row.vid,data).then(function(){
       S.rows[ri].data=data; S.rows[ri].shift=rowShift;
       var trigEl=document.getElementById(triggerKey.replace('meta-'+ri,'km-'+ri).replace('skip-'+ri,'sk-'+ri));
@@ -2929,6 +3241,13 @@ function pg(id){
   var m=_PMETA[id]||[id,''];
   stx('pgh',m[0]); stx('pgs',m[1]);
   if(id==='dash') loadDash();
+  if(id==='yest') {
+    var y=new Date(); y.setDate(y.getDate()-1);
+    var ystd=document.getElementById('ystd');
+    if(ystd && !ystd.value) ystd.value = y.toISOString().slice(0,10);
+    loadYest();
+  }
+  v160Check();
 }
 
 /* ── ANALYTICS HUB ── */
@@ -2942,8 +3261,9 @@ function openAnalytics(){
   var b2=document.getElementById('ana-th-tog'); if(b2) b2.innerHTML=_dark?'☀️ Light':'🌙 Dark';
   anaTab('dash');
   setTimeout(cmpFillVidList,400);
+  v160Check();
 }
-function closeAnalytics(){ document.body.classList.remove('analytics-mode'); var niAna=document.getElementById('ni-ana'); if(niAna) niAna.classList.remove('on'); pg('dash'); }
+function closeAnalytics(){ document.body.classList.remove('analytics-mode'); var niAna=document.getElementById('ni-ana'); if(niAna) niAna.classList.remove('on'); pg('dash'); v160Check(); }
 function anaTab(tab){
   ANA.currentTab=tab;
   ['dash','compare','addlogs'].forEach(function(t){
@@ -2974,7 +3294,7 @@ function loadDash(){
     var fn=ref.on('value',function(snap){
       var raw=snap.exists()?snap.val():{}, insps={};
       Object.keys(raw).forEach(function(k){ var rec=raw[k]; if(rec&&rec.vehicleId){ rec.tyres=normalizeTyres(rec.tyres); insps[rec.vehicleId]=rec; } });
-      renderDash(d,sched,insps,sm);
+      renderDash(d,sched,insps,sm,sd?sd.personnel:{});
       stx('dlu','Live · '+new Date().toLocaleTimeString('en-GB'));
     });
     S.dashOff=function(){ ref.off('value',fn); };
@@ -2982,7 +3302,7 @@ function loadDash(){
 }
 
 /* [C03] renderDash uses DocumentFragment for list building */
-function renderDash(date,sched,insps,sm){
+function renderDash(date,sched,insps,sm,personnel){
   sm=sm||{};
   var doneSet={},skipMap={};
   Object.keys(insps).forEach(function(id){ if(insps[id].savedAt&&!insps[id].skipReason) doneSet[id]=true; if(insps[id].skipReason) skipMap[id]=insps[id].skipReason; });
@@ -3003,6 +3323,14 @@ function renderDash(date,sched,insps,sm){
   }
   setKPI('k0',sched.length); setKPI('k1',done.length); setKPI('k2', pending.length); setKPI('k-skip', skipped.length); setKPI('dash-skip-cnt', skipped.length); setKPI('k3',crit.length); setKPI('k4',warn.length);
   stx('cb-done',done.length+skipped.length); stx('cb-pend',pending.length);
+
+  personnel = personnel || {};
+  var tsNames = [personnel.ts1, personnel.ts2, personnel.ts3, personnel.ts4, personnel.ts5].filter(Boolean).join(' & ') || '—';
+  stx('dash-pers-ts', tsNames);
+  var rtgNames = [personnel.rtg1, personnel.rtg2].filter(Boolean).join(' & ') || '—';
+  var nightNames = [personnel.night1, personnel.night2].filter(Boolean).join(' & ') || '—';
+  stx('dash-pers-rtg', rtgNames);
+  stx('dash-pers-night', nightNames);
 
   function _showSplit(splitId,dayId,nightId,dayVal,nightVal){
     var sp=document.getElementById(splitId); if(sp) sp.style.display='flex';
@@ -3682,65 +4010,226 @@ function _buildPDF(jsPDFLib,from,to,allRecs,smByDate,sdByDate,overlay,acts){
   }
 }
 
-/* ── YESTERDAY SUMMARY ── */
+/* ── YESTERDAY SUMMARY (v110 NEXT LEVEL) ── */
+var yestCharts = {};
+
 function loadYest(){
   var date=document.getElementById('ystd').value; if(!date){ toast('Select a date','err'); return; }
-  Promise.all([fbGS(date),fbGD(date)]).then(function(results){
-    var sd=results[0], insps=results[1];
+  Promise.all([fbGS(date),fbGD(date), fbLoadActions(date,date)]).then(function(results){
+    var sd=results[0], insps=results[1], actions=results[2]||{};
     var sm=_buildShiftMap(sd); _cacheShiftMap(date,sm);
     var rows=Object.values(insps);
-    if(!rows.length){
-      ['yt0','yt1','yt2','yt3','yt4'].forEach(function(id){stx(id,'0');});
-      ['yiss','yrem'].forEach(function(id){ var e=document.getElementById(id); if(e) e.innerHTML='<div class="empty">No data</div>'; });
-      document.getElementById('ytbl').innerHTML='<tr><td colspan="11" class="empty">No data</td></tr>';
-      return;
-    }
-    var totT=0,vD=0,vS=0,repl=0,nRepl=0,iss=[],rem=[];
-    var doneDay=0,doneNight=0;
+    
+    var types = ['PM', 'TT', 'IT', 'RTG', 'PI'];
+    var stats = {
+      PM: { day: 0, night: 0 },
+      TT: { day: 0, night: 0 },
+      IT: { day: 0, night: 0 },
+      RTG: { day: 0, night: 0 },
+      PI: { day: 0, night: 0 }
+    };
+    
+    var pers = sd && sd.personnel ? sd.personnel : {};
+    stx('yest-pers-ts', [pers.ts1, pers.ts2, pers.ts3, pers.ts4, pers.ts5].filter(Boolean).join(' & ') || '—');
+    stx('yest-pers-rtg', [pers.rtg1, pers.rtg2].filter(Boolean).join(' & ') || '—');
+    stx('yest-pers-night', [pers.night1, pers.night2].filter(Boolean).join(' & ') || '—');
+    
+    var mCrit = 0, mSkip = 0, mU4 = 0, m4to6 = 0, mIss = 0;
+    var logTbodyHtml = '';
+    var critHtml = '';
+    var warnHtml = '';
+    
+    // Sort rows for consistent UI log display
+    rows.sort((a,b) => (a.vehicleId||'').localeCompare(b.vehicleId||''));
+    
     rows.forEach(function(r){
-      if(r.skipReason){vS++;return;} vD++;
-      var sh=(r.shift)||_getShift(sm,r.vehicleId,r.vehicleType);
-      if(sh==='night') doneNight++; else doneDay++;
-      if(r.inspector||r.remarks) rem.push({vid:r.vehicleId,km:r.km||'',insp:r.inspector||'--',remark:r.remarks||''});
-      (r.tyres||[]).forEach(function(t){ var dep=t.depth!=null?parseFloat(t.depth):null; if(!dep||dep===0||isNaN(dep)) return; totT++; if(dep>8) repl++; if(dep<=CRIT){nRepl++;iss.push({vid:r.vehicleId,pos:t.position,dep:dep,psi:t.pressure,lv:'c'});}else if(dep<=WARN) iss.push({vid:r.vehicleId,pos:t.position,dep:dep,psi:t.pressure,lv:'w'}); });
+      var vt = (r.vehicleType || '').toUpperCase();
+      var sh = (r.shift)||_getShift(sm,r.vehicleId,r.vehicleType);
+      
+      var actKey = date + '_' + fk(r.vehicleId);
+      var actObj = actions[actKey];
+      var actHtml = '';
+      var isResolved = (actObj && actObj.actionTaken);
+      if(actObj && actObj.actionTaken) {
+         actHtml = '<div class="cine-act"><i class="fa-solid fa-check"></i> ' + esc(actObj.actionTaken) + ' (Resolved)</div>';
+      }
+      
+      // Update Log Table
+      var remText = '';
+      var shouldLog = false;
+      if(r.skipReason) {
+        mSkip++;
+        remText = '<span class="badge b-skp">[SKIP] ' + esc(r.skipReason) + '</span>';
+        shouldLog = true;
+      } else if(r.remarks) {
+        remText = esc(r.remarks);
+        if(actHtml) remText += actHtml;
+        mIss++;
+        shouldLog = true;
+      } else if(actHtml) {
+        remText = actHtml;
+        shouldLog = true;
+      }
+      
+      if (shouldLog) {
+        logTbodyHtml += '<tr>';
+        logTbodyHtml += '<td style="font-weight:700; color:var(--blue);">'+esc(r.vehicleId)+'</td>';
+        logTbodyHtml += '<td>'+shiftBadgeText(sh||'day')+'</td>';
+        logTbodyHtml += '<td>'+esc(r.inspector||'—')+'</td>';
+        logTbodyHtml += '<td>'+(remText || '—')+'</td>';
+        logTbodyHtml += '</tr>';
+      }
+
+      if(r.skipReason) return; // Stop counting stats if skipped
+      
+      var key = types.indexOf(vt) >= 0 ? vt : null;
+      if (key) {
+        if(sh === 'night') stats[key].night++;
+        else stats[key].day++;
+      }
+      
+      // Tyre metrics
+      if(!isResolved) {
+        (r.tyres||[]).forEach(function(t){
+          var dep = parseFloat(t.depth);
+          if(!isNaN(dep) && dep > 0) {
+            if (dep <= 4) { 
+              mU4++; 
+              mCrit++; 
+              critHtml += '<div class="v130-row"><div class="v130-row-left"><span>' + esc(r.vehicleId) + '</span><span class="v130-sep">—</span><span>[' + posLabel(t.position) + ']</span><span class="v130-sep">—</span><span class="v130-val-crit">' + dep.toFixed(1) + 'mm</span></div><button class="v130-btn-rep" onclick="switchPage(\'action\')">REPLACE NOW</button></div>';
+            }
+            else if (dep > 4 && dep <= 6) { 
+              m4to6++; 
+              warnHtml += '<div class="v130-row"><div class="v130-row-left"><span>' + esc(r.vehicleId) + '</span><span class="v130-sep">—</span><span>[' + posLabel(t.position) + ']</span><span class="v130-sep">—</span><span class="v130-val-warn">' + dep.toFixed(1) + 'mm</span></div></div>';
+            }
+          }
+        });
+      }
     });
-    stx('yt0',totT); stx('yt1',vD); stx('yt2',vS); stx('yt3',repl); stx('yt4',nRepl);
-    var sp=document.getElementById('yt1-split'); if(sp) sp.style.display='flex';
-    stx('yt1-day','Day: '+doneDay); stx('yt1-night','Night: '+doneNight);
 
-    var issFrag=document.createDocumentFragment();
-    if(iss.length){
-      iss.forEach(function(i){
-        var div=document.createElement('div'); div.className=(i.lv==='c'?'yir':'ywr');
-        div.innerHTML='<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;"><strong style="font-family:var(--ff-mono);">'+esc(i.vid)+'</strong><span>'+posLabel(i.pos)+'</span><span>Depth: <strong>'+i.dep.toFixed(2)+' mm</strong></span>'+(i.psi&&i.psi!==0?'<span>PSI: <strong>'+i.psi+'</strong></span>':'')+'<span style="margin-left:auto;" class="badge '+(i.lv==='c'?'b-red':'b-amb')+'">'+(i.lv==='c'?'REPLACE NOW':'NEAR LIMIT')+'</span></div>';
-        issFrag.appendChild(div);
-      });
-    } else { var de=document.createElement('div'); de.className='empty'; de.style.color='var(--green)'; de.textContent='No tyre issues'; issFrag.appendChild(de); }
-    var issEl=document.getElementById('yiss'); if(issEl){ issEl.innerHTML=''; issEl.appendChild(issFrag); }
+    document.getElementById('yest-list-crit').innerHTML = critHtml || '<div class="empty" style="text-align:center;">No critical alerts</div>';
+    document.getElementById('yest-list-warn').innerHTML = warnHtml || '<div class="empty" style="text-align:center;">No warnings</div>';
 
-    var remFrag=document.createDocumentFragment();
-    if(rem.length){
-      rem.forEach(function(r){
-        var div=document.createElement('div'); div.className='yrr';
-        div.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong>'+esc(r.vid)+'</strong>'+(r.km&&r.km!==0?'<span class="badge b-blu">KM: '+r.km+'</span>':'')+'<span class="badge b-blu">'+esc(r.insp)+'</span></div>'+(r.remark?'<div style="font-size:12px;color:var(--t2);margin-bottom:2px;"><span style="color:var(--t3);font-weight:800;font-size:10px;text-transform:uppercase;">Remark: </span>'+esc(r.remark)+'</div>':'');
-        remFrag.appendChild(div);
-      });
-    } else { var re=document.createElement('div'); re.className='empty'; re.textContent='No remarks'; remFrag.appendChild(re); }
-    var remEl=document.getElementById('yrem'); if(remEl){ remEl.innerHTML=''; remEl.appendChild(remFrag); }
+    document.getElementById('yest-log-tbody').innerHTML = logTbodyHtml || '<tr><td colspan="4" class="empty" style="text-align:center;">No data to display</td></tr>';
+    
+    stx('yest-m-crit', mCrit);
+    stx('yest-m-skip', mSkip);
+    stx('yest-m-u4', mU4);
+    stx('yest-m-4to6', m4to6);
+    stx('yest-m-iss', mIss);
+    stx('yest-count-warn', m4to6);
 
-    function tdep(r){ return (r.tyres||[]).map(function(t){ var dep=t.depth&&t.depth!==0?parseFloat(t.depth):null; if(!dep||isNaN(dep)) return ''; var bg=dep<=CRIT?'var(--red-bg)':dep<=WARN?'var(--amb-bg)':'var(--grn-bg)'; var fg=dep<=CRIT?'var(--red)':dep<=WARN?'var(--orange)':'var(--green)'; return '<span style="font-family:var(--ff-mono);font-size:11px;background:'+bg+';color:'+fg+';padding:1px 5px;border-radius:4px;margin-right:2px;">'+posLabel(t.position)+':'+dep.toFixed(1)+'</span>'; }).join(''); }
-    function tpsi(r){ return (r.tyres||[]).map(function(t){ if(!t.pressure||t.pressure===0) return ''; return '<span style="font-family:var(--ff-mono);font-size:11px;background:var(--blue-lt);color:var(--blue);padding:1px 5px;border-radius:4px;margin-right:2px;">'+posLabel(t.position)+':'+t.pressure+'</span>'; }).join(''); }
-
-    var tblFrag=document.createDocumentFragment();
-    rows.forEach(function(r){
-      var hc=(r.tyres||[]).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>0&&d<=CRIT;}),hw=(r.tyres||[]).some(function(t){var d=parseFloat(t.depth);return !isNaN(d)&&d>CRIT&&d<=WARN;});
-      var shift=(r.shift)||_getShift(sm,r.vehicleId,r.vehicleType);
-      var tr=document.createElement('tr'); tr.className='tbrow';
-      tr.innerHTML='<td style="font-weight:700;color:var(--blue);padding:7px 10px;font-family:var(--ff-mono);">'+esc(r.vehicleId)+'</td><td style="padding:7px 10px;"><span class="tchip c-'+(r.vehicleType||'')+'">'+esc(r.vehicleType)+'</span></td><td style="padding:7px 10px;">'+shiftLabel(shift)+'</td><td style="padding:7px 10px;font-family:var(--ff-mono);">'+(r.km&&r.km!==0?r.km:'--')+'</td><td style="padding:7px 10px;font-family:var(--ff-mono);">'+(r.inTime||'--')+'</td><td style="padding:7px 10px;font-family:var(--ff-mono);">'+(r.outTime||'--')+'</td><td style="padding:7px 10px;font-weight:700;">'+esc(r.inspector||'--')+'</td><td style="padding:7px 10px;">'+(r.skipReason?'--':tdep(r))+'</td><td style="padding:7px 10px;">'+(r.skipReason?'--':tpsi(r))+'</td><td style="padding:7px 10px;">'+(r.skipReason?'<span class="badge b-skp">'+esc(r.skipReason)+'</span>':(r.remarks?esc(r.remarks):'--'))+'</td><td style="padding:7px 10px;">'+(hc?'<span class="badge b-red">CRIT</span>':hw?'<span class="badge b-amb">WARN</span>':'--')+'</td>';
-      tblFrag.appendChild(tr);
+    var totalAudited = 0;
+    var totalTarget = 0;
+    var tbodyHtml = '';
+    
+    var barSeriesData = [];
+    var donutDay = 0, donutNight = 0;
+    var targetList = [];
+    var completionList = [];
+    
+    types.forEach(function(type){
+      var tStats = stats[type];
+      var audited = tStats.day + tStats.night;
+      var target = DAILY[type] || 0;
+      var compPct = target > 0 ? Math.min(100, Math.round((audited/target)*100)) : (audited>0?100:0);
+      
+      barSeriesData.push(audited);
+      
+      donutDay += tStats.day;
+      donutNight += tStats.night;
+      
+      totalAudited += audited;
+      totalTarget += target;
+      
+      targetList.push(type);
+      completionList.push(compPct);
+      
+      tbodyHtml += '<tr>';
+      tbodyHtml += '<td><span class="tchip c-'+type+'">'+type+'</span></td>';
+      tbodyHtml += '<td class="yest-num">'+audited+'</td>';
+      tbodyHtml += '<td class="yest-num" style="color:var(--day-t);">'+tStats.day+'</td>';
+      tbodyHtml += '<td class="yest-num" style="color:var(--night-bg);">'+tStats.night+'</td>';
+      tbodyHtml += '<td class="yest-num" style="color:var(--t2);">'+target+'</td>';
+      tbodyHtml += '<td><div style="display:flex;align-items:center;gap:8px;"><div style="flex-grow:1;height:6px;background:var(--bg-inset);border-radius:3px;overflow:hidden;"><div style="height:100%;background:'+(compPct>=100?'var(--green)':'var(--blue)')+';width:'+compPct+'%;"></div></div><span class="yest-num" style="font-size:12px;">'+compPct+'%</span></div></td>';
+      tbodyHtml += '</tr>';
     });
-    var ytbl=document.getElementById('ytbl'); if(ytbl){ ytbl.innerHTML=''; ytbl.appendChild(tblFrag); }
+    
+    document.getElementById('yest-summary-tbody').innerHTML = tbodyHtml || '<tr><td colspan="6" class="empty">No vehicles audited</td></tr>';
+    
+    // Render Charts
+    renderYestCharts(barSeriesData, donutDay, donutNight, targetList, completionList, types);
+    toast('Yesterday summary loaded', 'ok', 2000);
   }).catch(function(e){ toast('Load error: '+e.message,'err'); });
+}
+
+function renderYestCharts(barData, dayTotal, nightTotal, targetLabels, completionData, types) {
+  var isDark = document.body.classList.contains('dark-mode');
+  var textColor = isDark ? '#a0aec0' : '#4a5568';
+  var gridColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
+  
+  if(yestCharts.types) yestCharts.types.destroy();
+  if(yestCharts.shift) yestCharts.shift.destroy();
+  if(yestCharts.target) yestCharts.target.destroy();
+  
+  // 1. Vehicle Breakdown
+  var optionsTypes = {
+    chart: { type: 'bar', height: '280px', parentHeightOffset: 0, toolbar: {show: false}, animations: {enabled: true, easing: 'easeinout', speed: 800}, dropShadow: { enabled: true, blur: 5, color: '#000', opacity: 0.35 } },
+    series: [{ name: 'Audited', data: barData }],
+    xaxis: { categories: types, labels: { style: { colors: textColor, fontFamily: 'var(--ff-mono)' } }, axisBorder: {show: false}, axisTicks: {show: false} },
+    yaxis: { labels: { style: { colors: textColor, fontFamily: 'var(--ff-mono)' } } },
+    plotOptions: { bar: { borderRadius: 4, columnWidth: '45%', distributed: true } },
+    colors: ['#39ff14', '#ffd700', '#00e5ff', '#f472b6', '#a855f7'],
+    fill: {
+      type: 'gradient',
+      gradient: { shade: 'dark', type: 'vertical', gradientToColors: ['#22c55e', '#eab308', '#0284c7', '#db2777', '#7e22ce'], stops: [0, 100] }
+    },
+    grid: { borderColor: gridColor, strokeDashArray: 4 },
+    dataLabels: { enabled: true, style: { colors: [isDark ? '#000' : '#fff'] } },
+    legend: { show: false }
+  };
+  yestCharts.types = new ApexCharts(document.querySelector("#yest-chart-types"), optionsTypes);
+  yestCharts.types.render();
+
+  // 2. Shift Donut
+  var hasShiftData = (dayTotal + nightTotal) > 0;
+  var optionsShift = {
+    chart: { type: 'donut', height: '280px', parentHeightOffset: 0, animations: {enabled: true, easing: 'easeinout', speed: 800}, dropShadow: { enabled: true, blur: 5, color: '#000', opacity: 0.35 } },
+    series: hasShiftData ? [dayTotal, nightTotal] : [1],
+    labels: hasShiftData ? ['Day', 'Night'] : ['No Data'],
+    colors: hasShiftData ? ['#00e5ff', '#e81cff'] : [gridColor],
+    fill: {
+      type: 'gradient',
+      gradient: { shade: 'dark', type: 'vertical', gradientToColors: hasShiftData ? ['#0891b2', '#a855f7'] : [gridColor], stops: [0, 100] }
+    },
+    plotOptions: { pie: { donut: { size: '65%', labels: { show: true, name: {show: true, color: textColor}, value: {show: true, color: isDark?'#fff':'#000', fontFamily: 'var(--ff-mono)'}, total: {show: true, showAlways: true, color: textColor} } } } },
+    dataLabels: { enabled: false },
+    stroke: { show: false },
+    legend: { position: 'bottom', labels: { colors: textColor }, itemMargin: {horizontal: 10} },
+    tooltip: { enabled: hasShiftData }
+  };
+  yestCharts.shift = new ApexCharts(document.querySelector("#yest-chart-shift"), optionsShift);
+  yestCharts.shift.render();
+
+  // 3. Radial Target
+  var totalAudits = barData.reduce((a,b)=>a+b, 0);
+  var overallTarget = targetLabels.reduce((a,b) => a + (DAILY[b]||0), 0);
+  var overallPct = overallTarget > 0 ? Math.min(100, Math.round((totalAudits / overallTarget) * 100)) : (totalAudits > 0 ? 100 : 0);
+  
+  var optionsTarget = {
+    chart: { type: 'radialBar', height: '280px', parentHeightOffset: 0, animations: {enabled: true, easing: 'easeinout', speed: 800}, dropShadow: { enabled: true, blur: 5, color: '#000', opacity: 0.35 } },
+    series: [overallPct],
+    labels: ['Target Met'],
+    plotOptions: { radialBar: { hollow: { size: '65%' }, track: { background: gridColor }, dataLabels: { name: { color: textColor, fontSize: '13px', offsetY: 20 }, value: { color: overallPct >= 100 ? (isDark?'#deff9a':'#10b981') : (isDark?'#00e5ff':'#3b82f6'), fontSize: '30px', fontWeight: 700, show: true, offsetY: -10 } } } },
+    colors: [overallPct >= 100 ? (isDark?'#deff9a':'#10b981') : (isDark?'#00e5ff':'#3b82f6')],
+    fill: {
+      type: 'gradient',
+      gradient: { shade: 'dark', type: 'horizontal', gradientToColors: [overallPct >= 100 ? '#10b981' : '#0891b2'], stops: [0, 100] }
+    },
+    stroke: { lineCap: 'round' }
+  };
+  yestCharts.target = new ApexCharts(document.querySelector("#yest-chart-target"), optionsTarget);
+  yestCharts.target.render();
 }
 
 /* ── PRE-SCHEDULE ── */
@@ -3786,10 +4275,25 @@ function clearAllSched(){
       if(slot){ slot.classList.remove('shift-night-slot'); slot.classList.add('shift-day-slot'); }
     }
   });
+  var inputs = ['sched-ts1', 'sched-ts2', 'sched-ts3', 'sched-ts4', 'sched-ts5', 'sched-rtg1', 'sched-rtg2', 'sched-night1', 'sched-night2'];
+  inputs.forEach(function(id){ var el = document.getElementById(id); if (el) el.value = ''; });
   toast('Fields cleared','ok');
 }
 function _getSchedV(){ var out={}; Object.keys(FLEET).forEach(function(type){ out[type]=[]; for(var i=0;i<DAILY[type];i++){ var num=((document.getElementById('ss-'+type+'-'+i)||{value:''}).value||'').trim(); out[type].push(num?bvid(type,num):''); } }); return out; }
 function _getSchedShifts(){ var out={}; Object.keys(FLEET).forEach(function(type){ out[type]=[]; var alwaysDay=ALWAYS_DAY.indexOf(type)>=0; for(var i=0;i<DAILY[type];i++){ if(alwaysDay){out[type].push('day');continue;} var btn=document.getElementById('sshift-'+type+'-'+i); out[type].push(btn&&btn.classList.contains('is-night')?'night':'day'); } }); return out; }
+function _getSchedPersonnel(){ 
+  return {
+    ts1: (document.getElementById('sched-ts1')||{}).value||'',
+    ts2: (document.getElementById('sched-ts2')||{}).value||'',
+    ts3: (document.getElementById('sched-ts3')||{}).value||'',
+    ts4: (document.getElementById('sched-ts4')||{}).value||'',
+    ts5: (document.getElementById('sched-ts5')||{}).value||'',
+    rtg1: (document.getElementById('sched-rtg1')||{}).value||'',
+    rtg2: (document.getElementById('sched-rtg2')||{}).value||'',
+    night1: (document.getElementById('sched-night1')||{}).value||'',
+    night2: (document.getElementById('sched-night2')||{}).value||''
+  };
+}
 function loadSched(){
   var date=document.getElementById('scd').value; if(!date){ toast('Select a date','err'); return; }
   fbGS(date).then(function(data){
@@ -3797,12 +4301,22 @@ function loadSched(){
       Object.keys(data.vehicles||{}).forEach(function(type){ (data.vehicles[type]||[]).forEach(function(vid,i){ var e=document.getElementById('ss-'+type+'-'+i); if(e) e.value=vid?vid.replace(new RegExp('^'+type+'-'),''):''; }); });
       var shifts=data.shifts||{};
       Object.keys(shifts).forEach(function(type){ var alwaysDay=ALWAYS_DAY.indexOf(type)>=0; if(alwaysDay) return; (shifts[type]||[]).forEach(function(shift,i){ var btn=document.getElementById('sshift-'+type+'-'+i),slot=document.getElementById('sslot-'+type+'-'+i); if(!btn||!slot) return; if(shift==='night'){btn.classList.remove('is-day');btn.classList.add('is-night');btn.textContent='NIGHT';slot.classList.remove('shift-day-slot');slot.classList.add('shift-night-slot');}else{btn.classList.remove('is-night');btn.classList.add('is-day');btn.textContent='DAY';slot.classList.remove('shift-night-slot');slot.classList.add('shift-day-slot');} }); });
+      var pers=data.personnel||{};
+      if(document.getElementById('sched-ts1')) document.getElementById('sched-ts1').value=pers.ts1||'';
+      if(document.getElementById('sched-ts2')) document.getElementById('sched-ts2').value=pers.ts2||'';
+      if(document.getElementById('sched-ts3')) document.getElementById('sched-ts3').value=pers.ts3||'';
+      if(document.getElementById('sched-ts4')) document.getElementById('sched-ts4').value=pers.ts4||'';
+      if(document.getElementById('sched-ts5')) document.getElementById('sched-ts5').value=pers.ts5||'';
+      if(document.getElementById('sched-rtg1')) document.getElementById('sched-rtg1').value=pers.rtg1||'';
+      if(document.getElementById('sched-rtg2')) document.getElementById('sched-rtg2').value=pers.rtg2||'';
+      if(document.getElementById('sched-night1')) document.getElementById('sched-night1').value=pers.night1||'';
+      if(document.getElementById('sched-night2')) document.getElementById('sched-night2').value=pers.night2||'';
       toast('Schedule loaded','ok');
     } else { clearAllSched(); toast('No schedule for '+date,'info'); }
   }).catch(function(e){ toast('Load error: '+e.message,'err'); });
 }
-function saveSched(){ var date=document.getElementById('scd').value; if(!date){toast('Select a date','err');return;} fbSS(date,_getSchedV(),_getSchedShifts()).then(function(){ toast('Schedule saved','ok'); }).catch(function(e){ toast('Save error: '+e.message,'err'); }); }
-function nowUpdate(){ var date=document.getElementById('scd').value; if(!date){toast('Select schedule date','err');return;} fbSS(date,_getSchedV(),_getSchedShifts()).then(function(){ document.getElementById('end').value=date; pg('entry'); return loadEntry(); }).then(function(){ toast('Pushed to Daily Entry for '+date,'ok'); }).catch(function(e){ toast('Push failed: '+e.message,'err'); }); }
+function saveSched(){ var date=document.getElementById('scd').value; if(!date){toast('Select a date','err');return;} fbSS(date,_getSchedV(),_getSchedShifts(),_getSchedPersonnel()).then(function(){ toast('Schedule saved','ok'); }).catch(function(e){ toast('Save error: '+e.message,'err'); }); }
+function nowUpdate(){ var date=document.getElementById('scd').value; if(!date){toast('Select schedule date','err');return;} fbSS(date,_getSchedV(),_getSchedShifts(),_getSchedPersonnel()).then(function(){ document.getElementById('end').value=date; pg('entry'); return loadEntry(); }).then(function(){ toast('Pushed to Daily Entry for '+date,'ok'); }).catch(function(e){ toast('Push failed: '+e.message,'err'); }); }
 function deleteSchedFull(){ var date=document.getElementById('scd').value; if(!date){toast('Select a date','err');return;} if(!confirm('Delete schedule for '+date+'?')) return; fbDelS(date).then(function(){ clearAllSched(); toast('Schedule deleted','ok'); }).catch(function(e){ toast('Error: '+e.message,'err'); }); }
 
 /* ── DAILY ENTRY ── */
@@ -3818,6 +4332,7 @@ function loadEntry(){
   var sched=[], sm={};
   return fbGS(date).then(function(sd){
     sm=_buildShiftMap(sd); _cacheShiftMap(date,sm);
+    S.personnel = sd && sd.personnel ? sd.personnel : {};
     if(sd) Object.keys(sd.vehicles||{}).forEach(function(type){ (sd.vehicles[type]||[]).forEach(function(vid,i){ if(vid){ var sh=ALWAYS_DAY.indexOf(type)>=0?'day':((sd.shifts&&sd.shifts[type]&&sd.shifts[type][i])||'day'); sched.push({vid:vid,type:type,shift:sh}); } }); });
     return fbGD(date);
   }).then(function(existing){
@@ -3890,9 +4405,54 @@ function renderForm(ri){
     bannerParts.push('<div class="skip-ban">Skip Reason: '+esc(d.skipReason)+'</div>');
   }
 
-  w.innerHTML='<div class="aec"><div class="aech"><div class="aect"><span class="tchip c-'+row.type+'">'+row.type+'</span>'+esc(row.vid)+shiftLabel(curShift)+(!row.sched?'<span class="etag">EXTRA</span>':'')+(d&&d.savedAt?'<span class="stag">SAVED</span>':'')+(locked?'<span style="font-size:10px;background:var(--amb-bg);color:var(--orange);border:1px solid var(--amb-bd);padding:2px 8px;border-radius:9px;margin-left:4px;font-family:var(--ff-mono);">LOCKED</span>':'')+'</div><div style="display:flex;gap:8px;align-items:center;"><button class="btn bd btn-sm" onclick="permDelRow('+ri+')">Delete</button><button class="btn bs btn-sm" onclick="closeForm()">Close</button></div></div><div class="aecb">'+lockNote+bannerParts.join('')+'<div class="mgrid"><div class="fw"><label>KM Reading</label><input type="number" id="km-'+ri+'" value="'+(d&&d.km&&d.km!==0?d.km:'')+'" placeholder="00000" '+(skip||locked?'disabled':'')+' oninput="FT.meta('+ri+')"/></div><div class="fw"><label>In-Time</label><input type="time" id="in-'+ri+'" value="'+(d&&d.inTime?d.inTime:'')+'" '+(skip||locked?'disabled':'')+' onchange="FT.meta('+ri+')"/></div><div class="fw"><label>Out-Time</label><input type="time" id="ot-'+ri+'" value="'+(d&&d.outTime?d.outTime:'')+'" '+(skip||locked?'disabled':'')+' onchange="FT.meta('+ri+')"/></div><div class="fw"><label>Inspector</label><input type="text" id="ins-'+ri+'" value="'+esc(d&&d.inspector?d.inspector:'')+'" placeholder="Inspector" '+(skip||locked?'disabled':'')+' oninput="FT.meta('+ri+')" style="width:100%;"/></div><div class="fw"><label>Remarks</label><input type="text" id="rem-'+ri+'" value="'+esc(d&&d.remarks?d.remarks:'')+'" placeholder="Any remarks…" '+(locked?'disabled':'')+' oninput="FT.meta('+ri+')" /></div><div class="fw skipf"><label>Skip Reason</label><input type="text" id="sk-'+ri+'" value="'+esc(skip)+'" placeholder="e.g. Breakdown…" '+sdis+' oninput="FT.skip('+ri+')"/></div><div class="shiftf"><label>Shift Assignment</label>'+shiftCtrl+'</div></div><div class="tyre-section"><div class="section-label"><span>Tyre Depth (mm)</span> — '+n+' tyres</div><div class="trw"><table class="trtbl" style="min-width:280px;"><thead><tr><th style="width:80px;">Position</th><th>Depth mm</th><th style="width:90px;">Status</th></tr></thead><tbody>'+depParts.join('')+'</tbody></table></div></div><div class="tyre-section"><div class="section-label"><span>Tyre Pressure (PSI)</span> — '+n+' tyres</div><div class="trw"><table class="trtbl" style="min-width:280px;"><thead><tr><th style="width:80px;">Position</th><th>PSI</th></tr></thead><tbody>'+psiParts.join('')+'</tbody></table></div></div></div><div class="aecf"><button class="btn bp" onclick="saveRow('+ri+')"><i class="fa-solid fa-floppy-disk"></i> Save '+esc(row.vid)+'</button><button class="btn bs btn-sm" onclick="clrRow('+ri+')">Clear</button><span style="font-size:12px;color:var(--green);font-weight:700;font-family:var(--ff-mono);">Auto-save active</span><span style="margin-left:auto;font-size:12px;color:var(--t3);font-family:var(--ff-mono);">'+S.rows.length+' vehicles</span></div></div>';
+  // AUTO-FILL INSPECTOR OR QUICK ADD
+  var defIns = '';
+  if(d&&d.inspector) {
+    defIns = d.inspector;
+  } else if (S.personnel) {
+    var isRTG = row.type === 'RTG';
+    var isNight = curShift === 'night';
+    if (isRTG) {
+      defIns = [S.personnel.rtg1, S.personnel.rtg2].filter(Boolean).join(' & ');
+    } else if (isNight) {
+      defIns = [S.personnel.night1, S.personnel.night2].filter(Boolean).join(' & ');
+    } else {
+      defIns = [S.personnel.ts1, S.personnel.ts2, S.personnel.ts3, S.personnel.ts4, S.personnel.ts5].filter(Boolean).join(' & ');
+    }
+  }
+  
+  var allPers = [];
+  if (S.personnel) {
+    allPers = [S.personnel.ts1, S.personnel.ts2, S.personnel.ts3, S.personnel.ts4, S.personnel.ts5, S.personnel.rtg1, S.personnel.rtg2, S.personnel.night1, S.personnel.night2].filter(Boolean);
+  }
+  var allPersUnique = [];
+  allPers.forEach(function(p){ if(allPersUnique.indexOf(p)<0) allPersUnique.push(p); });
+  
+  var chipsHtml = '';
+  if (allPersUnique.length > 0 && !locked && !skip) {
+    chipsHtml = '<div style="position:relative; margin-top:6px;">' +
+      '<button tabindex="-1" type="button" class="btn bs btn-sm" style="width:100%; text-align:left; justify-content:space-between;" onclick="var d=document.getElementById(\'pers-dd-'+ri+'\'); d.style.display=d.style.display===\'none\'?\'flex\':\'none\'">Select Personnel <span>▼</span></button>' +
+      '<div id="pers-dd-'+ri+'" style="display:none; position:absolute; top:100%; left:0; right:0; background:var(--bg-card); border:1px solid var(--border); border-radius:6px; padding:8px; z-index:100; box-shadow:0 4px 12px rgba(0,0,0,0.5); max-height:160px; overflow-y:auto; flex-direction:column; gap:6px; margin-top:4px;">';
+    allPersUnique.forEach(function(pers){
+      chipsHtml += '<button tabindex="-1" type="button" class="btn bs btn-sm" style="background:var(--bg-inset);border:1px solid var(--border);color:var(--t2);text-align:left;width:100%;" onclick="addInspectorChip('+ri+', \''+esc(pers)+'\'); document.getElementById(\'pers-dd-'+ri+'\').style.display=\'none\';">+ '+esc(pers)+'</button>';
+    });
+    chipsHtml += '</div></div>';
+  }
+
+  w.innerHTML='<div class="aec"><div class="aech"><div class="aect"><span class="tchip c-'+row.type+'">'+row.type+'</span>'+esc(row.vid)+shiftLabel(curShift)+(!row.sched?'<span class="etag">EXTRA</span>':'')+(d&&d.savedAt?'<span class="stag">SAVED</span>':'')+(locked?'<span style="font-size:10px;background:var(--amb-bg);color:var(--orange);border:1px solid var(--amb-bd);padding:2px 8px;border-radius:9px;margin-left:4px;font-family:var(--ff-mono);">LOCKED</span>':'')+'</div><div style="display:flex;gap:8px;align-items:center;"><button class="btn bd btn-sm" onclick="permDelRow('+ri+')">Delete</button><button class="btn bs btn-sm" onclick="closeForm()">Close</button></div></div><div class="aecb">'+lockNote+bannerParts.join('')+'<div class="mgrid"><div class="fw"><label>KM Reading</label><input type="number" id="km-'+ri+'" value="'+(d&&d.km&&d.km!==0?d.km:'')+'" placeholder="00000" '+(skip||locked?'disabled':'')+' oninput="FT.meta('+ri+')"/></div><div class="fw"><label>In-Time</label><input type="time" id="in-'+ri+'" value="'+(d&&d.inTime?d.inTime:'')+'" '+(skip||locked?'disabled':'')+' onchange="FT.meta('+ri+')"/></div><div class="fw"><label>Out-Time</label><input type="time" id="ot-'+ri+'" value="'+(d&&d.outTime?d.outTime:'')+'" '+(skip||locked?'disabled':'')+' onchange="FT.meta('+ri+')"/></div><div class="fw"><label>Inspector</label><input type="text" id="ins-'+ri+'" value="'+esc(defIns)+'" placeholder="Inspector" '+(skip||locked?'disabled':'')+' oninput="FT.meta('+ri+')" style="width:100%;"/>'+chipsHtml+'</div><div class="fw"><label>Remarks</label><input type="text" id="rem-'+ri+'" value="'+esc(d&&d.remarks?d.remarks:'')+'" placeholder="Any remarks…" '+(locked?'disabled':'')+' oninput="FT.meta('+ri+')" /></div><div class="fw skipf"><label>Skip Reason</label><input type="text" id="sk-'+ri+'" value="'+esc(skip)+'" placeholder="e.g. Breakdown…" '+sdis+' oninput="FT.skip('+ri+')"/></div><div class="shiftf"><label>Shift Assignment</label>'+shiftCtrl+'</div></div><div class="tyre-section"><div class="section-label"><span>Tyre Depth (mm)</span> — '+n+' tyres</div><div class="trw"><table class="trtbl" style="min-width:280px;"><thead><tr><th style="width:80px;">Position</th><th>Depth mm</th><th style="width:90px;">Status</th></tr></thead><tbody>'+depParts.join('')+'</tbody></table></div></div><div class="tyre-section"><div class="section-label"><span>Tyre Pressure (PSI)</span> — '+n+' tyres</div><div class="trw"><table class="trtbl" style="min-width:280px;"><thead><tr><th style="width:80px;">Position</th><th>PSI</th></tr></thead><tbody>'+psiParts.join('')+'</tbody></table></div></div></div><div class="aecf"><button class="btn bp" onclick="saveRow('+ri+')"><i class="fa-solid fa-floppy-disk"></i> Save '+esc(row.vid)+'</button><button class="btn bs btn-sm" onclick="clrRow('+ri+')">Clear</button><span style="font-size:12px;color:var(--green);font-weight:700;font-family:var(--ff-mono);">Auto-save active</span><span style="margin-left:auto;font-size:12px;color:var(--t3);font-family:var(--ff-mono);">'+S.rows.length+' vehicles</span></div></div>';
 }
 
+function addInspectorChip(ri, name){
+  var inp = document.getElementById('ins-'+ri);
+  if(!inp) return;
+  var val = inp.value.trim();
+  if(val.length > 0) {
+    inp.value = val + ' & ' + name;
+  } else {
+    inp.value = name;
+  }
+  FT.meta(ri);
+}
 function setFormShift(ri,shift){
   var row=S.rows[ri]; if(!row) return; row.shift=shift;
   var inp=document.getElementById('shift-sel-'+ri); if(inp) inp.value=shift;
@@ -3912,7 +4472,9 @@ function _colRow(ri){
     tyres[String(pos)]={position:pos,depth:dv,pressure:pv};
   }
   var shiftSel=document.getElementById('shift-sel-'+ri); var rowShift=shiftSel?shiftSel.value:(row.shift||'day');
-  return {vehicleId:row.vid,vehicleType:row.type,date:fmtDate((document.getElementById('end')||{value:''}).value),km:sk?null:(readNum('km-'+ri)||null),inTime:sk?'':((document.getElementById('in-'+ri)||{value:''}).value||''),outTime:sk?'':((document.getElementById('ot-'+ri)||{value:''}).value||''),inspector:sk?'':((document.getElementById('ins-'+ri)||{value:''}).value||''),remarks:((document.getElementById('rem-'+ri)||{value:''}).value||''),skipReason:sk||'',tyres:tyres,hasAlerts:hasA,isAdditional:!row.sched,shift:rowShift};
+  var insVal = sk?'':((document.getElementById('ins-'+ri)||{value:''}).value||'');
+  insVal = insVal.replace(/\b\s+and\s+\b/gi, ' & ');
+  return {vehicleId:row.vid,vehicleType:row.type,date:fmtDate((document.getElementById('end')||{value:''}).value),km:sk?null:(readNum('km-'+ri)||null),inTime:sk?'':((document.getElementById('in-'+ri)||{value:''}).value||''),outTime:sk?'':((document.getElementById('ot-'+ri)||{value:''}).value||''),inspector:insVal,remarks:((document.getElementById('rem-'+ri)||{value:''}).value||''),skipReason:sk||'',tyres:tyres,hasAlerts:hasA,isAdditional:!row.sched,shift:rowShift};
 }
 
 function saveRow(ri){
@@ -4373,7 +4935,11 @@ function loadActionCenter() {
          _act: act, _key: key
       }));
     });
-    _actList.sort(function(a,b){ return a._dk.localeCompare(b._dk) || (a.vehicleId||'').localeCompare(b.vehicleId||''); });
+    _actList.sort(function(a,b){
+      var dateCmp = b._dk.localeCompare(a._dk);
+      if(dateCmp !== 0) return dateCmp;
+      return (a.shift||'day').localeCompare(b.shift||'day');
+    });
     
     document.getElementById('act-m-tot').textContent = _actList.length;
     document.getElementById('act-m-skp').textContent = skipC;
@@ -4396,10 +4962,10 @@ function renderActionTable() {
   tb.innerHTML = _actList.map(function(r, i) {
     var a = r._act || {};
     var exStr = '';
-    if(r.skipReason) exStr += '<span style="color:var(--orange);font-weight:bold;">[SKIP]</span> ' + esc(r.skipReason) + '<br>';
-    if(r.remarks) exStr += '<span style="color:var(--blue);font-weight:bold;">[REMARK]</span> ' + esc(r.remarks);
+    if(r.skipReason) exStr += '<span class="badge-skip">[SKIP]</span> ' + esc(r.skipReason) + '<br>';
+    if(r.remarks) exStr += '<span class="badge-remark">[REMARK]</span> ' + esc(r.remarks);
     
-    var h = '<tr id="act-tr-'+i+'">';
+    var h = '<tr id="act-tr-'+i+'" class="act-row">';
     h += '<td>'+r._dk+'</td>';
     h += '<td>'+shiftBadgeText(r.shift||'day')+'</td>';
     h += '<td style="font-weight:700;">'+esc(r.vehicleId)+'</td>';
@@ -4407,15 +4973,15 @@ function renderActionTable() {
     h += '<td>'+exStr+'</td>';
     
     // Inputs
-    h += '<td><input type="text" id="act-tt-'+i+'" value="'+esc(a.actionTaken||'')+'" style="width:100%; border:1px solid #ccc; padding:4px;" placeholder="Describe action..."></td>';
-    h += '<td><input type="text" id="act-tb-'+i+'" value="'+esc(a.actionBy||'')+'" style="width:100%; border:1px solid #ccc; padding:4px;" placeholder="Name"></td>';
-    h += '<td><input type="date" id="act-td-'+i+'" value="'+esc(a.actionDate||'')+'" style="width:100%; border:1px solid #ccc; padding:4px;"></td>';
+    h += '<td><input type="text" id="act-tt-'+i+'" class="act-input" value="'+esc(a.actionTaken||'')+'" placeholder="Describe action..."></td>';
+    h += '<td><input type="text" id="act-tb-'+i+'" class="act-input" value="'+esc(a.actionBy||'')+'" placeholder="Name"></td>';
+    h += '<td><input type="date" id="act-td-'+i+'" class="act-input" value="'+esc(a.actionDate||'')+'"></td>';
     
     // Controls
     h += '<td style="text-align:right;">';
-    h += '<button class="btn bp" style="font-size:11px;padding:3px 8px;margin-right:4px;" onclick="saveActRow('+i+')">Save</button>';
+    h += '<button class="btn bp" style="font-size:11px;padding:3px 8px;margin-bottom:4px;width:100%;" onclick="saveActRow('+i+')"><i class="fa-solid fa-save"></i> Save</button>';
     if(a.actionTaken) {
-      h += '<button class="btn bs" style="font-size:11px;padding:3px 8px;" onclick="delActRow('+i+')">Del</button>';
+      h += '<button class="btn bs" style="font-size:11px;padding:3px 8px;width:100%;" onclick="delActRow('+i+')"><i class="fa-solid fa-trash"></i> Del</button>';
     }
     h += '</td></tr>';
     return h;
@@ -4491,11 +5057,27 @@ function exportActionPDF() {
   var dTo = document.getElementById('act-t').value;
   doc.text('Date Range: ' + dFrom + ' to ' + dTo, ML, MT+12);
   
-  var actC = 0; _actList.forEach(function(x){ if(x._act&&x._act.actionTaken) actC++; });
+  var actC = 0, skipC = 0, remC = 0;
+  _actList.forEach(function(x) { 
+    if(x._act&&x._act.actionTaken) actC++; 
+    if(x.skipReason) skipC++;
+    if(x.remarks) remC++;
+  });
   var PEND = _actList.length - actC;
-  doc.text('Total Exceptions: ' + _actList.length + '  |  Actioned: ' + actC + '  |  Pending: ' + PEND, PW-MR, MT+12, {align:'right'});
+  doc.text('Total: ' + _actList.length + ' | Skips: ' + skipC + ' | Remarks: ' + remC + ' | Actioned: ' + actC + ' | Pending: ' + PEND, PW-MR, MT+12, {align:'right'});
   
-  y=30;
+  // Visual Stacked Bar
+  var barWidth = 100;
+  var barHeight = 4;
+  var bx = PW - MR - barWidth;
+  var by = MT + 14;
+  var total = _actList.length || 1;
+  var actW = (actC / total) * barWidth;
+  var penW = (PEND / total) * barWidth;
+  doc.setFillColor(5, 122, 85); doc.rect(bx, by, actW, barHeight, 'F'); // Green (Actioned)
+  doc.setFillColor(200, 30, 30); doc.rect(bx + actW, by, penW, barHeight, 'F'); // Red (Pending)
+
+  y=35;
   
   // Headers
   var cw = [25, 25, 30, 80, 50, 25, 25]; // total 260. We have 277 available roughly
@@ -4567,6 +5149,175 @@ function exportActionPDF() {
 }
 
 // --- END OF PART 02 ---
+
+// --- BEGIN V160 AUTONOMOUS INTELLIGENCE ENGINE ---
+var _v160ScrollRef = null;
+var _v160ManualHold = false;
+var _v160PauseHold = false;
+var _v160Active = false;
+var _v160Dir = 1;
+var _v160LastTime = 0;
+var _v160ManualTimer = null;
+var _v160WaitTimer = null;
+var _v160SyncTimer = null;
+
+function v160Start() {
+  if (_v160Active) return;
+  _v160Active = true;
+  _v160Dir = 1;
+  _v160PauseHold = false;
+  _v160ManualHold = false;
+  
+  var p = document.querySelector('.page.on');
+  if (p) {
+    _v160ScrollAccum = p.scrollTop;
+  } else {
+    _v160ScrollAccum = 0;
+  }
+  
+  _v160LastTime = performance.now();
+  if (!_v160SyncTimer) {
+     _v160SyncTimer = setInterval(v160SyncData, 60000);
+  }
+  _v160ScrollRef = requestAnimationFrame(v160Loop);
+}
+
+function v160Stop() {
+  _v160Active = false;
+  if (_v160ScrollRef) { cancelAnimationFrame(_v160ScrollRef); _v160ScrollRef = null; }
+  if (_v160ManualTimer) { clearTimeout(_v160ManualTimer); _v160ManualTimer = null; }
+  if (_v160WaitTimer) { clearTimeout(_v160WaitTimer); _v160WaitTimer = null; }
+  if (_v160SyncTimer) { clearInterval(_v160SyncTimer); _v160SyncTimer = null; }
+}
+
+function v160SyncData() {
+  var p = document.querySelector('.page.on');
+  if (p && p.id === 'page-dash') loadDash();
+  else if (p && p.id === 'page-yest') loadYest();
+}
+
+var _v160ScrollAccum = 0;
+
+function v160Check() {
+  if (_isFullscreen() && !document.body.classList.contains('analytics-mode')) {
+    var p = document.querySelector('.page.on');
+    if (p && (p.id === 'page-dash' || p.id === 'page-yest')) {
+      v160Start();
+    } else {
+      v160Stop();
+    }
+  } else {
+    v160Stop();
+  }
+}
+
+function v160Loop(t) {
+  if (!_v160Active) return;
+  var dt = t - _v160LastTime;
+  if (dt > 200) dt = 200; // Cap to 200ms
+  _v160LastTime = t;
+  
+  if (!_v160PauseHold && !_v160ManualHold) {
+     var p = document.querySelector('.page.on');
+     if (p && (p.id === 'page-dash' || p.id === 'page-yest')) {
+        var activeComps = [];
+        p.querySelectorAll('.v160-comp').forEach(function(c) {
+           var cr = c.getBoundingClientRect();
+           if (cr.bottom > 0 && cr.top < window.innerHeight && c.scrollHeight > c.clientHeight + 2) {
+              activeComps.push(c);
+           }
+        });
+        
+        var speedMag = dt * 0.016; 
+        var scrolledAnyComp = false;
+        
+        if (_v160Dir === 1) {
+           activeComps.forEach(function(c) {
+              if (c.scrollTop < c.scrollHeight - c.clientHeight - 1) {
+                 if (typeof c._v160Accum !== 'number' || Math.abs(c._v160Accum - c.scrollTop) > 2) c._v160Accum = c.scrollTop;
+                 c._v160Accum += speedMag;
+                 c.scrollTop = c._v160Accum;
+                 scrolledAnyComp = true;
+              }
+           });
+        } else {
+           activeComps.forEach(function(c) {
+              if (c.scrollTop > 0) {
+                 if (typeof c._v160Accum !== 'number' || Math.abs(c._v160Accum - c.scrollTop) > 2) c._v160Accum = c.scrollTop;
+                 c._v160Accum -= speedMag;
+                 c.scrollTop = c._v160Accum;
+                 scrolledAnyComp = true;
+              }
+           });
+        }
+        
+        if (!scrolledAnyComp) {
+           if (_v160ScrollAccum === 0 && p.scrollTop > 0) {
+              _v160ScrollAccum = p.scrollTop;
+           }
+           var amt = speedMag * _v160Dir;
+           _v160ScrollAccum += amt;
+           
+           if (_v160ScrollAccum < 0) _v160ScrollAccum = 0;
+           
+           var maxScroll = Math.max(0, p.scrollHeight - p.clientHeight);
+           if (_v160ScrollAccum > maxScroll) _v160ScrollAccum = maxScroll;
+           
+           p.scrollTop = _v160ScrollAccum;
+           
+           if (_v160Dir === 1 && _v160ScrollAccum >= maxScroll) {
+              _v160PauseHold = true;
+              _v160Dir = -1;
+              if (_v160WaitTimer) clearTimeout(_v160WaitTimer);
+              _v160WaitTimer = setTimeout(function(){
+                 _v160PauseHold = false;
+                 _v160LastTime = performance.now();
+              }, 5000);
+           } else if (_v160Dir === -1 && _v160ScrollAccum <= 0) {
+              _v160PauseHold = true;
+              _v160Dir = 1;
+              if (_v160WaitTimer) clearTimeout(_v160WaitTimer);
+              _v160WaitTimer = setTimeout(function(){
+                 _v160PauseHold = false;
+                 _v160LastTime = performance.now();
+              }, 5000);
+           }
+        }
+     }
+  }
+  _v160ScrollRef = requestAnimationFrame(v160Loop);
+}
+
+function v160Interrupt() {
+  if (!_v160Active) return;
+  // Sync the accumulator to current manual scroll pos
+  var p = document.querySelector('.page.on');
+  if (p && (p.id === 'page-dash' || p.id === 'page-yest')) {
+     _v160ScrollAccum = p.scrollTop;
+     p.querySelectorAll('.v160-comp').forEach(function(c){
+       c._v160Accum = c.scrollTop;
+     });
+  }
+  
+  _v160ManualHold = true;
+  if (_v160ManualTimer) clearTimeout(_v160ManualTimer);
+  _v160ManualTimer = setTimeout(function() {
+    _v160ManualHold = false;
+    _v160LastTime = performance.now();
+    // Sync again right before auto-resume
+    if (p && (p.id === 'page-dash' || p.id === 'page-yest')) {
+       _v160ScrollAccum = p.scrollTop;
+       p.querySelectorAll('.v160-comp').forEach(function(c){
+         c._v160Accum = c.scrollTop;
+       });
+    }
+  }, 120000);
+}
+
+['wheel', 'touchmove', 'mousedown', 'keydown', 'click', 'touchstart'].forEach(function(ev){
+  window.addEventListener(ev, v160Interrupt, {passive: true});
+});
+// --- END V160 ---
 
 </script>
 </body>
